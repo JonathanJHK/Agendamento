@@ -1,0 +1,144 @@
+<div id="new-service" class="fadein animation-duration-2000">
+  <div class="grid">
+    <div class="col-12">
+      <p-card styleClass="border-round-3xl border-none shadow-none md:p-3">
+        <ng-template pTemplate="header">
+          <div class="px-3 pt-3 text-xl font-semibold text-900">
+            Novo Serviço
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <p-divider align="center" type="solid" styleClass="mt-0">
+            <b class="text-sm font-medium text-blue-400"
+              >Informações do serviço</b
+            >
+          </p-divider>
+          <div>
+            <div class="flex flex-column gap-1 mb-3">
+              <label for="register_service_name" class="font-medium text-900"
+                >Nome</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-info-ballon icon-input--custom"
+                />
+                <input
+                  type="text"
+                  id="register_service_name"
+                  pInputText
+                  placeholder="Digite o nome do serviço"
+                  class="w-full border-0 shadow-none md:py-3 p-inputtext__border--custom"
+                  variant="filled"
+                />
+              </p-iconField>
+            </div>
+
+            <div class="flex flex-column gap-1 mb-3">
+              <label for="register_describle" class="font-medium text-900"
+                >Descrição</label
+              >
+              <div class="form-input-textarea">
+                <i
+                  class="icon-svg icon-tag icon-input-textarea--custom icon-input-textarea--position z-1"
+                ></i>
+                <textarea
+                  variant="filled"
+                  rows="4"
+                  id="register_describle"
+                  pInputTextarea
+                  placeholder="Descreva o serviço"
+                  class="w-full border-0 shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom"
+                  [autoResize]="true"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+          <p-divider align="center" type="solid" styleClass="mt-0">
+            <b class="text-sm font-medium text-blue-400"
+              >Informações de Contato</b
+            >
+          </p-divider>
+          <div>
+            <div class="flex flex-column gap-1 mb-4">
+              <label
+                for="register_service_duration"
+                class="font-medium text-900"
+                >Duração do serviço</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-time icon-input--custom"
+                />
+                <p-inputNumber
+                  mode="decimal"
+                  [min]="0"
+                  suffix=" min"
+                  inputId="register_service_duration"
+                  [useGrouping]="false"
+                  [style]="{ width: '100% ' }"
+                  placeholder="Digite a duração do serviço"
+                  variant="filled"
+                  inputStyleClass="border-0 shadow-none icon--padding-left md:py-3 p-inputtext__border--custom"
+                ></p-inputNumber>
+              </p-iconField>
+            </div>
+            <div class="grid">
+              <div class="col-12 md:col-6 py-0">
+                <div class="flex flex-column gap-1 mb-3">
+                  <label
+                    for="register_service_price"
+                    class="font-medium text-900"
+                    >Preço do serviço</label
+                  >
+                  <p-inputGroup>
+                    <p-inputGroupAddon class="bg-bluegray-200 border-none border-round-left-2xl">R$</p-inputGroupAddon>
+                    <p-inputNumber
+                      [min]="0"
+                      inputId="register_service_price"
+                      mode="currency" 
+                      currency="BRL" 
+                      [style]="{ width: '100% ' }"
+                      placeholder="Digite o preço do serviço"
+                      variant="filled"
+                      inputStyleClass="border-none shadow-none md:py-3 border-noround-left border-round-right-2xl border"
+                    ></p-inputNumber>
+                  </p-inputGroup>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 py-0">
+                <div class="flex flex-column gap-1 mb-3">
+                  <label for="register_service_local" class="font-medium text-900"
+                    >Local de atendimento</label
+                  >
+                  <p-iconField iconPosition="left">
+                    <p-inputIcon
+                      styleClass="icon-svg icon-map icon-input--custom z-1"
+                    />
+                    <p-dropdown
+                      [options]="local"
+                      optionLabel="name"
+                      styleClass="w-full border-0 shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom"
+                      placeholder="Selecione o local"
+                      variant="filled"
+                      id="register_service_local"
+                    />
+                  </p-iconField>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <div class="flex justify-content-center flex-wrap mt-1 pb-3">
+            <button
+              pButton
+              pRipple
+              label="Concluir Cadastro"
+              class="p-button-lg colorTheme-primary border-round-xl text-base border-0 font-bold md:py-3 md:px-6"
+            ></button>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+  </div>
+</div>

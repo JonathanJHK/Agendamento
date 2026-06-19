@@ -1,0 +1,54 @@
+<div
+  id="payment-statement"
+  class="flex flex-column fadein animation-duration-2000"
+>
+  <div class="mb-3">
+    <p-messages
+      severity="warn"
+      class="custom-p-messages"
+      *ngIf="!isBankAccountRegistered"
+    >
+      <ng-template pTemplate>
+        <i class="pi pi-exclamation-triangle text-2xl"></i>
+        <div class="ml-2 text-sm">
+          Quase lá! Para acessar seus dados financeiros, é necessário concluir o
+          cadastro bancário.
+        </div>
+      </ng-template>
+    </p-messages>
+
+    <p-blockUI
+      styleClass="border-round-3xl"
+      [target]="cardStatement"
+      [blocked]="!isBankAccountRegistered"
+    >
+      <i class="pi pi-lock" style="font-size: 3rem"></i>
+    </p-blockUI>
+    <p-card
+      #cardStatement
+      styleClass="border-round-3xl border-transparent shadow-none h-full"
+    >
+      <ng-template pTemplate="header">
+        <div class="px-3 pt-3 text-lg font-medium text-900">Financeiro</div>
+      </ng-template>
+      <div class="grid md:px-4">
+        <div class="col-12">
+          <app-payment-filter
+            (dateRangeSelected)="onDateRangeSelected($event)"
+          ></app-payment-filter>
+        </div>
+        <div class="col-12">
+          <app-payment-summary
+            *ngIf="balanceData$ | async as balanceData"
+            [summaryData]="summaryData"
+            [balanceData]="balanceData"
+            [userParams]="userParams"
+            (balanceUpdated)="onBalanceUpdated()"
+          ></app-payment-summary>
+        </div>
+      </div>
+    </p-card>
+  </div>
+
+  <app-payment-table [transactions]="transactions"></app-payment-table>
+</div>

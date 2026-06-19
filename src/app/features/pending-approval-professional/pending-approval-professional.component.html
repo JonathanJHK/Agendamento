@@ -1,0 +1,121 @@
+<div
+  id="view-professionals-list"
+  [ngClass]="{ 'fadein animation-duration-2000': !loading }"
+>
+  <p-card styleClass="border-round-3xl border-transparent shadow-none md:p-3">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">
+        Profissionais Pendentes
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <p-table
+        [value]="(professionals$ | async) || []"
+        [paginator]="true"
+        [loading]="loading"
+        [rows]="10"
+        [lazy]="true"
+        [totalRecords]="totalRecords"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        (onPage)="onPageChange($event)"
+        [(first)]="first"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 3%" class="text-xs font-light">ID</th>
+            <th style="width: 35%" class="text-xs font-light">Name</th>
+            <th style="width: 25%" class="text-xs font-light">Categoria</th>
+            <th style="width: 20%" class="text-xs font-light">
+              Data de criação
+            </th>
+            <th style="width: 20%" class="text-xs font-light">Status</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-professional>
+          <tr class="card-shadow">
+            <td>
+              <p-tag styleClass="border-round-md bg-theme--primary">
+                <span class="tag-id__text--xsmall">
+                  #{{ professional.id }}
+                </span>
+              </p-tag>
+            </td>
+            <td>
+              <div class="flex cursor-pointer" routerLink="/profile/view/{{ professional.id }}">
+                <div
+                  class="flex-initial flex align-items-center justify-content-center h-3rem w-3rem border-round-xl"
+                  [ngClass]="{ 'surface-100': professional.photoLoading }"
+                >
+                  <i
+                    *ngIf="professional.photoLoading"
+                    class="pi pi-spin pi-spinner"
+                  ></i>
+
+                  <img
+                    *ngIf="!professional.photoLoading"
+                    [src]="professional.photo"
+                    (error)="professional.photo = imagePath.USER_PHOTO_DEFAULT"
+                    class="h-3rem w-3rem border-round-xl photo-image--fit vertical-align-middle"
+                  />
+                </div>
+                <div
+                  class="flex-initial flex align-items-center justify-content-center"
+                >
+                  <span class="ml-2 font-medium text-900">{{
+                    professional.name
+                  }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="font-light text-600 text-sm">{{
+                professional.staffType.name
+              }}</span>
+            </td>
+            <td>
+              <span class="font-light text-600 text-sm">{{
+                professional.createDate | firstWord
+              }}</span>
+            </td>
+            <td>
+              <div class="flex">
+                <p-button
+                  icon="pi pi-check"
+                  iconPos="right"
+                  styleClass="bg-button--success flex-1 align-items-center justify-content-center mr-1 md:mr-3 text-xs w-7rem"
+                  label="Aprovar"
+                  [text]="true"
+                  severity="success"
+                  size="small"
+                  (onClick)="
+                    updateStatusAuthorizedProfessional(professional, true)
+                  "
+                />
+                <p-button
+                  icon="pi pi-times"
+                  iconPos="right"
+                  styleClass="bg-button--danger flex-1 align-items-center justify-content-center text-xs w-7rem"
+                  label="Rejeitar"
+                  [text]="true"
+                  severity="danger"
+                  size="small"
+                  (onClick)="
+                    updateStatusAuthorizedProfessional(professional, false)
+                  "
+                />
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td class="text-sm text-gray-400" colspan="5">
+              Nenhum profissional encontrado.
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </ng-template>
+  </p-card>
+</div>

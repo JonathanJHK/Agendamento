@@ -1,0 +1,202 @@
+<div class="card flex justify-content-center">
+  <p-dialog
+    header="Editar Produto"
+    [(visible)]="visible"
+    (onHide)="onClose()"
+    [modal]="true"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '65vw' }"
+    [draggable]="true"
+    [resizable]="false"
+  >
+    <ng-template pTemplate="content">
+      <form class="form-input-style--default" [formGroup]="formProductEdit">
+        <div class="grid">
+          <div class="col-12 md:col-3">
+            <label class="font-light text-600 text-sm mb-0">ID</label>
+            <p class="m-0">
+              <p-tag styleClass="border-round-md bg-theme--primary">
+                <span
+                  class="font-medium overflow-hidden md:text-overflow-ellipsis max-w-full md:max-w-8rem xl:max-w-full"
+                >
+                  #{{ product?.id }}
+                </span>
+              </p-tag>
+            </p>
+          </div>
+          <div class="col-12 md:col-6">
+            <div class="flex flex-column gap-1">
+              <label
+                for="register_product_name"
+                class="font-light text-600 text-sm mb-0"
+                >Nome do produto</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-info-ballon icon-input--custom"
+                />
+                <input
+                  type="text"
+                  id="register_product_name"
+                  pInputText
+                  placeholder="Digite o nome do produto"
+                  class="w-full shadow-none p-inputtext__border--custom"
+                  variant="filled"
+                  formControlName="name"
+                  [ngClass]="{
+                    'border-0': !form['name'].errors || !form['name'].touched
+                  }"
+                />
+              </p-iconField>
+              @if (form['name'].errors && form['name'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['name'].errors['required']) {
+                <small>Necessário preencher o nome do produto</small>
+                }
+              </div>
+              }
+            </div>
+          </div>
+          <div class="col-12 md:col-3">
+            <label class="font-light text-600 text-sm mb-0">Status</label>
+            <p class="m-0">
+              <p-tag
+                styleClass="w-7rem h-2rem"
+                [severity]="product?.active ? 'success' : 'danger'"
+              >
+                <span class="font-normal text-xs text-center">{{
+                  product?.active ? "Ativo" : "Inativo"
+                }}</span>
+              </p-tag>
+            </p>
+          </div>
+
+          <div class="col-12 md:col-12">
+            <div class="flex flex-column gap-1">
+              <label
+                for="register_product_describle"
+                class="font-light text-600 text-sm mb-0"
+                >Descrição do produto</label
+              >
+              <div class="form-input-textarea">
+                <i
+                  class="icon-svg icon-tag icon-input-textarea--custom icon-input-textarea--position z-1"
+                ></i>
+                <textarea
+                  variant="filled"
+                  rows="4"
+                  id="register_product_describle"
+                  pInputTextarea
+                  placeholder="Descreva o produto"
+                  class="w-full border-0 shadow-none icon--padding-left p-inputtext p-inputtext__border--custom"
+                  [autoResize]="true"
+                  formControlName="description"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 md:col-8">
+            <div class="flex flex-column gap-1">
+              <label
+                for="register_product_type"
+                class="font-light text-600 text-sm mb-0"
+                >Tipo de produto</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-package icon-input--custom z-1"
+                />
+                <p-dropdown
+                  [options]="typeProducts || []"
+                  optionLabel="name"
+                  optionValue="id"
+                  [filter]="true"
+                  filterBy="name"
+                  appendTo="body"
+                  [styleClass]="
+                    !form['productTypeId'].errors ||
+                    !form['productTypeId'].touched
+                      ? 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0'
+                      : 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom ng-dirty ng-invalid'
+                  "
+                  placeholder="Selecione o tipo de produto"
+                  variant="filled"
+                  id="register_product_type"
+                  formControlName="productTypeId"
+                />
+              </p-iconField>
+              @if (form['productTypeId'].errors &&
+              form['productTypeId'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['productTypeId'].errors['productTypeId']) {
+                <small>Necessário selecionar o tipo de produto</small>
+                }
+              </div>
+              }
+            </div>
+          </div>
+          <div class="col-12 md:col-4">
+            <div class="flex flex-column gap-1">
+              <label for="register_product_price" class="font-light text-600 text-sm mb-0"
+                >Preço do produto</label
+              >
+              <p-inputGroup>
+                <p-inputGroupAddon
+                  class="bg-bluegray-200 border-none border-round-left-2xl"
+                  >R$</p-inputGroupAddon
+                >
+                <p-inputNumber
+                  [min]="0.01"
+                  inputId="register_product_price"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  [style]="{ width: '100% ' }"
+                  placeholder="Digite o preço do produto"
+                  variant="filled"
+                  [inputStyleClass]="
+                    !form['price'].errors || !form['price'].touched
+                      ? 'border-none shadow-none border-noround-left border-round-right-2xl border'
+                      : 'shadow-none border-noround-left border-round-right-2xl border ng-dirty ng-invalid'
+                  "
+                  formControlName="price"
+                ></p-inputNumber>
+              </p-inputGroup>
+              @if (form['price'].errors && form['price'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['price'].errors['price']) {
+                <small>Necessário digitar o preço do produto</small>
+                }
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+      </form>
+    </ng-template>
+    <ng-template pTemplate="footer">
+      <div class="flex justify-content-end gap-2 pt-3 md:pt-0">
+        <button
+        pButton
+        pRipple
+        class="p-button-lg border-round-xl border-0 text-xs md:text-sm uppercase mr-0"
+        type="button"
+        label="Cancelar"
+        icon="pi pi-times"
+        severity="secondary"
+        (click)="onClose()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        class="p-button-lg border-round-xl border-0 text-xs md:text-sm uppercase colorTheme-primary mr-0"
+        type="button"
+        label="Salvar"
+        icon="pi pi-check"
+        [disabled]="formProductEdit.invalid || loading"
+        (click)="updateProduct()"
+      ></button>
+      </div>
+    </ng-template>
+  </p-dialog>
+</div>

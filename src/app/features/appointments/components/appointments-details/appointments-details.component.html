@@ -1,0 +1,211 @@
+@if(appointmentSelected) {
+<div id="apoointments-details" class="h-full scalein animation-duration-1000">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none">
+    <ng-template pTemplate="header">
+      <div class="flex justify-content-start md:justify-content-between gap-0">
+        <div class="pl-3 pt-3 text-sm md:text-lg font-medium text-900">
+          Agendamento Selecionado
+        </div>
+        <div class="pr-3 pt-3">
+          <p-chip styleClass="pl-0 pr-1 md:pr-3">
+            <span
+              class="bg-primary border-circle w-2rem h-2rem flex align-items-center justify-content-center"
+            >
+              <i class="pi pi-calendar"></i>
+            </span>
+            <span class="ml-2 font-medium text-xs md:text-sm">
+              <span class="text-xs">Criado em:</span>
+              {{
+                appointmentSelected.createDate
+                  | dateFormat : "dd/MM/yyyy, HH:mm"
+              }}
+            </span>
+          </p-chip>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <div class="grid p-0">
+        <div class="col-12 md:col-6">
+          <div class="flex gap-3 mb-4">
+            <div
+              class="flex-initial flex align-items-center justify-content-center h-4rem w-4rem border-round-xl surface-100"
+            >
+              <i
+                *ngIf="appointmentSelected.customer.photoLoading"
+                class="pi pi-spin pi-spinner"
+              ></i>
+              <img
+                *ngIf="!appointmentSelected.customer.photoLoading"
+                [src]="
+                  appointmentSelected.customer.photo ||
+                  'assets/images/photo_profile_default.png'
+                "
+                (error)="
+                  appointmentSelected.customer.photo =
+                    'assets/images/photo_profile_default.png'
+                "
+                class="h-4rem w-4rem border-round-xl photo-image--fit vertical-align-middle"
+              />
+            </div>
+            <div class="flex-initial flex flex-column">
+              <p-tag styleClass="border-round-md bg-theme--primary">
+                <span class="tag-id__text--small">
+                  #{{ appointmentSelected.id }}
+                </span>
+              </p-tag>
+              <span class="font-medium text-900 md:text-xl">{{
+                appointmentSelected.cartDetail?.recipientName || 'Informação indisponível'
+              }}</span>
+            </div>
+          </div>
+          <div class="flex w-full mb-4">
+            <button
+              pButton
+              pRipple
+              [label]="
+                'Agendado para: ' +
+                appointmentSelected.startDateAppointment +
+                ', ' +
+                appointmentSelected.startTimeAppointment
+              "
+              [outlined]="true"
+              class="w-full p-button-lg border-round-xl border-2 text-500 white-space-nowrap font-normal text-sm px-1 bg-white text-primary"
+            ></button>
+          </div>
+          <!-- @if(appointmentSelected.cart.recipients[0].shoppingServicesList) { -->
+          <div id="appointment-selected-services">
+            <h4 class="md:text-lg font-medium text-600 mb-2">
+              Serviços selecionados:
+            </h4>
+            <div class="flex w-full">
+              <p-card
+                styleClass="border-round-xl card-shadow surface-200"
+                class="w-full"
+              >
+                <div
+                  class="flex flex-row align-items-center justify-content-between"
+                >
+                  <div
+                    class="font-medium vertical-align-middle overflow-hidden text-overflow-ellipsis"
+                  >
+                    {{ appointmentSelected.cartDetail?.entityShoppingName || 'Informação indisponível' }}
+                  </div>
+                  <div class="flex flex-column">
+                    <p class="md:text-2xl font-semibold my-0 text-right">
+                      {{
+                        appointmentSelected.cartDetail?.amount || 0 | currency : "BRL"
+                      }}
+                    </p>
+                    <span
+                      class="font-medium text-600 text-sm white-space-nowrap"
+                      ><i
+                        class="icon-svg icon-time-half icon-svg--size-sm icon-svg--color-secondary vertical-align-middle"
+                      ></i
+                      >Duração:
+                      {{
+                        appointmentSelected.cartDetail?.time || "00:00:00" | timeFormat
+                      }}</span
+                    >
+                  </div>
+                </div>
+              </p-card>
+            </div>
+          </div>
+          <!-- } -->
+        </div>
+        <div id="appointment-selected-address" class="col-12 md:col-6">
+          <div class="flex w-full mb-4">
+            <p-card
+              styleClass="border-round-xl card-shadow border-1 border-gray-200"
+              class="w-full"
+            >
+              <div class="flex flex-column align-items-start gap-2 mb-3">
+                <p class="md:text-lg font-semibold text-600 my-0">
+                  Endereço de Atendimento:
+                </p>
+                <p class="text-sm md:text-base my-0">
+                  {{ appointmentSelected.appointmentAddress.street }},
+                  {{ appointmentSelected.appointmentAddress.number }} -
+                  {{ appointmentSelected.appointmentAddress.neighborhood }},
+                  {{ appointmentSelected.appointmentAddress.city }} -
+                  {{ appointmentSelected.appointmentAddress.state }},
+                  {{ appointmentSelected.appointmentAddress.country }},
+                  {{
+                    appointmentSelected.appointmentAddress!.zipCode
+                      | mask : "00000-000"
+                  }}
+                </p>
+              </div>
+              <div class="flex flex-column align-items-center">
+                <a
+                pButton
+                pRipple
+                class="w-full h-4rem p-button-lg border-round-xl border-1 border-teal-500 text-sm text-teal-600 bg-teal-100 hover:bg-teal-200 no-underline"
+                [href]="getGoogleMapsLink(appointmentSelected.appointmentAddress)"
+                target="_blank" rel="noopener noreferrer"
+              >
+                <span class="w-full text-sm"
+                  >Localização de Atendimento
+                  <i
+                    class="pi pi-map-marker ml-1 vertical-align-middle text-lg md:text-2xl"
+                  ></i
+                ></span>
+            </a>
+              </div>
+            </p-card>
+          </div>
+
+          <div class="flex w-full">
+            <p-card
+              styleClass="border-round-xl card-shadow border-1 border-gray-200"
+              class="w-full"
+            >
+              <div class="flex flex-column align-items-start gap-2">
+                <p class="md:text-lg font-semibold text-600 my-0">
+                  Observações do Cliente:
+                </p>
+                <p class="text-sm md:text-base my-0">
+                  {{ appointmentSelected.note || "Sem observações" }}
+                </p>
+              </div>
+            </p-card>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="footer">
+      <!-- <div class="flex justify-content-end gap-4">
+        <button
+          pButton
+          pRipple
+          class="p-button-lg border-round-xl border-2 text-sm uppercase"
+          label="Reagendar"
+        ></button>
+        <button
+          pButton
+          pRipple
+          class="p-2 border-round-xl"
+          [outlined]="true"
+          severity="secondary"
+        >
+          <i
+            class="icon-svg icon-message-text icon-svg--size-default icon-svg--color-black"
+          ></i>
+        </button>
+      </div> -->
+      <div class="flex justify-content-end gap-4">
+        <button
+          pButton
+          pRipple
+          class="p-button-lg border-round-xl border-2 text-sm uppercase"
+          label="{{ appointmentSelected.status.name }}"
+          severity="secondary"
+        ></button>
+      </div>
+    </ng-template>
+  </p-card>
+</div>
+
+}

@@ -1,0 +1,425 @@
+<div id="menu-sidebar" class="sidebar" [class.open]="!menu_collapsed">
+  <div class="logo-details p__title-menu">
+    <div class="logo_name">
+      <p-image
+        [src]="imagePath.LOGO"
+        imageClass="w-8 vertical-align-middle"
+        styleClass="logo_name"
+      />
+    </div>
+    <img
+      [src]="
+        menu_collapsed
+          ? '../../../../assets/images/icons/right_arrow_collapse.svg'
+          : '../../../../assets/images/icons/left_arrow_collapse.svg'
+      "
+      class="icon-collapse"
+      id="btn"
+      (click)="menu_collapsed = !menu_collapsed"
+    />
+  </div>
+  <ul class="nav-list">
+    <li *ngIf="this.userRole === this.role.ADMIN">
+      <a
+        routerLink="admin/home"
+        class="p__menu-item"
+        [class.active]="showMenu === '/admin/home'"
+      >
+        <i
+          class="icon-svg icon-start m__menu-item"
+          [class.icon_active]="showMenu === '/admin/home'"
+        ></i>
+        <span class="links_name">Início</span>
+      </a>
+      <span class="tooltip">Início</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.PROFESSIONAL">
+      <a
+        routerLink="professional/home"
+        class="p__menu-item"
+        [class.active]="showMenu === '/professional/home'"
+      >
+        <i
+          class="icon-svg icon-start m__menu-item"
+          [class.icon_active]="showMenu === '/professional/home'"
+        ></i>
+        <span class="links_name">Início</span>
+      </a>
+      <span class="tooltip">Início</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.ADMIN">
+      <a
+        (click)="sidebarDropdownBankAdmin.toggle($event)"
+        class="p__menu-item cursor-pointer"
+        [class.active]="
+          showMenu === '/profile/view' || showMenu === '/admin/bank/register'
+        "
+      >
+        <i
+          class="icon-svg icon-person m__menu-item"
+          [class.icon_active]="
+            showMenu === '/profile/view' || showMenu === '/admin/bank/register'
+          "
+        ></i>
+        <span class="links_name"
+          >Meus Dados
+          <i
+            class="pi pi-angle-right text-primary icon__menu-sidebar-dropdown--position"
+            [class.icon__menu-sidebar-dropdown--color-active]="
+              showMenu === '/profile/view' ||
+              showMenu === '/admin/bank/register'
+            "
+          ></i
+        ></span>
+      </a>
+      <p-menu
+        #sidebarDropdownBankAdmin
+        [model]="navbar_dropdown_my_data_admin"
+        [popup]="true"
+        styleClass="sidebar__menu-dropdown--position"
+      >
+        <ng-template pTemplate="item" let-item>
+          <a pRipple class="flex align-items-center p-menuitem-link p-2">
+            <span [class]="item.icon"></span>
+            <span class="text-xs font-normal sidebar__menu-dropdown--text">{{
+              item.label
+            }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+      <span class="tooltip">Meus Dados</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.PROFESSIONAL">
+      <a
+        (click)="sidebarDropdownBankProfessional.toggle($event)"
+        class="p__menu-item cursor-pointer"
+        [class.active]="
+          showMenu === '/profile/view' ||
+          showMenu === '/professional/bank/register'
+        "
+      >
+        <i
+          class="icon-svg icon-person m__menu-item"
+          [class.icon_active]="
+            showMenu === '/profile/view' ||
+            showMenu === '/professional/bank/register'
+          "
+        ></i>
+        <span class="links_name"
+          >Meus Dados
+          <i
+            class="pi pi-angle-right text-primary icon__menu-sidebar-dropdown--position"
+            [class.icon__menu-sidebar-dropdown--color-active]="
+              showMenu === '/profile/view' ||
+              showMenu === '/professional/bank/register'
+            "
+          ></i
+        ></span>
+      </a>
+      <p-menu
+        #sidebarDropdownBankProfessional
+        [model]="navbar_dropdown_my_data"
+        [popup]="true"
+        styleClass="sidebar__menu-dropdown--position"
+      >
+        <ng-template pTemplate="item" let-item>
+          <a pRipple class="flex align-items-center p-menuitem-link p-2">
+            <span [class]="item.icon"></span>
+            <span class="text-xs font-normal sidebar__menu-dropdown--text">{{
+              item.label
+            }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+      <span class="tooltip">Meus Dados</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.PROFESSIONAL">
+      <a
+        routerLink="professional/service-config/residence"
+        class="p__menu-item"
+        [routerLinkActive]="['active']"
+        #rla_service_modes="routerLinkActive"
+      >
+        <i
+          class="icon-svg icon-option-config m__menu-item"
+          [class.icon_active]="rla_service_modes.isActive"
+        ></i>
+        <span class="links_name">Modos de Atendimento</span>
+      </a>
+      <span class="tooltip">Modos de Atendimento</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.ADMIN">
+      <a class="p__menu-item">
+        <i class="icon-svg icon-unlock m__menu-item"></i>
+        <span class="links_name">Dados de Acesso</span>
+      </a>
+      <span class="tooltip">Dados de Acesso</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.PROFESSIONAL">
+      <a class="p__menu-item">
+        <i class="icon-svg icon-chart m__menu-item"></i>
+        <span class="links_name">Estatísticas</span>
+      </a>
+      <span class="tooltip">Estatísticas</span>
+    </li>
+    <li
+      *ngIf="
+        this.userRole === this.role.PROFESSIONAL ||
+        this.userRole === this.role.ADMIN
+      "
+    >
+      <a
+        routerLink="user/payment-statement"
+        class="p__menu-item"
+        [class.active]="showMenu === '/user/payment-statement'"
+      >
+        <i
+          class="icon-svg icon-credit m__menu-item"
+          [class.icon_active]="showMenu === '/user/payment-statement'"
+        ></i>
+        <span class="links_name">Pagamentos</span>
+      </a>
+      <span class="tooltip">Pagamentos</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.ADMIN">
+      <a
+        routerLink="admin/users/professionals/list"
+        class="p__menu-item"
+        [class.active]="showMenu === '/admin/users/professionals/list'"
+      >
+        <i
+          class="icon-svg icon-health m__menu-item"
+          [class.icon_active]="showMenu === '/admin/users/professionals/list'"
+        ></i>
+        <span class="links_name">Profissionais Inscritos</span>
+      </a>
+      <span class="tooltip">Profissionais Inscritos</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.ADMIN">
+      <a
+        routerLink="admin/users/customers/list"
+        class="p__menu-item"
+        [class.active]="showMenu === '/admin/users/customers/list'"
+      >
+        <i
+          class="icon-svg icon-people m__menu-item"
+          [class.icon_active]="showMenu === '/admin/users/customers/list'"
+        ></i>
+        <span class="links_name">Clientes Inscritos</span>
+      </a>
+      <span class="tooltip">Clientes Inscritos</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.ADMIN">
+      <a
+        routerLink="admin/pending-approval"
+        class="p__menu-item"
+        [class.active]="showMenu === '/admin/pending-approval'"
+      >
+        <i
+          class="icon-svg icon-time-approval m__menu-item"
+          [class.icon_active]="showMenu === '/admin/pending-approval'"
+        ></i>
+        <span class="links_name">Profissionais Pendentes</span>
+      </a>
+      <span class="tooltip">Profissionais Pendentes</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.PROFESSIONAL">
+      <a
+        routerLink="professional/next-appointments"
+        class="p__menu-item"
+        [class.active]="showMenu === '/professional/next-appointments'"
+      >
+        <i
+          class="icon-svg icon-time m__menu-item"
+          [class.icon_active]="showMenu === '/professional/next-appointments'"
+        ></i>
+        <span class="links_name">Agendamentos</span>
+      </a>
+      <span class="tooltip">Agendamentos</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.PROFESSIONAL">
+      <a
+        routerLink="professional/calendar"
+        class="p__menu-item"
+        [class.active]="showMenu === '/professional/calendar'"
+      >
+        <i
+          class="icon-svg icon-calendar m__menu-item"
+          [class.icon_active]="showMenu === '/professional/calendar'"
+        ></i>
+        <span class="links_name">Calendário</span>
+      </a>
+      <span class="tooltip">Calendário</span>
+    </li>
+    <!-- <li *ngIf="this.userRole === this.role.ADMIN">
+      <a
+        (click)="sidebarDropdown.toggle($event)">
+        class="p__menu-item cursor-pointer"
+        [class.active]="
+          showMenu === '/admin/users/professional/new' ||
+          showMenu === '/admin/users/establishment/new'
+        "
+      >
+        <i
+          class="icon-svg icon-edit m__menu-item"
+          [class.icon_active]="
+            showMenu === '/admin/users/professional/new' ||
+            showMenu === '/admin/users/establishment/new'
+          "
+        ></i>
+        <span class="links_name"
+          >Cadastrar
+          <i
+            class="pi pi-angle-right text-primary icon__menu-sidebar-dropdown--position"
+            [class.icon__menu-sidebar-dropdown--color-active]="
+              showMenu === '/admin/users/professional/new' ||
+              showMenu === '/admin/users/establishment/new'
+            "
+          ></i
+        ></span>
+      </a>
+      <p-menu
+        #sidebarDropdown
+        [model]="navbar_dropdown_items_admin"
+        [popup]="true"
+        styleClass="sidebar__menu-dropdown--position"
+      >
+        <ng-template pTemplate="item" let-item>
+          <a pRipple class="flex align-items-center p-menuitem-link p-2">
+            <span [class]="item.icon"></span>
+            <span class="text-xs font-normal sidebar__menu-dropdown--text">{{
+              item.label
+            }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+      <span class="tooltip">Cadastrar</span>
+    </li> -->
+    <li *ngIf="this.userRole === this.role.PROFESSIONAL">
+      <a
+        (click)="sidebarDropdownProfessionalService.toggle($event)"
+        class="p__menu-item cursor-pointer"
+        [class.active]="
+          showMenu === '/professional/register/service/new' ||
+          showMenu === '/professional/register/service/view'
+        "
+      >
+        <i
+          class="icon-svg icon-health m__menu-item"
+          [class.icon_active]="
+            showMenu === '/professional/register/service/new' ||
+            showMenu === '/professional/register/service/view'
+          "
+        ></i>
+        <span class="links_name"
+          >Serviços
+          <i
+            class="pi pi-angle-right text-primary icon__menu-sidebar-dropdown--position"
+            [class.icon__menu-sidebar-dropdown--color-active]="
+              showMenu === '/professional/register/service/new' ||
+              showMenu === '/professional/register/service/view'
+            "
+          ></i
+        ></span>
+      </a>
+      <p-menu
+        #sidebarDropdownProfessionalService
+        [model]="navbar_dropdown_items_professional_service"
+        [popup]="true"
+        styleClass="sidebar__menu-dropdown--position"
+      >
+        <ng-template pTemplate="item" let-item>
+          <a pRipple class="flex align-items-center p-menuitem-link p-2">
+            <span [class]="item.icon"></span>
+            <span class="text-xs font-normal sidebar__menu-dropdown--text">{{
+              item.label
+            }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+      <span class="tooltip">Serviços</span>
+    </li>
+    <li *ngIf="this.userRole === this.role.PROFESSIONAL">
+      <a
+        (click)="sidebarDropdownProfessionalProduct.toggle($event)"
+        class="p__menu-item cursor-pointer"
+        [class.active]="
+          showMenu === '/professional/register/product/new' ||
+          showMenu === '/professional/register/product/view'
+        "
+      >
+        <i
+          class="icon-svg icon-products m__menu-item"
+          [class.icon_active]="
+            showMenu === '/professional/register/product/new' ||
+            showMenu === '/professional/register/product/view'
+          "
+        ></i>
+        <span class="links_name"
+          >Produtos
+          <i
+            class="pi pi-angle-right text-primary icon__menu-sidebar-dropdown--position"
+            [class.icon__menu-sidebar-dropdown--color-active]="
+              showMenu === '/professional/register/product/new' ||
+              showMenu === '/professional/register/product/view'
+            "
+          ></i
+        ></span>
+      </a>
+      <p-menu
+        #sidebarDropdownProfessionalProduct
+        [model]="navbar_dropdown_items_professional_product"
+        [popup]="true"
+        styleClass="sidebar__menu-dropdown--position"
+      >
+        <ng-template pTemplate="item" let-item>
+          <a pRipple class="flex align-items-center p-menuitem-link p-2">
+            <span [class]="item.icon"></span>
+            <span class="text-xs font-normal sidebar__menu-dropdown--text">{{
+              item.label
+            }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+      <span class="tooltip">Produtos</span>
+    </li>
+    <li class="divider">
+      <p-divider />
+    </li>
+    <li>
+      <a
+        class="p__menu-item"
+        routerLink="help-center"
+        [routerLinkActive]="['active']"
+        #rla_help_center="routerLinkActive"
+      >
+        <i
+          class="icon-svg icon-help m__menu-item"
+          [class.icon_active]="rla_help_center.isActive"
+        ></i>
+        <span class="links_name">Ajuda</span>
+      </a>
+      <span class="tooltip">Ajuda</span>
+    </li>
+    <li>
+      <a class="p__menu-item">
+        <i class="icon-svg icon-term m__menu-item"></i>
+        <span class="links_name">Termos e Condições</span>
+      </a>
+      <span class="tooltip">Termos e Condições</span>
+    </li>
+    <li>
+      <a class="p__menu-item">
+        <i class="icon-svg icon-privace m__menu-item"></i>
+        <span class="links_name">Políticas de Privacidade</span>
+      </a>
+      <span class="tooltip">Políticas de Privacidade</span>
+    </li>
+    <li class="profile" (click)="logout()">
+      <a class="profile-details" class="p__menu-item">
+        <i class="icon-svg icon-logout m__menu-item"></i>
+        <span class="links_name name">Sair</span>
+      </a>
+    </li>
+  </ul>
+</div>

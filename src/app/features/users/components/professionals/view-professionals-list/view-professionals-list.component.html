@@ -1,0 +1,139 @@
+<div
+  id="view-professionals-list"
+  [ngClass]="{ 'fadein animation-duration-2000': !loading }"
+>
+  <p-card styleClass="border-round-3xl border-transparent shadow-none md:p-3">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">
+        Lista de Profissionais Cadastrados
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <p-table
+        [value]="(professionals$ | async) || []"
+        [paginator]="true"
+        [loading]="loading"
+        [rows]="10"
+        [lazy]="true"
+        [totalRecords]="totalRecords"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        (onPage)="onPageChange($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 3%" class="text-xs font-light">ID</th>
+            <th style="width: 25%" class="text-xs font-light">Name</th>
+            <th style="width: 20%" class="text-xs font-light">Categoria</th>
+            <th style="width: 15%" class="text-xs font-light">
+              Data de criação
+            </th>
+            <th style="width: 15%" class="text-xs font-light">Status</th>
+            <th style="width: 15%" class="text-xs font-light">Ações</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-professional>
+          <tr class="card-shadow">
+            <td>
+              <p-tag styleClass="border-round-md bg-theme--primary">
+                <span class="tag-id__text--xsmall">
+                  #{{ professional.id }}
+                </span>
+              </p-tag>
+            </td>
+            <td>
+              <div class="flex cursor-pointer" routerLink="/profile/view/{{ professional.id }}">
+                <div
+                  class="flex-initial flex align-items-center justify-content-center h-3rem w-3rem border-round-xl"
+                  [ngClass]="{ 'surface-100': professional.photoLoading }"
+                >
+                  <i
+                    *ngIf="professional.photoLoading"
+                    class="pi pi-spin pi-spinner"
+                  ></i>
+
+                  <img
+                    *ngIf="!professional.photoLoading"
+                    [src]="professional.photo"
+                    (error)="professional.photo = imagePath.USER_PHOTO_DEFAULT"
+                    class="h-3rem w-3rem border-round-xl photo-image--fit vertical-align-middle"
+                  />
+                </div>
+                <div
+                  class="flex-initial flex align-items-center justify-content-center"
+                >
+                  <span class="ml-2 font-medium text-900">{{
+                    professional.name | titlecase
+                  }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="font-light text-600 text-sm">{{
+                professional.staffType.name
+              }}</span>
+            </td>
+            <td>
+              <span class="font-light text-600 text-sm">{{
+                professional.createDate | firstWord
+              }}</span>
+            </td>
+            <td>
+              <p-tag
+                styleClass="w-7rem h-2rem"
+                [severity]="getStatusSeverity(professional.staffStatusName)"
+              >
+                <span class="font-normal text-xs text-center">{{
+                  professional.staffStatusName | firstWord
+                }}</span>
+              </p-tag>
+            </td>
+            <td>
+              <p-button
+                (click)="toggleMenuDropdown(professional, $event)"
+                size="small"
+                styleClass="vertical-align-middle w-7rem h-2rem font-normal text-xs"
+                label="Opções"
+                icon="pi pi-angle-down"
+                iconPos="right"
+              />
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td class="text-sm text-gray-400" colspan="5">
+              Nenhum profissional encontrado.
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <p-menu #menuDropdown [model]="menu_dropdown_items" [popup]="true">
+        <ng-template pTemplate="item" let-item>
+          <a
+            *ngIf="item.visible"
+            pRipple
+            class="flex align-items-center p-menuitem-link"
+          >
+            <span [class]="item.icon"></span>
+            <span class="text-xs font-normal text-600">{{ item.label }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+    </ng-template>
+  </p-card>
+
+  <p-confirmDialog styleClass="md:w-20rem">
+    <ng-template pTemplate="message" let-message>
+      <div
+        class="flex align-items-center w-full gap-2 md:gap-3 border-bottom-1 surface-border"
+      >
+        <i class="pi pi-exclamation-triangle text-2xl"></i>
+        <p class="text-sm">
+          {{ message.message }}
+        </p>
+      </div>
+    </ng-template>
+  </p-confirmDialog>
+
+</div>

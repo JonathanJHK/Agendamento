@@ -1,0 +1,112 @@
+<div id="card-info-professional">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">Informações</div>
+    </ng-template>
+
+    <p-card styleClass="border-round-3xl border-transparent card-shadow mb-4">
+      <ng-template pTemplate="header">
+        <div class="relative">
+          <p-tag
+            [severity]="
+              statisticsData()?.percentageGrowthComparedLastMonthAppointments?.startsWith(
+                '-'
+              )
+                ? 'danger'
+                : 'success'
+            "
+            styleClass="border-round-md"
+            value="{{
+              statisticsData()?.percentageGrowthComparedLastMonthAppointments?.startsWith(
+                '-'
+              )
+                ? ''
+                : '+'
+            }}{{
+              statisticsData()?.percentageGrowthComparedLastMonthAppointments
+            }}"
+            class="absolute"
+            [style.right.px]="10"
+            [style.top.px]="10"
+          />
+        </div>
+      </ng-template>
+      <div class="text-center">
+        <p class="text-7xl font-bold text-900 m-0">
+          {{ statisticsData()?.totalAppointments || 0 }}
+        </p>
+        <span class="text-lg font-medium text-sm">Atendimentos Realizados</span>
+      </div>
+    </p-card>
+
+    <p-card styleClass="border-round-3xl border-transparent card-shadow mb-4">
+      <ng-template pTemplate="header">
+        <div class="relative">
+          <p-tag
+            [severity]="
+              statisticsData()?.percentageGrowthComparedLastMonthSchedulesFuture?.startsWith(
+                '-'
+              )
+                ? 'danger'
+                : 'success'
+            "
+            styleClass="border-round-md"
+            value="{{
+              statisticsData()?.percentageGrowthComparedLastMonthSchedulesFuture?.startsWith(
+                '-'
+              )
+                ? ''
+                : '+'
+            }}{{
+              statisticsData()?.percentageGrowthComparedLastMonthSchedulesFuture
+            }}"
+            class="absolute"
+            [style.right.px]="10"
+            [style.top.px]="10"
+          />
+        </div>
+      </ng-template>
+      <div class="text-center">
+        <p class="text-7xl font-bold text-900 m-0">
+          {{ statisticsData()?.schedulesFuture || 0 }}
+        </p>
+        <span class="text-lg font-medium text-sm">Agendamentos Futuros</span>
+      </div>
+    </p-card>
+
+    <p-card styleClass="border-round-3xl border-transparent card-shadow mb-4">
+      <ng-template pTemplate="header">
+        <div class="relative">
+          <p-tag
+            [severity]="
+              statisticsData()?.percentageGrowthComparedLastMonthTotalRevenue?.startsWith(
+                '-'
+              )
+                ? 'danger'
+                : 'success'
+            "
+            styleClass="border-round-md"
+            value="{{
+              statisticsData()?.percentageGrowthComparedLastMonthTotalRevenue?.startsWith(
+                '-'
+              )
+                ? ''
+                : '+'
+            }}{{
+              statisticsData()?.percentageGrowthComparedLastMonthTotalRevenue
+            }}"
+            class="absolute"
+            [style.right.px]="10"
+            [style.top.px]="10"
+          />
+        </div>
+      </ng-template>
+      <div class="text-center">
+        <p class="text-7xl font-bold text-900 m-0">
+          {{ statisticsData()?.totalRevenueMonth || 0 | number : "1.2-2" }}
+        </p>
+        <span class="text-lg font-medium text-sm">Ganhos Totais</span>
+      </div>
+    </p-card>
+  </p-card>
+</div>

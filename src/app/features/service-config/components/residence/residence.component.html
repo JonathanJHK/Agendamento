@@ -1,0 +1,136 @@
+<div id="residence" class="grid fadein animation-duration-2000 h-full">
+  <div class="col-12 md:col-6 lg:col-6">
+    <div class="grid">
+      <div class="col-12">
+        <p-card styleClass="border-round-3xl border-transparent shadow-none">
+          <ng-template pTemplate="header">
+            <div class="px-4 pt-3 text-lg font-medium text-900">
+              Você está disponível <b>A Domicílio</b>?
+            </div>
+          </ng-template>
+
+          <ng-template pTemplate="content">
+            <form [formGroup]="formProfessionalEditProfile">
+              <div class="formgroup-inline">
+                <div class="field flex align-content-center">
+                  <p-inputSwitch
+                    formControlName="atHome"
+                    (onChange)="onAtHome()"
+                    id="switch-service-residence"
+                  />
+                  <label for="switch-service-residence" class="ml-2 font-medium"
+                    >Atendimento disponível</label
+                  >
+                </div>
+              </div>
+            </form>
+          </ng-template>
+        </p-card>
+      </div>
+      <div class="col-12">
+        <p-card
+          styleClass="border-round-3xl border-transparent shadow-none h-full"
+        >
+          <ng-template pTemplate="header">
+            <div class="px-4 pt-3 text-lg font-medium text-900">
+              Local de Atendimento
+            </div>
+          </ng-template>
+
+          <ng-template pTemplate="content">
+            <div class="grid">
+              <div class="col-7 md:col p-0">
+                <button
+                  pButton
+                  pRipple
+                  class="w-full"
+                  [text]="true"
+                  icon="pi pi-map-marker"
+                  size="small"
+                  severity="secondary"
+                  (click)="navigateToMapService()"
+                >
+                  <span class="md:ml-2">Definir nova área de atendimento</span>
+                </button>
+              </div>
+              <div class="col-5 md:col-3 p-0 align-content-center">
+                <button
+                  pButton
+                  pRipple
+                  size="small"
+                  (click)="navigateToMapService()"
+                  severity="secondary"
+                >
+                  <span class="p-button-label text-primary font-semibold"
+                    >Adicionar</span
+                  >
+                </button>
+              </div>
+            </div>
+            <p-divider />
+
+            <div class="grid mt-3">
+              <div class="col-12">
+                <p-table
+                  *ngIf="polygonsData$ | async as polygonsData"
+                  [value]="polygonsData || []"
+                  [paginator]="true"
+                  [rows]="3"
+                >
+                  <ng-template pTemplate="header">
+                    <div class="flex flex-row flex-wrap ml-2">
+                      <span class="font-medium">Áreas Ativas</span>
+                    </div>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-polygon>
+                    <tr>
+                      <td class="px-0">
+                        <div class="flex align-items-center">
+                          <i
+                            class="icon-svg icon-location icon-svg--size-default icon-color-map vertical-align-middle mr-2"
+                          ></i>
+                          <span class="text-sm">{{ polygon.name }}</span>
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage" let-polygon>
+                    <tr>
+                      <td
+                        class="text-center text-sm text-gray-400"
+                        [attr.colspan]="polygon?.length"
+                      >
+                        Ops! Parece que ainda não há nenhuma área de atendimento
+                        registrado. <br />
+                        Que tal adicionar uma nova área de atendimento agora?
+                      </td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="footer">
+                    <div
+                      class="flex align-items-center justify-content-center flex-wrap"
+                      *ngIf="polygonsData.length > 3"
+                    >
+                      <button
+                        pButton
+                        pRipple
+                        label="Ver todos"
+                        [text]="true"
+                        severity="info"
+                        class="w-full p-button-lg text-base border-0"
+                        (click)="navigateToMapService()"
+                      ></button>
+                    </div>
+                  </ng-template>
+                </p-table>
+              </div>
+            </div>
+          </ng-template>
+        </p-card>
+      </div>
+    </div>
+  </div>
+  <div class="col-12 md:col-6 lg:col-6">
+    <app-hours-service></app-hours-service>
+  </div>
+</div>

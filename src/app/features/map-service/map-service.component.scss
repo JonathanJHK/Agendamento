@@ -1,0 +1,164 @@
+::ng-deep #map-service {
+  .map-container {
+    border-radius: 16px;
+  }
+  .gm-ui-hover-effect {
+    display: none !important;
+  }
+  .gm-style-iw-ch {
+    padding-top: 12px !important;
+  }
+
+  @media screen and (min-width: 767px) {
+    .-translate-x-50 {
+      transform: translateX(-50%) !important;
+    }
+  }
+}
+
+#map-service {
+  .place-autocomplete-card {
+    position: absolute;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    z-index: 4;
+    width: 90%;
+  }
+
+  #polygon-name-card {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    display: none;
+    z-index: 5;
+    width: 95%;
+  }
+  .map-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 4;
+    border-radius: 16px;
+  }
+  #polygon-name-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  #polygon-name-card input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #edefff;
+    font-family: "Poppins", sans-serif;
+  }
+  #polygon-name-card button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #cancel-button {
+    background: #ccc;
+    color: black;
+    font-family: "Poppins", sans-serif;
+  }
+  #save-button {
+    background: var(--linear-gradient-primary);
+    color: white;
+    font-family: "Poppins", sans-serif;
+  }
+
+  #map {
+    position: relative;
+  }
+
+  .p-button--padding-square {
+    padding: 0.5rem;
+  }
+
+  @media screen and (min-width: 768px) {
+
+    .place-autocomplete-card {
+      position: absolute;
+      left: 50%;
+      top: 20px;
+      transform: translateX(-95%);
+      background: white;
+      padding: 8px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      z-index: 4;
+      width: 50%;
+    }
+
+    #polygon-name-card {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      display: none;
+      z-index: 5;
+      width: 65%;
+    }
+
+    #polygon-name-card input {
+      width: 100%;
+      padding: 16px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #edefff;
+      font-family: "Poppins", sans-serif;
+    }
+    #polygon-name-card button {
+      padding: 16px 40px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #cancel-button {
+      background: #ccc;
+      color: black;
+      font-family: "Poppins", sans-serif;
+    }
+    #save-button {
+      background: var(--linear-gradient-primary);
+      color: white;
+      font-family: "Poppins", sans-serif;
+    }
+
+    .p-button--padding-square {
+      padding: 0.75rem;
+    }
+
+  }
+
+  .icon-color-map {
+    filter: var(--filter-color-gray-900) !important;
+  }
+}

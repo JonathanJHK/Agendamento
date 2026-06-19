@@ -1,0 +1,11 @@
+::ng-deep #residence {
+  .p-paginator {
+    display: none !important;
+  }
+}
+
+#residence {
+    .icon-color-map {
+        filter: var(--filter-color-gray-900) !important;
+      }
+}

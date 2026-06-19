@@ -1,0 +1,69 @@
+<div id="chat-notification" class="h-full">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none h-full">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">
+        Chat e Notificações
+      </div>
+    </ng-template>
+    <p-dataView [value]="chats">
+      <ng-template pTemplate="list" let-chats>
+        <div class="grid">
+          <div
+            class="col-12"
+            *ngFor="let item of chats; let first = first"
+            class="col-12"
+          >
+            <div class="grid card-shadow border-round-xl mb-3">
+              <div class="col-4 md:col-4 flex justify-content-center flex-wrap">
+                <div
+                  class="h-6rem w-6rem border-round-xl flex align-items-center justify-content-center my-auto"
+                >
+                  <img
+                    [src]="item.image"
+                    class="h-6rem w-6rem border-round-xl photo-image--fit"
+                  />
+                </div>
+              </div>
+              <div class="col-8 md:col-8 flex-1 gap-4">
+                <div class="grid">
+                  <div class="col-12">
+                    <p-tag styleClass="border-round-md bg-theme--primary">
+                      <span class="tag-id__text--xsmall"> #{{ item.id }} </span>
+                    </p-tag>
+                    <div class="text-sm font-medium text-900 mt-2">
+                      {{ item.name }}
+                    </div>
+                    <div class="font-light text-secondary text-xs p-text--ellipsis">{{
+                      item.category
+                    }}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template pTemplate="empty" let-chats>
+        <div class="text-center text-sm text-gray-400 md:pt-5">
+          Ops! Parece que não há notificações.<br />
+          Aguarde novas notificações.
+        </div>
+      </ng-template>
+      <ng-template pTemplate="footer">
+        <div
+          class="flex align-items-center justify-content-center flex-wrap"
+          *ngIf="chats.length > 3"
+        >
+          <button
+            pButton
+            pRipple
+            label="Ver todos"
+            [text]="true"
+            severity="info"
+            class="w-full p-button-lg text-base border-0"
+          ></button>
+        </div>
+      </ng-template>
+    </p-dataView>
+  </p-card>
+</div>

@@ -1,0 +1,23 @@
+<div id="avarege-rating-chart">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none p-0">
+    <div class="flex justify-content-center item--first">
+      <p-knob
+        styleClass="avarage-rating__graph--filter"
+        [(ngModel)]="avarage_rating"
+        [strokeWidth]="10"
+        valueColor="var(--highlight-bg)"
+        rangeColor="var(--surface-200)"
+        [valueTemplate]="avarage_rating.toFixed(1)"
+        [readonly]="true"
+        [size]="230"
+        [min]="0"
+        [max]="5"
+      />
+    </div>
+    <ng-template pTemplate="footer">
+      <div class="pt-2 pb-4 text-lg font-medium text-900 text-center">
+        Avaliação Média
+      </div>
+    </ng-template>
+  </p-card>
+</div>

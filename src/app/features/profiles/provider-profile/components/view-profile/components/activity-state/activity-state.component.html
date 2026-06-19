@@ -1,0 +1,86 @@
+<div id="profile_activity-state">
+  <p-card
+    styleClass="border-round-3xl border-transparent shadow-none p-4 md:p-6"
+  >
+    <ng-template pTemplate="header">
+      <i class="icon-svg icon-chart"></i>
+      <h3 class="font-medium text-900 m-0">Status da Conta</h3>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <div class="card">
+        @if(isProfessional()) {
+        <p-table [value]="activities" [tableStyle]="{ 'min-width': '20rem' }">
+          <ng-template pTemplate="header" let-columns>
+            <tr>
+              <th class="font-normal text-xs text-400">Data de Autorização</th>
+              <th class="font-normal text-xs text-400">Status</th>
+              @if (permission_approval === true) {
+              <th class="font-normal text-xs text-400" style="width: 20%">Aprovação</th>
+              }
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-activity let-columns="columns">
+            <tr>
+              <td class="font-normal text-sm text-500">
+                {{
+                  professionalUser?.authorizedDate
+                    ? (professionalUser?.authorizedDate | date : "longDate")
+                    : "Não informado"
+                }}
+              </td>
+
+              <td>
+                <p-tag
+                  styleClass="w-7rem h-2rem"
+                  [severity]="
+                  getStatusSeverity(
+                      professionalUser?.staffStatusName || 'Aguardando Aprovação'
+                    )
+                  "
+                >
+                  <span class="font-light text-sm text-center">{{
+                    professionalUser?.staffStatusName | firstWord
+                  }}</span>
+                </p-tag>
+              </td>
+              @if (permission_approval === true) {
+              <td>
+                <div class="flex">
+                  @if (professionalUser?.authorized === false || professionalUser?.authorized === null) {
+                  <p-button
+                    icon="pi pi-check"
+                    styleClass="bg-button--success flex-1 align-items-center justify-content-center mr-1 md:mr-2"
+                    [text]="true"
+                    severity="success"
+                    size="small"
+                    pTooltip="Aprovar"
+                    tooltipPosition="top"
+                    (onClick)="onStatusChange.emit(true)"
+                  />
+                  } @if (professionalUser?.staffStatusName === 'Aguardando Aprovação' || professionalUser?.staffStatusName === null) {
+                  <p-button
+                    icon="pi pi-times"
+                    styleClass="bg-button--danger flex-auto align-items-center justify-content-center"
+                    [text]="true"
+                    severity="danger"
+                    size="small"
+                    pTooltip="Reprovar"
+                    tooltipPosition="top"
+                    (onClick)="onStatusChange.emit(false)"
+                  />
+                  }
+                </div>
+              </td>
+              }
+            </tr>
+          </ng-template>
+        </p-table>
+        } @else if(isAdmin()) {
+        <p class="text-sm text-gray-400">
+          Não há Status de Utilização para esse Usuário
+        </p>
+        }
+      </div>
+    </ng-template>
+  </p-card>
+</div>

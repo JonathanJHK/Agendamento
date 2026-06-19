@@ -1,0 +1,38 @@
+::ng-deep #info-card {
+  .avatar--size__xxlarge {
+    width: 8.5rem;
+    height: 8.5rem;
+    font-size: 3rem;
+    border: 5px solid white;
+    .p-avatar-icon {
+      font-size: 3rem;
+    }
+  }
+
+  .p-card-body {
+    padding: 0;
+  }
+
+  .icon--padding-left.p-inputtext {
+    padding-left: 2.5rem;
+  }
+
+  .padding-left-2 {
+    padding-left: 2.5rem !important;
+  }
+}
+
+#info-card {
+  .border-theme--round {
+    transform: rotate(180deg);
+    transform-origin: 0 0;
+    background: var(--primary-color);
+    border-radius: 5px;
+  }
+
+  .avatar__border {
+    border-radius: 50%;
+    padding: 5px;
+    background-image: var(--border-color-theme--avatar-top);
+  }
+}

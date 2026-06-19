@@ -1,0 +1,18 @@
+<div id="customer-profile" class="grid nested-grid fadein animation-duration-2000">
+  <div class="col-12 md:col-5 lg:col-4">
+    <app-info-card *ngIf="this.user" [user]="this.user"/>
+  </div>
+  <div class="col-12 md:col-7 lg:col-8">
+      <div class="grid">
+          <div class="col-12">
+              <app-about-me *ngIf="this.user" [user]="this.user"/>
+          </div>
+          <div class="col-12">
+              <app-activity-state *ngIf="this.user" [user]="this.user"/>
+          </div>
+          <div class="col-12 pb-0">
+              <app-specialty *ngIf="false" [user]="this.user"/>
+          </div>
+      </div>
+  </div>
+</div>

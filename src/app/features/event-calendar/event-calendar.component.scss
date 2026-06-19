@@ -1,0 +1,169 @@
+::ng-deep #event-calendar {
+  .p-card-body {
+    padding: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .p-card-body {
+      padding: 0;
+    }
+  }
+}
+
+::ng-deep #event-calendar {
+
+  // estilizando os botões do cabeçalho do calendário
+  .fc-header-toolbar {
+    display: flex !important;
+    flex-wrap: wrap !important; /* Permite que os botões quebrem para a linha de baixo, se necessário */
+    justify-content: space-between !important; /* Espalha os botões de forma mais flexível */
+    margin-bottom: 0.75rem !important;
+  }
+
+  .fc-prev-button,
+  .fc-next-button,
+  .fc-today-button {
+    background-color: var(--primary-color) !important;
+    color: var(--primary-color-text) !important;
+    border: none !important;
+  }
+
+  .fc-button-active {
+    background-color: var(--primary-color-hover) !important;
+  }
+
+  .fc-prev-button {
+    border-top-left-radius: 0.75rem !important;
+    border-bottom-left-radius: 0.75rem !important;
+  }
+
+  .fc-next-button {
+    border-top-right-radius: 0.75rem !important;
+    border-bottom-right-radius: 0.75rem !important;
+  }
+
+  .fc-button {
+    background-color: var(--primary-color);
+    color: var(--primary-color-text) !important;
+    border-color: var(--primary-color) !important;
+  }
+
+  .fc-dayGridMonth-button.fc-button {
+    border-top-left-radius: 0.75rem !important;
+    border-bottom-left-radius: 0.75rem !important;
+  }
+
+  .fc-listWeek-button.fc-button {
+    border-top-right-radius: 0.75rem !important;
+    border-bottom-right-radius: 0.75rem !important;
+  }
+
+  .fc .fc-toolbar-title {
+    margin-top: 0.75rem;
+    font-size: 1.2em;
+    text-transform: uppercase;
+    color: var(--surface-600) !important;
+  }
+
+  .fc-daygrid-event-dot {
+    border-color: var(--primary-color) !important;
+  }
+
+  .fc-h-event {
+    background: var(--linear-gradient-primary);
+    border-color: var(--linear-gradient-primary) !important;
+  }
+
+  .fc-v-event {
+    background: var(--primary-color);
+    border-color: var(--linear-gradient-primary) !important;
+  }
+
+  .fc-header-toolbar.fc-toolbar {
+    .fc-toolbar-chunk {
+      text-align-last: right;
+    }
+  }
+
+  // estilizando a borda do calendário
+  .fc .fc-scrollgrid-section-sticky > * {
+    background: var(--linear-gradient-primary);
+    color: white;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+  }
+
+  .fc .fc-scrollgrid {
+    border-radius: 0.75rem;
+  }
+
+  .fc .fc-scrollgrid-section > td {
+    border-bottom-right-radius: 0.75rem;
+    border-bottom-left-radius: 0.75rem;
+  }
+
+  .fc-theme-standard .fc-list-day-cushion {
+    background: var(--linear-gradient-primary);
+    color: white;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+  }
+
+  // estilizando a listagem
+  .fc-theme-standard .fc-list {
+    border: none !important;
+  }
+
+  .fc .fc-list-event-dot {
+    border: calc(var(--fc-list-event-dot-width) / 2) solid
+      var(--primary-color) !important;
+  }
+
+  @media (max-width: 768px) {
+    /* Para dispositivos móveis */
+    .fc-header-toolbar {
+      flex-direction: column !important; /* Muda a direção para coluna em telas pequenas */
+      align-items: center !important; /* Centraliza os itens */
+      flex-direction: column !important;
+      margin-bottom: 0 !important;
+    }
+
+    .fc-header-toolbar > * {
+      margin: 5px 0; /* Adiciona margens entre os itens */
+    }
+
+    .fc-prev-button,
+    .fc-next-button,
+    .fc-today-button {
+      font-size: 12px !important; /* Tamanho dos ícones e textos dos botões */
+      background-color: var(--primary-color) !important;
+      color: var(--primary-color-text) !important;
+      border: none !important;
+    }
+
+    .fc-button {
+      font-size: 14px !important; /* Ajuste os botões para tamanhos menores em telas pequenas */
+      background-color: var(--primary-color) !important;
+      color: var(--primary-color-text) !important;
+      border: none !important;
+    }
+
+    .fc td,
+    .fc th {
+      font-size: smaller !important;
+    }
+
+    .fc .fc-toolbar-title {
+      font-size: 1em;
+      margin-top: 0.75rem;
+      margin-left: 0;
+      text-transform: uppercase;
+    }
+
+    .fc-header-toolbar.fc-toolbar {
+      .fc-toolbar-chunk {
+        text-align-last: center;
+      }
+    }
+  }
+}

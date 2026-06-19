@@ -1,0 +1,42 @@
+<div id="faq" class="fadein animation-duration-2000 mt-2">
+  <div class="select-button-container mb-2">
+    <p-selectButton
+      [options]="faqTags"
+      [(ngModel)]="selectedTag"
+      [multiple]="false"
+      styleClass="custom-select-button"
+      (onChange)="filterFaqByTag()"
+    >
+      <ng-template let-item pTemplate>
+        <span class="text-xs md:text-sm z-1">{{ item.label }}</span>
+      </ng-template>
+    </p-selectButton>
+  </div>
+
+  <div class="mb-4 md:mb-5">
+    <p-iconField iconPosition="left">
+      <p-inputIcon styleClass="pi pi-search" />
+      <input
+        type="text"
+        pInputText
+        class="w-full border-0 border-round-xl input-search__text text-sm md:text-base"
+        [(ngModel)]="searchText"
+        (input)="filterFaqByTag()"
+        placeholder="Qual é a sua dúvida?"
+      />
+    </p-iconField>
+  </div>
+
+  @for (faq of filteredFaqs; track $index) {
+  <p-panel
+    styleClass="mb-4 border-round-xl"
+    [header]="faq.question"
+    [toggleable]="true"
+    [collapsed]="$index != 0"
+  >
+    <p-divider styleClass="mt-0 mb-3" />
+    <p class="text-sm white-space-pre-line m-0">{{ faq.answer }}</p>
+    <p class="text-xs text-gray-400 mb-0">Tags: {{ faq.tags.join(", ") }}</p>
+  </p-panel>
+  }
+</div>

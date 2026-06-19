@@ -1,0 +1,80 @@
+stages:
+  - build-dev
+  - deploy-dev
+  - build-prod
+  - deploy-prod
+
+.runners:
+  tags:
+    - engrene-router-goo-dev
+    - engrene-fastfisio-prod
+
+variables:
+  API_PORT: "4000"
+
+.build:
+  image: docker:dind
+  stage: build
+  variables:
+    DOCKERFILE: $CI_PROJECT_DIR/Dockerfile
+  before_script:
+    - echo $DOCKER_TAG
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+  script:
+    - docker build --build-arg ENV_ARG=$DOCKER_TAG -t $CI_REGISTRY_IMAGE:$DOCKER_TAG .
+    - docker push $CI_REGISTRY_IMAGE:$DOCKER_TAG
+  services:
+    - docker:dind
+
+.deploy:
+  stage: deploy-dev
+  before_script:
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+  script:
+    - docker rm -f $CI_PROJECT_NAME
+    - docker pull $CI_REGISTRY_IMAGE:$DOCKER_TAG
+    - docker run --name $CI_PROJECT_NAME -d -p "$API_PORT:80" --restart always $CI_REGISTRY_IMAGE:$DOCKER_TAG
+
+docker-build-dev:
+  stage: build-dev
+  variables:
+    DOCKER_TAG: dev
+  only:
+    - dev
+  extends:
+    - .build
+
+docker-deploy-dev:
+  stage: deploy-dev
+  tags:
+    - engrene-router-goo-dev
+  variables:
+    DOCKER_TAG: dev
+  only:
+    - dev
+  needs:
+    - ["docker-build-dev"]
+  extends:
+    - .deploy
+
+docker-build-prod:
+  stage: build-prod
+  variables:
+    DOCKER_TAG: prod
+  only:
+    - main
+  extends:
+    - .build
+
+docker-deploy-prod:
+  stage: deploy-prod
+  tags:
+    - engrene-fastfisio-prod
+  variables:
+    DOCKER_TAG: prod
+  only:
+    - main
+  needs:
+    - ["docker-build-prod"]
+  extends:
+    - .deploy

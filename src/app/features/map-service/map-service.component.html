@@ -1,0 +1,127 @@
+<div id="map-service" class="fadein animation-duration-2000">
+  <h2 class="font-semibold mt-0 mb-2 pl-2">Atendimento a Domicílio</h2>
+  <div class="grid md:h-screen">
+    <div class="col-12 md:col-4">
+      <p-card
+        styleClass="border-round-3xl border-transparent shadow-none md:h-full"
+      >
+        <ng-template pTemplate="header">
+          <div class="px-4 pt-4 text-lg font-medium text-900">Áreas Ativas</div>
+        </ng-template>
+
+        <ng-template pTemplate="content">
+          <p-table [value]="polygons">
+            <ng-template pTemplate="body" let-polygon>
+              <tr>
+                <td class="px-1 md:px-2">
+                  <div class="flex align-items-center">
+                    <i
+                      class="icon-svg icon-location icon-svg--size-default icon-color-map vertical-align-middle mr-2"
+                    ></i>
+                    <span class="text-sm md:text-base">{{ polygon.name }}</span>
+                  </div>
+                </td>
+                <td class="px-0">
+                  <div class="flex justify-content-end gap-1">
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      class="bg-primary border-none p-button--padding-square"
+                      pTooltip="Localizar"
+                      tooltipPosition="top"
+                      (click)="focusPolygon(polygon)"
+                    >
+                      <i class="pi pi-eye text-xs md:text-sm"></i>
+                    </button>
+                    <button
+                      pButton
+                      pRipple
+                      class="bg-button--danger border-none p-button--padding-square"
+                      pTooltip="Remover"
+                      tooltipPosition="top"
+                      (click)="opendDeleteModal(polygon)"
+                    >
+                      <i class="pi pi-times text-xs md:text-sm"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage" let-polygon>
+              <tr>
+                <td
+                  class="text-center text-sm text-gray-400"
+                  [attr.colspan]="polygon?.length"
+                >
+                  Ops! Parece que ainda não há nenhuma área de atendimento
+                  registrada para este profissional. <br />
+                  Que tal desenhar no mapa ao lado para registrar uma nova área
+                  de atendimento a domicílio?
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </ng-template>
+      </p-card>
+    </div>
+    <div id="map" class="col-12 md:col-8 h-screen md:h-full">
+      <google-map [options]="options" height="100%" width="100%"></google-map>
+      <p-messages
+        severity="info"
+        styleClass="z-1 -translate-x-50 absolute left-0 md:left-50 bottom-0 pl-3 md:pl-0 pb-3 w-9 md:w-auto"
+      >
+        <ng-template pTemplate>
+          <i class="pi pi-info-circle text-xl"></i>
+          <div class="ml-2 text-sm">Desenhe sua área de atendimento.</div>
+        </ng-template>
+      </p-messages>
+      <div class="place-autocomplete-card">
+        <input
+          type="text"
+          id="input-place-searchbox"
+          pInputText
+          placeholder="Pesquise pelo endereço"
+          class="shadow-none w-full p-inputtext-sm"
+          variant="filled"
+          #inputPlaceSearchBox
+        />
+      </div>
+      <div #mapOverlay class="map-overlay" id="map-overlay"></div>
+      <div #polygonCard id="polygon-name-card">
+        <label for="polygon-name">Defina um nome para a região</label>
+        <input
+          type="text"
+          id="polygon-name"
+          [(ngModel)]="polygonName"
+          placeholder="Nome da Região"
+        />
+        <div class="grid">
+          <div class="col-6">
+            <button id="cancel-button" class="w-full" (click)="cancelNaming()">
+              Cancelar
+            </button>
+          </div>
+          <div class="col-6">
+            <button id="save-button" class="w-full" (click)="savePolygonName()">
+              Salvar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p-confirmDialog styleClass="md:w-20rem">
+    <ng-template pTemplate="message" let-message>
+      <div
+        class="flex align-items-center w-full gap-2 md:gap-3 border-bottom-1 surface-border"
+      >
+        <i class="pi pi-exclamation-triangle text-2xl"></i>
+        <p class="text-sm">
+          {{ message.message }}
+        </p>
+      </div>
+    </ng-template>
+  </p-confirmDialog>
+</div>

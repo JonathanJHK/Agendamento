@@ -1,0 +1,33 @@
+<div
+  id="appointments"
+  class="grid nested-grid fadein animation-duration-2000 flex-column-reverse md:flex-row"
+>
+  <div class="col-12 md:col-5 lg:col-5">
+    <div class="flex mb-3 w-full">
+      <p-selectButton
+        [options]="appointmentOptions"
+        [(ngModel)]="appointmentStatusSelected"
+        [multiple]="false"
+        styleClass="custom-select-button"
+        optionValue="value"
+        optionLabel="label"
+        (onOptionClick)="filterAppointments()"
+      >
+        <ng-template let-item pTemplate>
+          <span class="text-xs md:text-sm z-1">{{ item.label }}</span>
+        </ng-template>
+      </p-selectButton>
+    </div>
+    <app-appointments-list
+      (onAppointmentSelected)="selectAppointment($event)"
+      (onPageChange)="onPageChange($event)"
+      [listNextAppointments]="listNextAppointments$ | async"
+      [pagination]="pagination"
+    ></app-appointments-list>
+  </div>
+  <div class="col-12 md:col-7 lg:col-7">
+    <app-appointments-details
+      [appointmentSelected]="appointmentSelected"
+    ></app-appointments-details>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+::ng-deep #help-center {
+  .p-tabview .p-tabview-nav li .p-tabview-nav-link {
+    background: none !important;
+    padding: 0.5rem 1.125rem !important;
+    border: 0 !important;
+  }
+
+  .p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+    font-weight: 700 !important;
+  }
+
+  .p-tabview .p-tabview-nav {
+    background: none !important;
+    border-bottom: none !important;
+  }
+
+  .p-tabview .p-tabview-panels {
+    background: none !important;
+  }
+
+}

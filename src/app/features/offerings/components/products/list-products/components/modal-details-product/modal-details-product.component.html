@@ -1,0 +1,72 @@
+<div class="card flex justify-content-center">
+  <p-dialog
+    header="Detalhes do Produto"
+    [(visible)]="visible"
+    (onHide)="onClose()"
+    [modal]="true"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '65vw' }"
+    [draggable]="true"
+    [resizable]="false"
+  >
+    <ng-template pTemplate="content">
+      <div class="grid">
+        <div class="field col-12 md:col-3">
+          <label class="font-light text-600 text-sm mb-0">ID</label>
+          <p class="m-0">
+            <p-tag styleClass="border-round-md bg-theme--primary">
+              <span class="font-medium overflow-hidden md:text-overflow-ellipsis max-w-full md:max-w-8rem xl:max-w-full"> #{{ product.id }} </span>
+            </p-tag>
+          </p>
+        </div>
+        <div class="field col-12 md:col-6">
+          <label class="font-light text-600 text-sm mb-0">Nome</label>
+          <p class="m-0">
+            <span class="font-medium text-900"> {{ product.name }} </span>
+          </p>
+        </div>
+        <div class="field col-12 md:col-3">
+          <label class="font-light text-600 text-sm mb-0">Status</label>
+          <p class="m-0">
+            <p-tag
+              styleClass="w-7rem h-2rem"
+              [severity]="product.active ? 'success' : 'danger'"
+            >
+              <span class="font-normal text-xs text-center">{{
+                product.active ? "Ativo" : "Inativo"
+              }}</span>
+            </p-tag>
+          </p>
+        </div>
+
+        <div class="field col-12 md:col-12">
+          <label class="font-light text-600 text-sm mb-0">Descrição</label>
+          <p class="m-0">
+            <span class="font-medium text-900">
+              {{ product.description || "Sem descrição sobre o serviço" }}</span
+            >
+          </p>
+        </div>
+
+        <div class="field col-12 md:col-9">
+          <label class="font-light text-600 text-sm mb-0"
+            >Tipo de produto</label
+          >
+          <p class="m-0">
+            <span class="font-medium text-900">
+              {{ product.productTypeName }}</span
+            >
+          </p>
+        </div>
+        <div class="field col-12 md:col-3">
+          <label class="font-light text-600 text-sm mb-0">Preço</label>
+          <p class="m-0">
+            <span class="font-medium text-900">
+              {{ product.price | currency : "BRL" }}
+            </span>
+          </p>
+        </div>
+      </div>
+    </ng-template>
+  </p-dialog>
+</div>

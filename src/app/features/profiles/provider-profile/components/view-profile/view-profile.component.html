@@ -1,0 +1,18 @@
+<div id="view-profile" class="grid nested-grid fadein animation-duration-2000">
+    <div class="col-12 md:col-5 lg:col-4">
+       <app-info-card *ngIf="this.user && this.roleUser" [user]="this.user" [roleUser]="this.roleUser" [permissionEditProfile]="this.permissionEditProfile" (updateProfile)="onEditProfile($event.value)"/>
+    </div>
+    <div class="col-12 md:col-7 lg:col-8">
+        <div class="grid">
+            <div class="col-12">
+                <app-about-me *ngIf="this.user && this.roleUser" [user]="this.user" [roleUser]="this.roleUser" [permissionEditProfile]="this.permissionEditProfile" (updateProfile)="onEditProfile($event.value)" [loading]="loading"/>
+            </div>
+            <div class="col-12">
+                <app-activity-state *ngIf="this.user && this.roleUser" [user]="this.user" [roleUser]="this.roleUser" (onStatusChange)="onStatusChange($event)"/>
+            </div>
+            <div class="col-12 pb-0">
+                <app-specialty *ngIf="this.user && this.roleUser" [user]="this.user" [roleUser]="this.roleUser"/>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,229 @@
+.carrousel-login--position {
+  position: absolute;
+  top: 40%;
+  width: 50%;
+}
+
+@media screen and (min-width: 768px) {
+  .box-clippath--horizontal--rounded {
+    clip-path: polygon(
+      10.07% 100%,
+      10.07% 100%,
+      9.557% 99.971%,
+      9.068% 99.888%,
+      8.611% 99.755%,
+      8.191% 99.576%,
+      7.814% 99.355%,
+      7.487% 99.097%,
+      7.215% 98.805%,
+      7.006% 98.485%,
+      6.866% 98.14%,
+      6.8% 97.775%,
+      0.038% 2.463%,
+      0.038% 2.463%,
+      0.056% 2.068%,
+      0.162% 1.692%,
+      0.349% 1.34%,
+      0.609% 1.017%,
+      0.935% 0.729%,
+      1.321% 0.481%,
+      1.758% 0.279%,
+      2.24% 0.128%,
+      2.759% 0.033%,
+      3.308% 0%,
+      100% 0%,
+      100% 100%,
+      10.07% 100%
+    );
+  }
+
+  .bg-login--width {
+    width: 110%;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .background-login__screen--small {
+    background-image: url(../../../../assets/images/background/login-background.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+}
+
+.box-clippath--vertical--rounded {
+  clip-path: polygon(
+    calc(100% - 28.5px) calc(100% - 0.90000000000001px),
+    32.2px calc(100% - 0.90000000000001px),
+    32.2px calc(100% - 0.90000000000001px),
+    26.973px calc(100% - 1.321px),
+    22.016px calc(100% - 2.54px),
+    17.395px calc(100% - 4.491px),
+    13.176px calc(100% - 7.108px),
+    9.425px calc(100% - 10.325px),
+    6.208px calc(100% - 14.076px),
+    3.591px calc(100% - 18.295px),
+    1.64px calc(100% - 22.916px),
+    0.421px calc(100% - 27.873px),
+    5.3248111102418e-31px calc(100% - 33.1px),
+    0px 87.4px,
+    0px 87.4px,
+    0.1942px 84.5609px,
+    0.7616px 81.8232px,
+    1.6794px 79.2163px,
+    2.9248px 76.7696px,
+    4.475px 74.5125px,
+    6.3072px 72.4744px,
+    8.3986px 70.6847px,
+    10.7264px 69.1728px,
+    13.2678px 67.9681px,
+    16px 67.1px,
+    calc(100% - 30.8px) 0.700002px,
+    calc(100% - 30.8px) 0.700002px,
+    calc(100% - 26.1225px) 0.019601458px,
+    calc(100% - 21.568px) 0.212801024px,
+    calc(100% - 17.2235px) 1.211200686px,
+    calc(100% - 13.176px) 2.946400432px,
+    calc(100% - 9.5125px) 5.35000025px,
+    calc(100% - 6.3200000000001px) 8.353600128px,
+    calc(100% - 3.6855px) 11.888800054px,
+    calc(100% - 1.696px) 15.887200016px,
+    calc(100% - 0.43850000000003px) 20.280400002px,
+    calc(100% - 5.6843418860808e-14px) 25px,
+    calc(100% - 0px) calc(100% - 29.4px),
+    calc(100% - 0px) calc(100% - 29.4px),
+    calc(100% - 0.37139999999999px) calc(100% - 24.7869px),
+    calc(100% - 1.4471999999999px) calc(100% - 20.4072px),
+    calc(100% - 3.1698px) calc(100% - 16.3203px),
+    calc(100% - 5.4816px) calc(100% - 12.5856px),
+    calc(100% - 8.325px) calc(100% - 9.2625px),
+    calc(100% - 11.6424px) calc(100% - 6.4104px),
+    calc(100% - 15.3762px) calc(100% - 4.0887px),
+    calc(100% - 19.4688px) calc(100% - 2.3568px),
+    calc(100% - 23.8626px) calc(100% - 1.2741px),
+    calc(100% - 28.5px) calc(100% - 0.90000000000001px)
+  );
+}
+
+::ng-deep #login-admin {
+  .p-password input {
+    width: 100%;
+    padding-left: 2.5rem;
+    border-radius: 14px;
+    background-color: #e8ebed;
+  }
+
+  input::placeholder {
+    font-weight: 400;
+    font-size: 0.875rem !important;
+    word-wrap: break-word;
+  }
+
+  .p-tabview-ink-bar {
+    width: 0 !important;
+  }
+
+  // Login Staff Custom
+  @media screen and (min-width: 768px) {
+    .p-tabview-nav {
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      display: flex !important;
+      border: none;
+
+      background: var(--linear-gradient-primary);
+      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+      .p-tabview
+      .p-tabview-nav
+      li.p-highlight
+      .p-tabview-nav-link {
+      border-width: 0 0 4px 0;
+      border-image: var(--linear-gradient-primary) 5%;
+      padding-bottom: 10px;
+
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .p-tabview .p-tabview-nav .p-tabview-nav-link {
+      background: var(--linear-gradient-primary);
+      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      font-weight: 500;
+    }
+
+    .md\:top-68 {
+      top: 68%;
+    }
+  }
+
+  @media screen and (max-width: 767px) {
+    .p-tabview-nav {
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      display: flex !important;
+      border: none;
+
+      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+      .p-tabview
+      .p-tabview-nav
+      li.p-highlight
+      .p-tabview-nav-link {
+      font-size: 1.125rem;
+      font-weight: 700;
+      border-color: transparent transparent white transparent;
+      padding-bottom: 10px;
+      border-radius: 2px;
+    }
+
+    .p-tabview .p-tabview-nav .p-tabview-nav-link {
+      border-color: transparent;
+      -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      font-weight: 500;
+    }
+
+    .p-tabview-panels {
+      margin-top: 15%;
+      padding-top: 8%;
+      clip-path: polygon(
+        0% 10.408%,
+        0% 10.408%,
+        0.064% 9.8%,
+        0.25% 9.22%,
+        0.549% 8.674%,
+        0.953% 8.17%,
+        1.451% 7.714%,
+        2.035% 7.314%,
+        2.697% 6.977%,
+        3.426% 6.71%,
+        4.215% 6.52%,
+        5.053% 6.414%,
+        93.838% 0.104%,
+        93.838% 0.104%,
+        94.813% 0.094%,
+        95.746% 0.201%,
+        96.624% 0.414%,
+        97.433% 0.724%,
+        98.157% 1.122%,
+        98.781% 1.599%,
+        99.293% 2.144%,
+        99.676% 2.748%,
+        99.917% 3.402%,
+        100% 4.097%,
+        100% 100%,
+        0% 100%,
+        0% 10.408%
+      );
+    }
+  }
+}

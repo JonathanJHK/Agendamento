@@ -1,0 +1,82 @@
+<div id="payment-table" class="fadein animation-duration-2000">
+  <p-blockUI
+    styleClass="border-round-3xl"
+    [target]="tableStatement"
+    [blocked]="true"
+  >
+    <i class="pi pi-lock" style="font-size: 3rem"></i>
+  </p-blockUI>
+  <p-card
+    #tableStatement
+    styleClass="border-round-3xl border-transparent shadow-none h-full"
+  >
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">
+        Extrato Financeiro
+      </div>
+    </ng-template>
+    <p-table
+      [value]="transactions || []"
+      [paginator]="true"
+      [loading]="loading"
+      [rows]="10"
+      [lazy]="true"
+      [totalRecords]="totalRecords"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      [rowsPerPageOptions]="[5, 10, 20]"
+      (onPage)="onPageChange($event)"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th class="text-xs font-light">Data/Hora</th>
+          <th class="text-xs font-light">Recebido via</th>
+          <th class="text-xs font-light">Valor de Venda</th>
+          <th class="text-xs font-light">Taxas</th>
+          <th class="text-xs font-light">Outros</th>
+          <th class="text-xs font-light">Valor de Repasse</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-transaction>
+        <tr>
+          <td>
+            <span class="font-medium text-900 text-sm">{{
+              transaction.code
+            }}</span>
+          </td>
+          <td>
+            <span class="font-light text-600 text-sm">{{
+              transaction.name
+            }}</span>
+          </td>
+          <td>
+            <span class="font-light text-600 text-sm">{{
+              transaction.category
+            }}</span>
+          </td>
+          <td>
+            <span class="font-light text-600 text-sm">{{
+              transaction.quantity
+            }}</span>
+          </td>
+          <td>
+            <span class="font-light text-600 text-sm">{{
+              transaction.code
+            }}</span>
+          </td>
+          <td>
+            <span class="font-light text-600 text-sm">{{
+              transaction.quantity
+            }}</span>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td class="text-sm text-gray-400" colspan="7">
+            Nenhum extrato encontrado.
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>

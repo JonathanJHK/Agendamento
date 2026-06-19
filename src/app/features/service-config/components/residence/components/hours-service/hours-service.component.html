@@ -1,0 +1,161 @@
+<div id="hours-service" class="h-full">
+  <form [formGroup]="scheduleForm" (ngSubmit)="onSubmit()">
+    <p-card styleClass="border-round-3xl border-transparent shadow-none h-full">
+      <ng-template pTemplate="header">
+        <div class="px-4 pt-3 text-lg font-medium text-900">
+          <div class="flex justify-content-between">
+            <div>Horário de Atendimento</div>
+            <div></div>
+            <div>
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-clock"
+                class="p-button-xs bg-primary-100 border-primary-100 text-primary-700"
+                (click)="startEdit()"
+                *ngIf="!isEditing"
+              >
+                <label class="font-bold ml-1 cursor-pointer">Editar</label>
+              </button>
+              <div *ngIf="isEditing" class="flex gap-2">
+                <button
+                  pButton
+                  pRipple
+                  type="submit"
+                  class="p-2 bg-button--success border-none"
+                  pTooltip="Salvar"
+                  tooltipPosition="top"
+                  [disabled]="scheduleForm.invalid || loading"
+                >
+                  <i class="pi pi-check text-xs"></i>
+                </button>
+                <button
+                  pButton
+                  pRipple
+                  class="p-2 bg-button--danger border-none"
+                  pTooltip="Cancelar"
+                  tooltipPosition="top"
+                  (click)="cancelEdit()"
+                >
+                  <i class="pi pi-times text-xs"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+
+        <div formGroupName="schedules">
+          <div
+            class="grid border-bottom-1 border-200 mb-2 md:mx-3"
+            *ngFor="let schedule of schedules.controls; let i = index"
+          >
+              <div [formGroupName]="i" class="col-12 md:col-4 md:py-3">
+                <div class="flex flex-nowrap">
+                  <p-inputSwitch
+                    class="small-input-switch"
+                    formControlName="dayOff"
+                    [trueValue]="false"
+                    [falseValue]="true"
+                    styleClass="vertical-align-middle"
+                    (onChange)="updateEnabledSchedule(i)"
+                  />
+                  <label class="ml-2 font-medium">{{
+                    daysOfWeek[i].label
+                  }}</label>
+                </div>
+              </div>
+              <div [formArrayName]="i" class="col-12 md:col-8 md:py-3 px-0">
+                <div formArrayName="workPeriods">
+                  <span *ngIf="!isEditing">
+                    <div
+                      class="flex align-items-center justify-content-center mb-1"
+                      *ngFor="
+                        let workPeriod of getWorkPeriods(i).controls;
+                        let j = index
+                      "
+                      [formGroupName]="j"
+                    >
+                      <label class="font-medium white-space-nowrap"
+                        >{{ workPeriod.value.startTime }} -
+                        {{ workPeriod.value.endTime }}
+                      </label>
+                    </div>
+                  </span>
+                  <span *ngIf="isEditing">
+                    <div
+                      *ngFor="
+                        let workPeriod of getWorkPeriods(i).controls;
+                        let j = index
+                      "
+                      [formGroupName]="j"
+                      class="flex align-items-center justify-content-center gap-2 mb-2"
+                    >
+                      <p-calendar
+                        formControlName="startTime"
+                        timeOnly="true"
+                        hourFormat="24"
+                        dataType="string"
+                        class="w-4"
+                        [inputStyleClass]="
+                          'p-inputtext-xs ' +
+                          (getWorkPeriods(i).controls[j].get('startTime')
+                            ?.errors
+                            ? 'ng-invalid ng-dirty'
+                            : '')
+                        "
+                      ></p-calendar>
+                      <span class="font-medium">-</span>
+                      <p-calendar
+                        formControlName="endTime"
+                        timeOnly="true"
+                        hourFormat="24"
+                        dataType="string"
+                        class="w-4"
+                        [inputStyleClass]="
+                          'p-inputtext-xs ' +
+                          (getWorkPeriods(i).controls[j].get('endTime')
+                            ?.errors
+                            ? 'ng-invalid ng-dirty'
+                            : '')
+                        "
+                      ></p-calendar>
+                      <button
+                        pButton
+                        pRipple
+                        type="button"
+                        icon="pi pi-trash"
+                        class="p-button-xs p-button-text text-primary-400 vertical-align-middle"
+                        (click)="removeWorkPeriod(i, j)"
+                      ></button>
+                    </div>
+                  </span>
+
+                    <div
+                      class="flex align-items-center justify-content-center"
+                      *ngIf="getWorkPeriods(i).controls.length === 0"
+                    >
+                      <label class="text-center text-sm text-gray-400"
+                        >Sem Horários</label
+                      >
+                    </div>
+                </div>
+              </div>
+              <div [formGroupName]="i" *ngIf="isEditing" class="col-12 md:col-12 pt-1 pb-3 border-top-1 border-200 px-0">
+                <div class="flex align-items-center justify-content-start">
+                  <button
+                    pButton
+                    type="button"
+                    label="Adicionar Intervalo"
+                    icon="pi pi-plus"
+                    class="p-button-xs p-button-text text-primary-400 white-space-nowrap"
+                    (click)="addWorkPeriod(i)"
+                  ></button>
+                </div>
+              </div>
+          </div>
+        </div>
+    </p-card>
+  </form>
+</div>

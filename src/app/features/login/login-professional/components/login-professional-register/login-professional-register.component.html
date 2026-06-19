@@ -1,0 +1,909 @@
+<div id="login-register">
+  <form [formGroup]="formProfessionalRegister">
+    @if (registerStep == 1) {
+    <div class="mt-5 mb-4">
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_username" class="font-medium text-900 text-sm"
+          >Nome Completo</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon styleClass="icon-svg icon-person icon-input--custom" />
+          <input
+            type="text"
+            id="register_username"
+            pInputText
+            placeholder="Digite seu nome"
+            class="w-full shadow-none p-inputtext__border--custom"
+            variant="filled"
+            formControlName="name"
+            mask="S* S* S* S* S* S* S* S*"
+            [dropSpecialCharacters]="false"
+            [validation]="false"
+            [ngClass]="{
+              'border-0': !form['name'].errors || !form['name'].touched
+            }"
+          />
+        </p-iconField>
+        @if (form['name'].errors && form['name'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['name'].errors['required']) {
+          <small>Necessário preencher o nome completo</small>
+          } @if (form['name'].errors['fullNameInvalid']) {
+          <small>Nome completo inválido</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_email" class="font-medium text-900 text-sm"
+          >Email</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon styleClass="icon-svg icon-email icon-input--custom" />
+          <input
+            type="text"
+            id="register_email"
+            pInputText
+            placeholder="exemplo@email.com"
+            class="w-full shadow-none p-inputtext__border--custom"
+            variant="filled"
+            formControlName="email"
+            [ngClass]="{
+              'border-0': !form['email'].errors || !form['email'].touched
+            }"
+          />
+        </p-iconField>
+        @if (form['email'].errors && form['email'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['email'].errors['required']) {
+          <small>Necessário preencher o email</small>
+          } @if (form['email'].errors['email']) {
+          <small>Email é inválido</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_phone" class="font-medium text-900 text-sm"
+          >Telefone</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon styleClass="icon-svg icon-phone icon-input--custom" />
+          <input
+            type="text"
+            id="register_phone"
+            pInputText
+            placeholder="Digite o telefone"
+            class="w-full shadow-none p-inputtext__border--custom"
+            variant="filled"
+            mask="(00) 00000-0000||(00) 0000-0000"
+            formControlName="phone"
+            [ngClass]="{
+              'border-0': !form['phone'].errors || !form['phone'].touched
+            }"
+          />
+        </p-iconField>
+        @if (form['phone'].errors && form['phone'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['phone'].errors['required']) {
+          <small>Necessário preencher o telefone</small>
+          } @if (form['phone'].errors['minlength'] ||
+          form['phone'].errors['maxlength']) {
+          <small>Telefone é inválido</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 p-icon-field p-icon-field-left">
+        <label for="register_password" class="font-medium text-900 text-sm"
+          >Senha</label
+        >
+        <p-inputIcon
+          styleClass="icon-svg icon-password icon-input--custom z-1 top-59"
+        />
+        <p-password
+          inputId="register_password"
+          type="password"
+          class="w-full"
+          placeholder="Digite sua senha"
+          styleClass="p-password p-component p-inputwrapper p-input-icon-right shadow-none"
+          promptLabel="Escolha uma senha"
+          weakLabel="Senha Fraca"
+          mediumLabel="Senha Semi-forte"
+          strongLabel="Senha Forte"
+          [style]="{ width: '100%' }"
+          variant="filled"
+          [toggleMask]="true"
+          formControlName="password"
+          [ngClass]="{
+            'border-0': !form['password'].errors || !form['password'].touched
+          }"
+          autocomplete="on"
+        >
+          <ng-template pTemplate="footer">
+            <p-divider />
+            <p class="mt-2">Sugestão</p>
+            <ul class="pl-2 ml-2 mt-0" style="line-height: 1.5">
+              <li>Pelo menos uma letra minúscula</li>
+              <li>Pelo menos uma letra maiúscula</li>
+              <li>Pelo menos um numérico</li>
+              <li>Mínimo 8 caracteres</li>
+            </ul>
+          </ng-template>
+        </p-password>
+      </div>
+      <div class="mb-3">
+        @if (form['password'].errors && form['password'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['password'].errors['required']) {
+          <small>Necessário preencher a senha</small>
+          } @if (form['password'].errors['minlength']) {
+          <small>Senha deve conter pelo menos 8 caracteres</small>
+          } @if (form['password'].errors['maxlength']) {
+          <small>Senha não pode conter mais de 40 caracteres</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 p-icon-field p-icon-field-left">
+        <label
+          for="register_password_confirm"
+          class="font-medium text-900 text-sm"
+          >Confirmar sua senha</label
+        >
+        <p-inputIcon
+          styleClass="icon-svg icon-password icon-input--custom z-1 top-59"
+        />
+        <p-password
+          inputId="register_password_confirm"
+          type="password"
+          class="w-full"
+          placeholder="Repita a senha cadastrada"
+          promptLabel="Confirme a senha"
+          weakLabel="Senha Fraca"
+          mediumLabel="Senha Semi-forte"
+          [feedback]="false"
+          styleClass="p-password p-component p-inputwrapper p-input-icon-right shadow-none"
+          [style]="{ width: '100%' }"
+          variant="filled"
+          [toggleMask]="true"
+          formControlName="repeatPassword"
+          [ngClass]="{
+            'border-0':
+              !form['repeatPassword'].errors || !form['repeatPassword'].touched
+          }"
+          autocomplete="on"
+        ></p-password>
+      </div>
+      <div class="mb-3">
+        @if (form['repeatPassword'].errors && form['repeatPassword'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['repeatPassword'].errors['required']) {
+          <small>Necessário preencher a confirmação da senha</small>
+          } @if (form['repeatPassword'].errors['matching']) {
+          <small>Confirmação da senha está incorreta</small>
+          }
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="flex justify-content-end">
+      <button
+        pButton
+        pRipple
+        label="Continuar Cadastro"
+        class="w-full p-button-lg colorTheme-primary border-round-xl text-base border-0"
+        [disabled]="
+          form['name'].invalid ||
+          form['email'].invalid ||
+          form['password'].invalid ||
+          form['repeatPassword'].invalid ||
+          form['phone'].invalid
+        "
+        (click)="registerNextStep(2)"
+      ></button>
+    </div>
+    } @else if (registerStep == 2) {
+    <div class="mt-5 mb-4">
+      <p-divider align="center" type="solid" styleClass="mt-0">
+        <b class="text-sm font-medium text-blue-400">Informações do Usuário</b>
+      </p-divider>
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_document_type" class="font-medium text-900 text-sm"
+          >Documento de identificação</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon
+            styleClass="icon-svg icon-global icon-input--custom z-1"
+          />
+          <p-dropdown
+            *ngIf="documentTypes$ | async as documentTypes"
+            [options]="documentTypes"
+            optionLabel="name"
+            optionValue="name"
+            [styleClass]="
+              !form['documentType'].errors || !form['documentType'].touched
+                ? 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0'
+                : 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom ng-dirty ng-invalid'
+            "
+            placeholder="Selecione o documento"
+            variant="filled"
+            inputId="register_document_type"
+            formControlName="documentType"
+            (onChange)="getMaskByDocument()"
+          >
+            <ng-template pTemplate="selectedItem">
+              <div class="flex align-items-center gap-2">
+                <div>{{ form["documentType"].value | uppercase }}</div>
+              </div>
+            </ng-template>
+            <ng-template let-documentType pTemplate="item">
+              <div class="flex align-items-center gap-2">
+                <div>{{ documentType.name | uppercase }}</div>
+              </div>
+            </ng-template>
+          </p-dropdown>
+        </p-iconField>
+        @if (form['documentType'].errors && form['documentType'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['documentType'].errors['required']) {
+          <small>Necessário selecionar o tipo de documento</small>
+          }
+        </div>
+        }
+      </div>
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_document" class="font-medium text-900 text-sm"
+          >ID do Documento selecionado</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon styleClass="icon-svg icon-document icon-input--custom" />
+          <input
+            type="text"
+            id="register_document"
+            pInputText
+            placeholder="Preencha somente com números"
+            class="w-full shadow-none p-inputtext__border--custom"
+            variant="filled"
+            formControlName="document"
+            [mask]="documentMaskSelected"
+            [validation]="false"
+            [ngClass]="{
+              'border-0': !form['document'].errors || !form['document'].touched
+            }"
+          />
+        </p-iconField>
+        @if (form['document'].errors && form['document'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['document'].errors['required']) {
+          <small>Necessário preencher o documento</small>
+          } @else {
+          <small>Documento inválido</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_crefito" class="font-medium text-900 text-sm"
+          >CREFITO</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon
+            styleClass="icon-svg icon-document2 icon-input--custom"
+          />
+          <input
+            type="text"
+            id="register_crefito"
+            pInputText
+            placeholder="Preencha somente com números"
+            class="w-full shadow-none p-inputtext__border--custom"
+            variant="filled"
+            formControlName="professionalDocument"
+            mask="000000-A"
+            [validation]="false"
+            [ngClass]="{
+              'border-0':
+                !form['professionalDocument'].errors ||
+                !form['professionalDocument'].touched
+            }"
+          />
+        </p-iconField>
+        @if (form['professionalDocument'].errors &&
+        form['professionalDocument'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['professionalDocument'].errors['required']) {
+          <small>Necessário preencher o CREFITO</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label
+          for="register_skills_treatments"
+          class="font-medium text-900 text-sm"
+          >Especialidade e Tratamentos</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon
+            styleClass="icon-svg icon-document-stamp icon-input--custom z-1"
+          />
+          <p-treeSelect
+            inputId="register_skills_treatments"
+            [options]="skillsAndTreatments"
+            display="chip"
+            selectionMode="checkbox"
+            placeholder="Selecione habilidades e tratamentos"
+            class="md:w-20rem"
+            appendTo="body"
+            [containerStyleClass]="
+              !form['skills'].errors || !form['skills'].touched
+                ? 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0 max-w-30rem'
+                : 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom ng-dirty max-w-30rem ng-invalid'
+            "
+            variant="filled"
+            (onNodeSelect)="onSkillTreatmentChange($event, true)"
+            (onNodeUnselect)="onSkillTreatmentChange($event, false)"
+            [filter]="true"
+            [filterInputAutoFocus]="true"
+          ></p-treeSelect>
+        </p-iconField>
+        @if (form['skills'].errors && form['skills'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['skills'].errors['required']) {
+          <small>Necessário escolher pelo menos uma especialidade</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_tags" class="font-medium text-900 text-sm"
+          >Utilize palavras-chave para definir o seu serviço</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon
+            styleClass="icon-svg icon-document-stamp icon-input--custom z-1"
+          />
+          <p-chips
+            inputId="register_tags"
+            addOnTab="true"
+            addOnBlur="true"
+            separator=","
+            allowDuplicate="false"
+            variant="filled"
+            styleClass="w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0 p-variant-filled"
+            inputStyleClass="text-sm"
+            placeholder="Preencha com palavras-chaves"
+            formControlName="tags"
+          />
+        </p-iconField>
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_name_business" class="font-medium text-900 text-sm"
+          >Nome jurídico
+          <small
+            class="text-600"
+            *ngIf="!form['legalName']?.hasValidator(Validators.required)"
+            >(Opcional)</small
+          ></label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon styleClass="icon-svg icon-identity icon-input--custom" />
+          <input
+            type="text"
+            id="register_name_business"
+            pInputText
+            placeholder="Digite seu nome jurídico"
+            class="w-full shadow-none p-inputtext__border--custom"
+            variant="filled"
+            formControlName="legalName"
+            mask="S* S* S* S* S* S* S* S*"
+            [dropSpecialCharacters]="false"
+            [validation]="false"
+            [ngClass]="{
+              'border-0':
+                !form['legalName'].errors || !form['legalName'].touched
+            }"
+          />
+        </p-iconField>
+        @if (form['legalName'].errors && form['legalName'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['legalName'].errors['required']) {
+          <small>Necessário preencher o nome juridico</small>
+          }
+        </div>
+        }
+      </div>
+      <div class="flex justify-content-end gap-1">
+        <button
+          pButton
+          pRipple
+          label="Voltar"
+          class="border-round-xl text-base pr-5"
+          severity="secondary"
+          (click)="registerNextStep(1)"
+        ></button>
+        <button
+          pButton
+          pRipple
+          label="Continuar Cadastro"
+          class="w-full p-button-lg colorTheme-primary border-round-xl text-base border-0"
+          [disabled]="
+            form['documentType'].invalid ||
+            form['document'].invalid ||
+            form['professionalDocument'].invalid ||
+            form['skills'].invalid ||
+            form['legalName'].invalid
+          "
+          (click)="registerNextStep(3)"
+        ></button>
+      </div>
+    </div>
+
+    } @else if (registerStep == 3) {
+
+    <div class="mt-5 mb-4">
+      <p-divider align="center" type="solid" styleClass="mt-0">
+        <b class="text-sm font-medium text-blue-400">Informações de Perfil</b>
+      </p-divider>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_perfil_image" class="font-medium text-900 text-sm"
+          >Foto de perfil</label
+        >
+        <p-inputGroup>
+          <p-iconField
+            iconPosition="left"
+            class="w-full p-variant-filled border-round-left-2xl"
+          >
+            <p-inputIcon
+              styleClass="icon-svg icon-person-plus icon-input--custom"
+            />
+            <input
+              type="text"
+              id="register_perfil_image"
+              pInputText
+              placeholder="Selecione uma foto"
+              class="w-full border-none shadow-none p-inputtext__border--custom border-noround-right"
+              style="padding-top: 0.7rem"
+              variant="filled"
+              [(ngModel)]="fileNameImageProfile"
+              [ngModelOptions]="{ standalone: true }"
+              disabled="true"
+            />
+          </p-iconField>
+          <p-inputGroupAddon
+            class="border-none border-round-right-2xl p-variant-filled pr-5"
+          >
+            <p-fileUpload
+              mode="basic"
+              chooseLabel="Selecionar"
+              chooseIcon="pi pi-upload"
+              uploadLabel="Remover"
+              uploadIcon="pi pi-trash"
+              name="demo[]"
+              accept="image/*"
+              maxFileSize="1000000"
+              (onSelect)="onSelectFileProfileImage($event)"
+              (uploadHandler)="onRemoveFileProfileImage()"
+              [showUploadButton]="false"
+              customUpload="true"
+              invalidFileSizeMessageSummary="{0}: Tamanho inválido"
+              invalidFileSizeMessageDetail="Máximo do upload é {0}"
+              styleClass="white-space-nowrap p-button-sm text-xs"
+              #fileUploadProfileImage
+            >
+            </p-fileUpload>
+          </p-inputGroupAddon>
+        </p-inputGroup>
+      </div>
+
+      <div
+        class="flex align-items-center"
+        [ngClass]="logotype_checked ? 'mb-1' : 'mb-3'"
+      >
+        <p-inputSwitch
+          inputId="switch-logotype"
+          styleClass="mt-2"
+          [(ngModel)]="logotype_checked"
+          [ngModelOptions]="{ standalone: true }"
+          (onChange)="onLogoType($event.checked)"
+        />
+        <label
+          for="register_logotype_image"
+          class="ml-2 font-medium text-900 text-sm"
+        >
+          Deseja adicionar logotipo?
+        </label>
+      </div>
+
+      @if (logotype_checked) {
+      <div class="flex flex-column gap-1 mb-3">
+        <p-inputGroup>
+          <p-iconField
+            iconPosition="left"
+            class="w-full p-variant-filled border-round-left-2xl"
+          >
+            <p-inputIcon styleClass="icon-svg icon-photo icon-input--custom" />
+            <input
+              type="text"
+              id="register_logotype_image"
+              pInputText
+              placeholder="Selecione uma logotipo"
+              class="w-full border-none shadow-none p-inputtext__border--custom border-noround-right"
+              style="padding-top: 0.7rem"
+              variant="filled"
+              [(ngModel)]="fileNameImageLogo"
+              [ngModelOptions]="{ standalone: true }"
+              disabled="true"
+            />
+          </p-iconField>
+          <p-inputGroupAddon
+            class="border-none border-round-right-2xl p-variant-filled pr-5"
+          >
+            <p-fileUpload
+              mode="basic"
+              chooseLabel="Selecionar"
+              chooseIcon="pi pi-upload"
+              uploadLabel="Remover"
+              uploadIcon="pi pi-trash"
+              name="demo[]"
+              accept="image/*"
+              maxFileSize="1000000"
+              (onSelect)="onSelectFileLogoImage($event)"
+              (uploadHandler)="onRemoveFileLogoImage()"
+              [showUploadButton]="false"
+              customUpload="true"
+              invalidFileSizeMessageSummary="{0}: Tamanho inválido"
+              invalidFileSizeMessageDetail="Máximo do upload é {0}"
+              styleClass="white-space-nowrap p-button-sm text-xs"
+              #fileUploadLogoImage
+            >
+            </p-fileUpload>
+          </p-inputGroupAddon>
+        </p-inputGroup>
+      </div>
+      }
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_gender" class="font-medium text-900 text-sm"
+          >Gênero</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon
+            styleClass="icon-svg icon-gender icon-input--custom z-1"
+          />
+          <p-dropdown
+            [options]="genders"
+            optionLabel="name"
+            optionValue="name"
+            [styleClass]="
+              !form['gender'].errors || !form['gender'].touched
+                ? 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0'
+                : 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom ng-dirty ng-invalid'
+            "
+            placeholder="Como você se identifica?"
+            variant="filled"
+            inputId="register_gender"
+            formControlName="gender"
+          />
+        </p-iconField>
+        @if (form['gender'].errors && form['gender'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['gender'].errors['required']) {
+          <small>Necessário selecionar o gênero que você se identifica</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_birthdate" class="font-medium text-900 text-sm"
+          >Data de Nascimento</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon
+            styleClass="icon-svg icon-calendar icon-input--custom z-1"
+          />
+          <p-calendar
+            inputId="register_birthdate"
+            placeholder="Preencha a data de nascimento"
+            dateFormat="dd/mm/yy"
+            [maxDate]="dateMax"
+            appendTo="body"
+            [iconDisplay]="'input'"
+            inputId="icondisplay"
+            variant="filled"
+            formControlName="dateOfBirth"
+            inputStyleClass="w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0"
+          />
+        </p-iconField>
+        @if (form['dateOfBirth'].errors && form['dateOfBirth'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['dateOfBirth'].errors['required']) {
+          <small>Necessário selecionar a data de nascimento</small>
+          }
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_about_me" class="font-medium text-900 text-sm"
+          >Sobre você</label
+        >
+        <div class="form-input-textarea">
+          <i
+            class="icon-svg icon-help icon-input-textarea--custom icon-input-textarea--position z-1"
+          ></i>
+          <textarea
+            variant="filled"
+            rows="4"
+            inputId="register_about_me"
+            pInputTextarea
+            placeholder="Fale um pouco sobre você"
+            class="w-full border-0 shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom"
+            [autoResize]="true"
+            formControlName="description"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-content-end gap-1">
+        <button
+          pButton
+          pRipple
+          label="Voltar"
+          class="border-round-xl text-base pr-5"
+          severity="secondary"
+          (click)="registerNextStep(2)"
+        ></button>
+        <button
+          pButton
+          pRipple
+          label="Continuar Cadastro"
+          class="w-full p-button-lg colorTheme-primary border-round-xl text-base border-0"
+          [disabled]="form['gender'].invalid || form['dateOfBirth'].invalid"
+          (click)="registerNextStep(4)"
+        ></button>
+      </div>
+    </div>
+    } @else if (registerStep == 4) {
+    <div formGroupName="address" class="mt-5 mb-4">
+      <p-divider align="center" type="solid" styleClass="mt-0">
+        <b class="text-sm font-medium text-blue-400"
+          >Informações de Localização</b
+        >
+      </p-divider>
+      <div class="flex flex-column gap-1 mb-3">
+        <p-iconField iconPosition="left">
+          <p-inputIcon
+            styleClass="icon-svg icon-house-outline icon-input--custom"
+          />
+          <input
+            type="text"
+            id="register_address_searchbox"
+            pInputText
+            placeholder="Informe seu endereço"
+            class="w-full shadow-none p-inputtext__border--custom"
+            variant="filled"
+            [ngClass]="{
+              'border-0':
+                !formProfessionalRegister.get('address.street')?.errors ||
+                !formProfessionalRegister.get('address.street')?.touched
+            }"
+            #inputPlaceSearchBox
+          />
+        </p-iconField>
+        @if (formProfessionalRegister.get('address.neighborhood')?.errors) {
+        <div class="text-red-400 text-sm">
+          <small>Busque seu endereço para preencher os seguintes campos</small>
+        </div>
+        }
+      </div>
+      <div class="formgrid grid">
+        <div class="flex flex-column field col-12 md:col-8">
+          <label
+            for="register_address"
+            class="font-medium text-900 text-sm mb-1"
+            >Endereço</label
+          >
+          <p-iconField iconPosition="left">
+            <p-inputIcon
+              styleClass="icon-svg icon-house-outline icon-input--custom"
+            />
+            <input
+              type="text"
+              id="register_address"
+              pInputText
+              placeholder="Digite o seu Endereço"
+              class="w-full shadow-none p-inputtext__border--custom"
+              formControlName="street"
+              [ngClass]="{
+                'border-0':
+                  !formProfessionalRegister.get('address.street')?.errors ||
+                  !formProfessionalRegister.get('address.street')?.touched
+              }"
+            />
+          </p-iconField>
+          @if (formProfessionalRegister.get('address.street')?.errors &&
+          formProfessionalRegister.get('address.street')?.touched) {
+          <div class="text-red-400 text-sm">
+            <small>Necessário preencher o endereço</small>
+          </div>
+          }
+        </div>
+        <div class="flex flex-column field col-12 md:col-4">
+          <label
+            for="register_number_house"
+            class="font-medium text-900 text-sm mb-1"
+            >Número</label
+          >
+          <p-iconField iconPosition="left">
+            <p-inputIcon
+              styleClass="icon-svg icon-number-house icon-input--custom"
+            />
+            <p-inputNumber
+              formControlName="number"
+              inputId="register_number_house"
+              mode="decimal"
+              inputId="withoutgrouping"
+              placeholder="Nº do endereço"
+              [useGrouping]="false"
+              [style]="{ width: '100% ' }"
+              variant="filled"
+              [inputStyleClass]="
+                !formProfessionalRegister.get('address.number')?.errors ||
+                !formProfessionalRegister.get('address.number')?.touched
+                  ? 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0'
+                  : 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0 ng-dirty ng-invalid'
+              "
+            />
+          </p-iconField>
+          @if (formProfessionalRegister.get('address.number')?.errors) {
+          <div class="text-red-400 text-sm">
+            <small>Nº inválido</small>
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="formgrid grid">
+        <div class="flex flex-column field col-12 md:col-7">
+          <label for="register_city" class="font-medium text-900 text-sm mb-1"
+            >Cidade</label
+          >
+          <p-iconField iconPosition="left">
+            <p-inputIcon styleClass="icon-svg icon-marker icon-input--custom" />
+            <input
+              type="text"
+              id="register_city"
+              pInputText
+              placeholder="Digite sua cidade"
+              class="w-full shadow-none p-inputtext__border--custom"
+              formControlName="city"
+              [ngClass]="{
+                'border-0':
+                  !formProfessionalRegister.get('address.city')?.errors ||
+                  !formProfessionalRegister.get('address.city')?.touched
+              }"
+            />
+          </p-iconField>
+          @if (formProfessionalRegister.get('address.city')?.errors &&
+          formProfessionalRegister.get('address.city')?.touched) {
+          <div class="text-red-400 text-sm">
+            <small>Necessário preencher a cidade</small>
+          </div>
+          }
+        </div>
+        <div class="flex flex-column field col-12 md:col-5">
+          <label for="register_state" class="font-medium text-900 text-sm mb-1"
+            >Estado</label
+          >
+          <p-iconField iconPosition="left">
+            <p-inputIcon
+              styleClass="icon-svg icon-map-marker icon-input--custom"
+            />
+            <input
+              type="text"
+              id="register_state"
+              pInputText
+              placeholder="Estado"
+              class="w-full border-0 shadow-none p-inputtext__border--custom"
+              formControlName="state"
+              [ngClass]="{
+                'border-0':
+                  !formProfessionalRegister.get('address.state')?.errors ||
+                  !formProfessionalRegister.get('address.state')?.touched
+              }"
+            />
+          </p-iconField>
+          @if (formProfessionalRegister.get('address.state')?.errors &&
+          formProfessionalRegister.get('address.state')?.touched) {
+          <div class="text-red-400 text-sm">
+            <small>Necessário preencher o estado</small>
+          </div>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_cep" class="font-medium text-900 text-sm"
+          >CEP</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon styleClass="icon-svg icon-bookmark icon-input--custom" />
+          <p-inputMask
+            inputId="register_cep"
+            mask="99.999-999"
+            placeholder="Digite o CEP da sua localização"
+            styleClass="w-full border-0 shadow-none p-inputtext__border--custom padding-left-2"
+            variant="filled"
+            formControlName="zipCode"
+            [ngClass]="{
+              'border-0':
+                !formProfessionalRegister.get('address.zipCode')?.errors ||
+                !formProfessionalRegister.get('address.zipCode')?.touched
+            }"
+          ></p-inputMask>
+        </p-iconField>
+        @if (formProfessionalRegister.get('address.zipCode')?.errors &&
+        formProfessionalRegister.get('address.zipCode')?.touched) {
+        <div class="text-red-400 text-sm">
+          <small>Necessário preencher o cep</small>
+        </div>
+        }
+      </div>
+
+      <div class="flex flex-column gap-1 mb-3">
+        <label for="register_complement" class="font-medium text-900 text-sm"
+          >Complemento</label
+        >
+        <p-iconField iconPosition="left">
+          <p-inputIcon styleClass="icon-svg icon-map icon-input--custom" />
+          <input
+            type="text"
+            id="register_complement"
+            pInputText
+            placeholder="Complemento do endereço"
+            class="w-full border-0 shadow-none p-inputtext__border--custom"
+            variant="filled"
+          />
+        </p-iconField>
+      </div>
+    </div>
+
+    <div class="flex justify-content-end gap-1">
+      <button
+        pButton
+        pRipple
+        label="Voltar"
+        class="border-round-xl text-base pr-5"
+        severity="secondary"
+        (click)="registerNextStep(3)"
+      ></button>
+      <button
+        pButton
+        pRipple
+        class="w-full p-button-lg colorTheme-primary border-round-xl text-base border-0"
+        [disabled]="formProfessionalRegister.invalid || loading"
+        (click)="onSubmit()"
+      >
+        @if (loading) {
+        <i class="pi pi-spin pi-spinner p-button-label text-xl"></i>
+        } @else {
+        <span class="p-button-label">Finalizar Cadastro</span>
+        }
+      </button>
+    </div>
+
+    }
+  </form>
+</div>

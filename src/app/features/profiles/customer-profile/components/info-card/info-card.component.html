@@ -1,0 +1,85 @@
+<div id="info-card" class="h-full">
+  <p-card
+    styleClass="border-round-3xl border-transparent shadow-none md:p-3 h-full"
+  >
+    <ng-template pTemplate="header">
+      <div class="flex justify-content-center flex-wrap pt-2 md:pt-0 md:mb-4">
+        <div class="flex flex-column">
+          <div class="flex align-items-center justify-content-center mb-3">
+            <div class="avatar__border">
+              <p-avatar
+                icon="pi pi-spin pi-spinner"
+                styleClass="avatar--size__xxlarge surface-100 vertical-align-middle surface-100"
+                shape="circle"
+                *ngIf="customerUser?.photoLoading"
+              />
+
+              <!-- Avatar -->
+              <p-avatar
+                [image]="customerUser.photo || imagePath.USER_PHOTO_DEFAULT"
+                styleClass="avatar--size__xxlarge surface-100 vertical-align-middle"
+                shape="circle"
+                *ngIf="!customerUser?.photoLoading"
+              />
+            </div>
+          </div>
+
+          <div class="flex align-items-center justify-content-center px-3 md:px-0">
+            <span class="text-base md:text-lg font-semibold mr-2 text-right">{{
+              customerUser.name | titlecase
+            }}</span>
+            <p-tag
+              styleClass="border-round-md bg-primary flex align-items-center justify-content-center"
+              pTooltip="#{{ customerUser.id }}"
+              tooltipPosition="right"
+            >
+              <span class="tag-id__text--xsmall"
+                >#{{ customerUser.id | slice : 0 : 5 }}...</span
+              >
+            </p-tag>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <div class="border-y-1 border-100 px-4 md:px-0">
+        <div class="my-3">
+          <label class="mb-0 font-light text-xs md:text-sm text-400">E-mail</label>
+          <p class="font-medium text-900 m-0 text-sm md:text-base white-space-nowrap overflow-hidden text-overflow-ellipsis">
+            {{ customerUser.email }}
+          </p>
+        </div>
+      </div>
+      <div class="border-bottom-1 border-100 px-4 md:px-0">
+        <div
+          class="flex flex-row flex-nowrap gap-4 justify-content-between my-3"
+        >
+          <div class="flex flex-column gap-2">
+            <label class="mb-0 font-light text-xs md:text-sm text-400">Telefone</label>
+            <p class="font-medium text-900 m-0 text-sm md:text-base">
+              {{ (customerUser.phone | phone) || "(00) 0000-0000" }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="px-4 md:px-0">
+        <div
+          class="flex flex-row flex-nowrap gap-4 justify-content-between my-3"
+        >
+
+          <div class="flex flex-column gap-2">
+            <label class="mb-0 font-light text-xs md:text-sm text-400">Endereço</label>
+            <p class="font-medium text-900 m-0 text-sm md:text-base">
+              {{ customerUser.homeAddress.street }}, {{ customerUser.homeAddress.number }}
+              {{ customerUser.homeAddress.neighborhood ? "- " + customerUser.homeAddress.neighborhood : "" }}, <br />
+              {{ customerUser.homeAddress.city }} -
+              {{ customerUser.homeAddress.state }},
+              {{ customerUser.homeAddress.country }},
+              {{ (customerUser.homeAddress)!.zipCode | mask : "00000-000" }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-card>
+</div>

@@ -1,0 +1,277 @@
+<div class="card flex justify-content-center">
+  <p-dialog
+    header="Detalhes do Serviço"
+    [(visible)]="visible"
+    (onHide)="onClose()"
+    [modal]="true"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '65vw' }"
+    [draggable]="true"
+    [resizable]="false"
+  >
+    <ng-template pTemplate="content">
+      <form class="form-input-style--default" [formGroup]="formServiceEdit">
+        <div class="grid">
+          <div class="col-12 md:col-3">
+            <label class="font-light text-600 text-sm mb-0">ID</label>
+            <p class="m-0">
+              <p-tag styleClass="border-round-md bg-theme--primary">
+                <span
+                  class="font-medium overflow-hidden md:text-overflow-ellipsis max-w-full md:max-w-8rem xl:max-w-full"
+                >
+                  #{{ service?.id }}
+                </span>
+              </p-tag>
+            </p>
+          </div>
+          <div class="col-12 md:col-6">
+            <div class="flex flex-column gap-1">
+              <label for="edit_service_name" class="font-light text-600 text-sm"
+                >Nome</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-info-ballon icon-input--custom"
+                />
+                <input
+                  type="text"
+                  id="edit_service_name"
+                  pInputText
+                  placeholder="Digite o nome do serviço"
+                  class="w-full shadow-none p-inputtext__border--custom"
+                  variant="filled"
+                  formControlName="name"
+                  [ngClass]="{
+                    'border-0': !form['name'].errors || !form['name'].touched
+                  }"
+                />
+              </p-iconField>
+              @if (form['name'].errors && form['name'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['name'].errors['required']) {
+                <small>Necessário preencher o nome do serviço</small>
+                }
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-12 md:col-3">
+            <label class="font-light text-600 text-sm mb-0">Status</label>
+            <p class="m-0">
+              <p-tag
+                styleClass="w-7rem h-2rem"
+                [severity]="service?.active ? 'success' : 'danger'"
+              >
+                <span class="font-normal text-xs text-center">{{
+                  service?.active ? "Ativo" : "Inativo"
+                }}</span>
+              </p-tag>
+            </p>
+          </div>
+
+          <div class="col-12 md:col-12">
+            <div class="flex flex-column gap-1">
+              <label for="edit_describle" class="font-light text-600 text-sm"
+                >Descrição</label
+              >
+              <div class="form-input-textarea">
+                <i
+                  class="icon-svg icon-tag icon-input-textarea--custom icon-input-textarea--position z-1"
+                ></i>
+                <textarea
+                  variant="filled"
+                  rows="4"
+                  id="edit_describle"
+                  pInputTextarea
+                  placeholder="Descreva o serviço"
+                  class="w-full border-0 shadow-none icon--padding-left p-inputtext p-inputtext__border--custom"
+                  [autoResize]="true"
+                  formControlName="description"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 md:col-8">
+            <div class="flex flex-column gap-1">
+              <label for="edit_specialty" class="font-light text-600 text-sm"
+                >Especialidade</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-square-mult icon-input--custom z-1"
+                />
+                <p-dropdown
+                  [options]="specialities || []"
+                  optionLabel="name"
+                  optionValue="id"
+                  [filter]="true"
+                  filterBy="name"
+                  appendTo="body"
+                  [styleClass]="
+                    !form['specialtyId'].errors || !form['specialtyId'].touched
+                      ? 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom border-0'
+                      : 'w-full shadow-none icon--padding-left p-inputtext p-inputtext__border--custom ng-dirty ng-invalid'
+                  "
+                  placeholder="Selecione a especialidade"
+                  variant="filled"
+                  id="edit_specialty"
+                  formControlName="specialtyId"
+                />
+              </p-iconField>
+              @if (form['specialtyId'].errors && form['specialtyId'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['specialtyId'].errors['required']) {
+                <small>Necessário selecionar a especialidade</small>
+                }
+              </div>
+              }
+            </div>
+          </div>
+          <div class="col-12 md:col-4">
+            <div class="flex flex-column gap-1">
+              <label
+                for="edit_service_price"
+                class="font-light text-600 text-sm"
+                >Preço do serviço</label
+              >
+              <p-inputGroup>
+                <p-inputGroupAddon
+                  class="bg-bluegray-200 border-none border-round-left-2xl"
+                  >R$</p-inputGroupAddon
+                >
+                <p-inputNumber
+                  [min]="0.01"
+                  inputId="edit_service_price"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  [style]="{ width: '100% ' }"
+                  placeholder="Digite o preço do serviço"
+                  variant="filled"
+                  [inputStyleClass]="
+                    !form['unitPrice'].errors || !form['unitPrice'].touched
+                      ? 'border-none shadow-none border-noround-left border-round-right-2xl border'
+                      : 'shadow-none border-noround-left border-round-right-2xl border ng-dirty ng-invalid'
+                  "
+                  formControlName="unitPrice"
+                ></p-inputNumber>
+              </p-inputGroup>
+            </div>
+          </div>
+
+          <div class="col-12 md:col-5">
+            <div class="flex flex-column gap-1">
+              <label
+                for="edit_service_duration"
+                class="font-light text-600 text-sm"
+                >Duração do serviço</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-time icon-input--custom z-1"
+                />
+                <p-inputNumber
+                  mode="decimal"
+                  [min]="1"
+                  suffix=" min"
+                  inputId="edit_service_duration"
+                  [useGrouping]="false"
+                  [style]="{ width: '100% ' }"
+                  placeholder="Digite a duração do serviço"
+                  variant="filled"
+                  [showButtons]="true"
+                  [step]="10"
+                  [(ngModel)]="serviceDurationInMinutes"
+                  [ngModelOptions]="{ standalone: true }"
+                  [inputStyleClass]="
+                    !form['time'].errors || !form['time'].touched
+                      ? 'border-0 w-full shadow-none icon--padding-left p-inputtext__border--custom'
+                      : 'shadow-none w-full icon--padding-left p-inputtext__border--custom ng-dirty ng-invalid'
+                  "
+                  (onInput)="convertMinutesToOffsetTime($event.value)"
+                ></p-inputNumber>
+              </p-iconField>
+              @if (form['time'].errors && form['time'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['time'].errors['required']) {
+                <small>Necessário preencher a duração do serviço</small>
+                }
+              </div>
+              }
+            </div>
+          </div>
+
+          <div class="col-12 md:col-7">
+            <div class="flex flex-column gap-1">
+              <label
+                for="edit_service_local"
+                class="font-light text-600 text-sm"
+                >Modo de atendimento</label
+              >
+
+              <div class="flex flex-wrap gap-3 md:gap-5 mt-2">
+                <div class="flex align-items-center">
+                  <p-inputSwitch
+                    inputId="service_mode_home"
+                    styleClass="mt-2"
+                    formControlName="atHome"
+                  />
+                  <label for="type_register2" class="ml-2 text-sm">
+                    A Domicílio
+                  </label>
+                </div>
+
+                <div class="flex align-items-center">
+                  <p-inputSwitch
+                    inputId="service_mode_local"
+                    styleClass="mt-2"
+                    formControlName="onSite"
+                  />
+                  <label for="type_register2" class="ml-2 text-sm">
+                    No Local
+                  </label>
+                </div>
+
+                <div class="flex align-items-center">
+                  <p-inputSwitch
+                    inputId="service_mode_online"
+                    styleClass="mt-2"
+                    formControlName="online"
+                  />
+                  <label for="type_register2" class="ml-2 text-sm">
+                    Online
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </ng-template>
+    <ng-template pTemplate="footer">
+      <div class="flex justify-content-end gap-2 pt-3 md:pt-0">
+        <button
+          pButton
+          pRipple
+          class="p-button-lg border-round-xl border-0 text-xs md:text-sm uppercase mr-0"
+          type="button"
+          label="Cancelar"
+          icon="pi pi-times"
+          severity="secondary"
+          (click)="onClose()"
+        ></button>
+        <button
+          pButton
+          pRipple
+          class="p-button-lg border-round-xl border-0 text-xs md:text-sm uppercase colorTheme-primary mr-0"
+          type="button"
+          label="Salvar"
+          icon="pi pi-check"
+          [disabled]="formServiceEdit.invalid || loading"
+          (click)="updateService()"
+        ></button>
+      </div>
+    </ng-template>
+  </p-dialog>
+</div>

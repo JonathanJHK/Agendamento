@@ -1,0 +1,617 @@
+<div id="info-card" class="h-full">
+  <p-card
+    styleClass="border-round-3xl border-transparent shadow-none md:p-3 h-full"
+  >
+    <ng-template pTemplate="header">
+      <div class="flex justify-content-center flex-wrap pt-2 md:pt-0 md:mb-4">
+        <div class="flex flex-column">
+          <div class="flex align-items-center justify-content-center mb-3">
+            <div class="avatar__border">
+              <p-avatar
+                icon="pi pi-spin pi-spinner"
+                styleClass="avatar--size__xxlarge surface-100 vertical-align-middle surface-100"
+                shape="circle"
+                *ngIf="user?.photoLoading"
+              />
+
+              <!-- Avatar -->
+              <p-avatar
+                [image]="user?.photo || imagePath.USER_PHOTO_DEFAULT"
+                styleClass="avatar--size__xxlarge surface-100 vertical-align-middle"
+                shape="circle"
+                *ngIf="!user?.photoLoading"
+              />
+            </div>
+          </div>
+
+          <div class="flex align-items-center justify-content-center px-3 md:px-0">
+            <span class="text-lg font-semibold mr-2 text-right">{{
+              user?.name | titlecase
+            }}</span>
+            <p-tag
+              styleClass="border-round-md bg-primary flex align-items-center justify-content-center"
+              pTooltip="#{{ user?.id }}"
+              tooltipPosition="right"
+            >
+              <span class="tag-id__text--xsmall"
+                >#{{ user?.id | slice : 0 : 5 }}...</span
+              >
+            </p-tag>
+          </div>
+          <div class="flex align-items-center justify-content-center">
+            @if(isProfessional()) {
+            <span class="text-primary font-light text-sm"
+              >CREFITO/nº
+              {{ professionalUser?.professionalDocument || "000000-F" }}</span
+            >
+            } @else if (isAdmin()) {
+            <span class="text-primary font-light text-sm"
+              >{{ adminUser?.documentType | uppercase }}/nº
+              {{ adminUser?.document }}</span
+            >
+            }
+          </div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <form [formGroup]="formProfessionalEditProfile">
+        <div class="border-y-1 border-100 px-4 md:px-0">
+          <div class="my-3">
+            <label class="mb-0 font-light text-xs md:text-sm text-400">E-mail</label>
+            <p class="font-medium text-900 m-0 text-sm md:text-base white-space-nowrap overflow-hidden text-overflow-ellipsis">
+              {{ user?.email }}
+            </p>
+          </div>
+        </div>
+        <div class="border-bottom-1 border-100 px-4 md:px-0">
+          <div
+            class="flex flex-row flex-nowrap gap-4 justify-content-between my-3"
+          >
+            @if(!inputEditProfile['phone'].edit) {
+            <div class="flex flex-column gap-2">
+              <label class="mb-0 font-light text-xs md:text-sm text-400">Telefone</label>
+              <p class="font-medium text-900 m-0 text-sm md:text-base">
+                {{ (user?.phone | phone) || "(00) 0000-0000" }}
+              </p>
+            </div>
+            }@else {
+            <div class="flex flex-column gap-2 fadein animation-duration-1000">
+              <label
+                class="mb-0 font-light text-xs md:text-sm text-400"
+                for="editProfile_phone"
+                >Telefone</label
+              >
+              <input
+                type="text"
+                id="editProfile_phone"
+                pInputText
+                placeholder="Digite o telefone"
+                class="shadow-none w-full"
+                variant="filled"
+                mask="(00) 00000-0000||(00) 0000-0000"
+                formControlName="phone"
+                [ngClass]="{
+                  'border-0': !form['phone'].errors || !form['phone'].touched
+                }"
+              />
+              @if (form['phone'].errors && form['phone'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['phone'].errors['required']) {
+                <small>Necessário preencher o telefone</small>
+                } @if (form['phone'].errors['minlength'] ||
+                form['phone'].errors['maxlength']) {
+                <small>Telefone é inválido</small>
+                }
+              </div>
+              }
+            </div>
+            } @if(this.permissionEditProfile &&
+            !inputEditProfile['phone'].edit){
+            <div
+              class="flex align-items-center justify-content-center mr-0 md:mr-4 fadein animation-duration-1000"
+            >
+              <button
+                pButton
+                pRipple
+                label="Alterar"
+                class="bg-primary-100 text-primary-700 border-primary-100 text-xs px-2 py-1"
+                (click)="editProfile('phone')"
+                [disabled]="hasEditEnabled()"
+              ></button>
+            </div>
+            } @else if (this.permissionEditProfile &&
+            inputEditProfile['phone'].edit) {
+            <div
+              class="flex align-items-center justify-content-center mr-0 md:mr-4 gap-1 fadein animation-duration-1000"
+            >
+              <button
+                pButton
+                pRipple
+                class="p-2 bg-button--success border-none"
+                pTooltip="Salvar"
+                tooltipPosition="top"
+                (click)="saveEditProfile('phone')"
+                [disabled]="!form['phone'].valid || this.loading"
+              >
+                <i class="pi pi-check text-xs"></i>
+              </button>
+              <button
+                pButton
+                pRipple
+                class="p-2 bg-button--danger border-none"
+                pTooltip="Cancelar"
+                tooltipPosition="top"
+                (click)="cancelEditProfile('phone')"
+              >
+                <i class="pi pi-times text-xs"></i>
+              </button>
+            </div>
+            }
+          </div>
+        </div>
+        <div class="border-bottom-1 border-100 px-4 md:px-0">
+          <div
+            class="flex flex-row flex-nowrap gap-4 justify-content-between my-3"
+          >
+            @if(!inputEditProfile['dateOfBirth'].edit) {
+            <div class="flex flex-column gap-1">
+              <label class="mb-0 font-light text-xs md:text-sm text-400"
+                >Data de Nascimento</label
+              >
+              @if(isProfessional()) {
+              <p class="font-medium text-900 m-0 text-sm md:text-base">
+                {{formatDateString(professionalUser!.dateOfBirth) ? (formatDateString(professionalUser!.dateOfBirth) | date : "longDate") : "Não informado"}}
+              </p>
+              } @else if (isAdmin()) {
+              <p class="font-medium text-900 m-0">Não informado</p>
+              }
+            </div>
+            }@else {
+            <div class="flex flex-column gap-2 fadein animation-duration-1000">
+              <label
+                class="mb-0 font-light text-xs md:text-sm text-400"
+                for="editProfile_dateOfBirth"
+                >Data de Nascimento</label
+              >
+              <p-calendar
+                inputId="editProfile_dateOfBirth"
+                placeholder="Preencha a data de nascimento"
+                dateFormat="dd/mm/yy"
+                [maxDate]="dateMax"
+                appendTo="body"
+                [iconDisplay]="'input'"
+                variant="filled"
+                formControlName="dateOfBirth"
+                inputStyleClass="shadow-none border-0"
+              />
+              @if (form['dateOfBirth'].errors && form['dateOfBirth'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['dateOfBirth'].errors['required']) {
+                <small>Necessário selecionar a data de nascimento</small>
+                }
+              </div>
+              }
+            </div>
+            } @if(this.permissionEditProfile &&
+            !inputEditProfile['dateOfBirth'].edit) {
+            <div
+              class="flex align-items-center justify-content-center mr-0 md:mr-4 fadein animation-duration-1000"
+            >
+              <button
+                pButton
+                pRipple
+                label="Alterar"
+                class="bg-primary-100 text-primary-700 border-primary-100 text-xs px-2 py-1"
+                (click)="editProfile('dateOfBirth')"
+                [disabled]="hasEditEnabled()"
+              ></button>
+            </div>
+            } @else if (this.permissionEditProfile &&
+            inputEditProfile['dateOfBirth'].edit) {
+            <div
+              class="flex align-items-center justify-content-center mr-0 md:mr-4 gap-1 fadein animation-duration-1000"
+            >
+              <button
+                pButton
+                pRipple
+                class="p-2 bg-button--success border-none"
+                pTooltip="Salvar"
+                tooltipPosition="top"
+                (click)="saveEditProfile('dateOfBirth')"
+                [disabled]="!form['dateOfBirth'].valid || this.loading"
+              >
+                <i class="pi pi-check text-xs"></i>
+              </button>
+              <button
+                pButton
+                pRipple
+                class="p-2 bg-button--danger border-none"
+                pTooltip="Cancelar"
+                tooltipPosition="top"
+                (click)="cancelEditProfile('dateOfBirth')"
+              >
+                <i class="pi pi-times text-xs"></i>
+              </button>
+            </div>
+            }
+          </div>
+        </div>
+        <div class="border-bottom-1 border-100 px-4 md:px-0">
+          <div
+            class="flex flex-row flex-nowrap gap-4 justify-content-between my-3"
+          >
+            @if(!inputEditProfile['gender'].edit) {
+            <div class="flex flex-column gap-2">
+              <label class="mb-0 font-light text-xs md:text-sm text-400">Gênero</label>
+              @if(isProfessional()) {
+              <p class="font-medium text-900 m-0 text-sm md:text-base">
+                {{ professionalUser?.gender }}
+              </p>
+              } @else if (isAdmin()) {
+              <p class="font-medium text-900 m-0">Não informado</p>
+              }
+            </div>
+            }@else {
+            <div class="flex flex-column gap-2 fadein animation-duration-1000">
+              <label class="mb-0 font-light text-xs md:text-sm text-400">Gênero</label>
+              <p-dropdown
+                [options]="genders"
+                optionLabel="label"
+                optionValue="label"
+                [styleClass]="
+                  !form['gender'].errors || !form['gender'].touched
+                    ? 'shadow-none p-inputtext border-0 p-0  w-full'
+                    : 'shadow-none p-inputtext ng-dirty ng-invalid p-0  w-full'
+                "
+                placeholder="Selecione o gênero"
+                variant="filled"
+                inputId="editProfile__gender"
+                formControlName="gender"
+              />
+              @if (form['gender'].errors && form['gender'].touched) {
+              <div class="text-red-400 text-sm">
+                @if (form['gender'].errors['required']) {
+                <small>Necessário selecionar o gênero</small>
+                }
+              </div>
+              }
+            </div>
+            } @if(this.permissionEditProfile &&
+            !inputEditProfile['gender'].edit) {
+            <div
+              class="flex align-items-center justify-content-center mr-0 md:mr-4 fadein animation-duration-1000"
+            >
+              <button
+                pButton
+                pRipple
+                label="Alterar"
+                class="bg-primary-100 text-primary-700 border-primary-100 text-xs px-2 py-1"
+                (click)="editProfile('gender')"
+                [disabled]="hasEditEnabled()"
+              ></button>
+            </div>
+            } @else if(this.permissionEditProfile &&
+            inputEditProfile['gender'].edit) {
+            <div
+              class="flex align-items-center justify-content-center mr-0 md:mr-4 gap-1 fadein animation-duration-1000"
+            >
+              <button
+                pButton
+                pRipple
+                class="p-2 bg-button--success border-none"
+                pTooltip="Salvar"
+                tooltipPosition="top"
+                (click)="saveEditProfile('gender')"
+                [disabled]="!form['gender'].valid || this.loading"
+              >
+                <i class="pi pi-check text-xs"></i>
+              </button>
+              <button
+                pButton
+                pRipple
+                class="p-2 bg-button--danger border-none"
+                pTooltip="Cancelar"
+                tooltipPosition="top"
+                (click)="cancelEditProfile('gender')"
+              >
+                <i class="pi pi-times text-xs"></i>
+              </button>
+            </div>
+            }
+          </div>
+        </div>
+        <div class="px-4 md:px-0">
+          <div
+            class="flex flex-row flex-nowrap gap-4 justify-content-between my-3"
+          >
+            @if(!inputEditProfile['address'].edit) {
+            <div class="flex flex-column gap-2">
+              <label class="mb-0 font-light text-xs md:text-sm text-400">Endereço</label>
+              @if(isProfessional()) {
+              <p class="font-medium text-900 m-0 text-sm md:text-base">
+                {{ professionalUser?.address?.street }},
+                {{ professionalUser?.address?.number }}
+                {{ professionalUser?.address?.neighborhood ? ' - ' + professionalUser?.address?.neighborhood : '' }}, <br />
+                {{ professionalUser?.address?.city }} -
+                {{ professionalUser?.address?.state }},
+                {{ professionalUser?.address?.country }},
+                {{ (professionalUser?.address)!.zipCode | mask : "00000-000" }}
+              </p>
+              } @else if(isAdmin()) {
+              <p class="font-medium text-900 m-0">Não informado</p>
+              }
+            </div>
+            }@else {
+            <div class="flex flex-column gap-2 fadein animation-duration-1000">
+              <label class="mb-0 font-light text-xs md:text-sm text-400">Endereço</label>
+              <div formGroupName="address">
+                <div class="flex flex-column gap-1 mb-3">
+                  <p-iconField iconPosition="left">
+                    <p-inputIcon
+                      styleClass="icon-svg icon-house-outline icon-input--custom"
+                    />
+                    <input
+                      type="text"
+                      id="editProfile_address_searchbox"
+                      pInputText
+                      placeholder="Informe seu endereço"
+                      class="shadow-none w-full"
+                      variant="filled"
+                      [ngClass]="{
+                        'border-0':
+                          !formProfessionalEditProfile.get('address.street')
+                            ?.errors ||
+                          !formProfessionalEditProfile.get('address.street')
+                            ?.touched
+                      }"
+                      #inputPlaceSearchBox
+                    />
+                  </p-iconField>
+                  @if
+                  (formProfessionalEditProfile.get('address.neighborhood')?.errors)
+                  {
+                  <div class="text-red-400 text-sm">
+                    <small
+                      >Busque seu endereço para preencher os seguintes
+                      campos</small
+                    >
+                  </div>
+                  }
+                </div>
+                <div class="formgrid grid">
+                  <div class="flex flex-column field col-12 md:col-8">
+                    <label
+                      for="editProfile_address"
+                      class="font-medium text-900 text-sm mb-1"
+                      >Endereço</label
+                    >
+                    <input
+                      type="text"
+                      id="editProfile_address"
+                      pInputText
+                      placeholder="Endereço"
+                      class="w-full shadow-none"
+                      formControlName="street"
+                      [ngClass]="{
+                        'border-0':
+                          !formProfessionalEditProfile.get('address.street')
+                            ?.errors ||
+                          !formProfessionalEditProfile.get('address.street')
+                            ?.touched
+                      }"
+                    />
+                    @if
+                    (formProfessionalEditProfile.get('address.street')?.errors
+                    &&
+                    formProfessionalEditProfile.get('address.street')?.touched)
+                    {
+                    <div class="text-red-400 text-sm">
+                      <small>Necessário preencher o endereço</small>
+                    </div>
+                    }
+                  </div>
+                  <div class="flex flex-column field col-12 md:col-4">
+                    <label
+                      for="editProfile_number_house"
+                      class="font-medium text-900 text-sm mb-1"
+                      >Número</label
+                    >
+
+                    <p-inputNumber
+                      formControlName="number"
+                      inputId="editProfile_number_house"
+                      mode="decimal"
+                      placeholder="Nº"
+                      [useGrouping]="false"
+                      [style]="{ width: '100% ' }"
+                      variant="filled"
+                      [inputStyleClass]="
+                        !formProfessionalEditProfile.get('address.number')
+                          ?.errors ||
+                        !formProfessionalEditProfile.get('address.number')
+                          ?.touched
+                          ? 'w-full shadow-none p-inputtext border-0'
+                          : 'w-full shadow-none p-inputtext border-0 ng-dirty ng-invalid'
+                      "
+                    />
+                    @if
+                    (formProfessionalEditProfile.get('address.number')?.errors)
+                    {
+                    <div class="text-red-400 text-sm">
+                      <small>Nº inválido</small>
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="formgrid grid">
+                  <div class="flex flex-column field col-12 md:col-7">
+                    <label
+                      for="editProfile_city"
+                      class="font-medium text-900 text-sm mb-1"
+                      >Cidade</label
+                    >
+
+                    <input
+                      type="text"
+                      id="editProfile_city"
+                      pInputText
+                      placeholder="Cidade"
+                      class="w-full shadow-none"
+                      formControlName="city"
+                      [ngClass]="{
+                        'border-0':
+                          !formProfessionalEditProfile.get('address.city')
+                            ?.errors ||
+                          !formProfessionalEditProfile.get('address.city')
+                            ?.touched
+                      }"
+                    />
+                    @if (formProfessionalEditProfile.get('address.city')?.errors
+                    && formProfessionalEditProfile.get('address.city')?.touched)
+                    {
+                    <div class="text-red-400 text-sm">
+                      <small>Necessário preencher a cidade</small>
+                    </div>
+                    }
+                  </div>
+                  <div class="flex flex-column field col-12 md:col-5">
+                    <label
+                      for="editProfile_state"
+                      class="font-medium text-900 text-sm mb-1"
+                      >Estado</label
+                    >
+
+                    <input
+                      type="text"
+                      id="editProfile_state"
+                      pInputText
+                      placeholder="Estado"
+                      class="w-full border-0 shadow-none"
+                      formControlName="province"
+                      [ngClass]="{
+                        'border-0':
+                          !formProfessionalEditProfile.get('address.province')
+                            ?.errors ||
+                          !formProfessionalEditProfile.get('address.province')
+                            ?.touched
+                      }"
+                    />
+                    @if
+                    (formProfessionalEditProfile.get('address.province')?.errors
+                    &&
+                    formProfessionalEditProfile.get('address.province')?.touched)
+                    {
+                    <div class="text-red-400 text-sm">
+                      <small>Necessário preencher o estado</small>
+                    </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="flex flex-column gap-1 mb-3">
+                  <label
+                    for="editProfile_cep"
+                    class="font-medium text-900 text-sm"
+                    >CEP</label
+                  >
+                  <p-iconField iconPosition="left">
+                    <p-inputIcon
+                      styleClass="icon-svg icon-bookmark icon-input--custom"
+                    />
+                    <p-inputMask
+                      inputId="editProfile_cep"
+                      mask="99.999-999"
+                      placeholder="CEP"
+                      styleClass="w-full border-0 shadow-none padding-left-2"
+                      variant="filled"
+                      formControlName="zipCode"
+                      [ngClass]="{
+                        'border-0':
+                          !formProfessionalEditProfile.get('address.zipCode')
+                            ?.errors ||
+                          !formProfessionalEditProfile.get('address.zipCode')
+                            ?.touched
+                      }"
+                    ></p-inputMask>
+                  </p-iconField>
+                  @if
+                  (formProfessionalEditProfile.get('address.zipCode')?.errors &&
+                  formProfessionalEditProfile.get('address.zipCode')?.touched) {
+                  <div class="text-red-400 text-sm">
+                    <small>Necessário preencher o cep</small>
+                  </div>
+                  }
+                </div>
+
+                <div class="flex flex-column gap-1 mb-3">
+                  <label
+                    for="editProfile_complement"
+                    class="font-medium text-900 text-sm"
+                    >Complemento</label
+                  >
+                  <p-iconField iconPosition="left">
+                    <p-inputIcon
+                      styleClass="icon-svg icon-map icon-input--custom"
+                    />
+                    <input
+                      type="text"
+                      id="editProfile_complement"
+                      pInputText
+                      placeholder="Complemento do endereço"
+                      class="w-full border-0 shadow-none"
+                      variant="filled"
+                    />
+                  </p-iconField>
+                </div>
+              </div>
+            </div>
+            } @if(this.permissionEditProfile &&
+            !inputEditProfile['address'].edit) {
+            <div
+              class="flex align-items-center justify-content-center mr-0 md:mr-4 fadein animation-duration-1000"
+            >
+              <button
+                pButton
+                pRipple
+                label="Alterar"
+                class="bg-primary-100 text-primary-700 border-primary-100 text-xs px-2 py-1"
+                (click)="editProfile('address')"
+                [disabled]="hasEditEnabled()"
+              ></button>
+            </div>
+            } @else if(this.permissionEditProfile &&
+            inputEditProfile['address'].edit) {
+            <div
+              class="flex align-items-start justify-content-center mr-0 md:mr-4 gap-1 fadein animation-duration-1000"
+            >
+              <button
+                pButton
+                pRipple
+                class="p-2 bg-button--success border-none"
+                pTooltip="Salvar"
+                tooltipPosition="top"
+                (click)="saveEditProfile('address')"
+                [disabled]="!form['address'].valid || this.loading"
+              >
+                <i class="pi pi-check text-xs"></i>
+              </button>
+              <button
+                pButton
+                pRipple
+                class="p-2 bg-button--danger border-none"
+                pTooltip="Cancelar"
+                tooltipPosition="top"
+                (click)="cancelEditProfile('address')"
+              >
+                <i class="pi pi-times text-xs"></i>
+              </button>
+            </div>
+            }
+          </div>
+        </div>
+      </form>
+    </ng-template>
+  </p-card>
+</div>

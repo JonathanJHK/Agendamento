@@ -1,0 +1,148 @@
+<main id="login-admin">
+  <div class="grid grid-nogutter h-screen">
+    <div
+      class="col-12 md:col-6 overflow-hidden md:overflow-visible hidden md:block"
+    >
+      <img
+        [src]="imagePath.BACKGROUND_LOGIN"
+        alt="Image"
+        class="md:mr-auto block md:h-full bg-login--width"
+      />
+      <p-carousel
+        class="carrousel-login--position md:px-6 xl:px-8"
+        [value]="textCarousel"
+        [numVisible]="1"
+        [numScroll]="1"
+        [circular]="true"
+        autoplayInterval="5000"
+      >
+        <ng-template let-textCarousel pTemplate="item">
+          <div class="text-center text-white px-0">
+            <h2 class="font-semibold">{{ textCarousel.title }}</h2>
+            <p>{{ textCarousel.text }}</p>
+          </div>
+        </ng-template>
+      </p-carousel>
+    </div>
+    <div
+      class="col-12 md:col-6 md:p-6 flex justify-content-center flex-wrap box-clippath--horizontal--rounded md:bg-white background-login__screen--small"
+    >
+      <div class="w-full lg:w-9 xl:w-7 mt-8">
+        <div class="text-center mb-5">
+          <p-image
+            [src]="imagePath.LOGO_WHITE"
+            alt="Image"
+            width="140"
+            class="block md:hidden"
+          />
+          <p
+            class="my-0 font-medium text-purple-200 pl-8 ml-2 block md:hidden text-sm"
+          >
+            Organização
+          </p>
+          <p-image
+            [src]="imagePath.LOGO"
+            alt="Image"
+            width="200"
+            class="hidden md:block"
+          />
+          <p
+            class="my-0 font-semibold text-purple-700 pl-8 ml-7 hidden md:block text-sm"
+          >
+            Organização
+          </p>
+        </div>
+
+        <p-tabView>
+          <p-tabPanel>
+            <ng-template pTemplate="header">
+              <div class="flex align-items-center p-0">
+                <span class="white-space-nowrap"> Entrar </span>
+              </div>
+            </ng-template>
+            <ng-template pTemplate="content">
+              <form [formGroup]="formLogin" class="mt-5 mb-5">
+                <div
+                  class="field p-float-label p-icon-field p-icon-field-left mb-4"
+                >
+                  <p-inputIcon styleClass="pi pi-envelope" />
+                  <input
+                    type="text"
+                    id="email"
+                    pInputText
+                    placeholder="exemplo@email.com"
+                    class="w-full border-0 shadow-none p-inputtext__border--custom"
+                    variant="filled"
+                    formControlName="email"
+                  />
+                  <label for="email">Email</label>
+                </div>
+
+                <div class="field p-float-label p-icon-field p-icon-field-left">
+                  <p-inputIcon styleClass="pi pi-lock z-1" />
+                  <p-password
+                    inputId="password"
+                    type="password"
+                    class="w-full"
+                    [feedback]="false"
+                    placeholder="Digite sua senha"
+                    styleClass="p-password p-component p-inputwrapper p-input-icon-right shadow-none"
+                    [style]="{ width: '100%' }"
+                    variant="filled"
+                    [toggleMask]="true"
+                    inputStyleClass="border-0 shadow-none"
+                    formControlName="password"
+                    autocomplete="on"
+                  ></p-password>
+                  <label for="password">Senha</label>
+                </div>
+
+                <div
+                  class="flex align-items-center justify-content-between mb-4"
+                >
+                  <div class="flex align-items-center">
+                    <p-checkbox
+                      inputId="rememberme"
+                      [binary]="true"
+                      styleClass="mr-2"
+                      formControlName="rememberme"
+                    ></p-checkbox>
+                    <label for="rememberme" class="text-900 text-sm"
+                      >Lembre-me</label
+                    >
+                  </div>
+                  <a
+                    class="font-medium no-underline ml-2 text-700 text-right cursor-pointer text-sm"
+                    >Esqueci a senha</a
+                  >
+                </div>
+
+                <button
+                  pButton
+                  pRipple
+                  class="w-full p-button-lg colorTheme-primary border-round-xl text-base border-0"
+                  (click)="submitLogin()"
+                  [disabled]="formLogin.invalid || loading"
+                >
+                  @if (loading) {
+                  <i class="pi pi-spin pi-spinner p-button-label text-xl"></i>
+                  } @else {
+                  <span class="p-button-label">Entrar</span>
+                  }
+                </button>
+              </form>
+            </ng-template>
+          </p-tabPanel>
+          <p-tabPanel [disabled]="true">
+            <ng-template pTemplate="header">
+              <div class="flex align-items-center">
+                <span class="white-space-nowrap"> Cadastrar </span>
+              </div>
+            </ng-template>
+            <ng-template pTemplate="content"> </ng-template>
+          </p-tabPanel>
+        </p-tabView>
+      </div>
+    </div>
+  </div>
+</main>

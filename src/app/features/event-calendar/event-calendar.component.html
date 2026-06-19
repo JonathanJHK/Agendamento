@@ -1,0 +1,18 @@
+<div id="event-calendar" class="fadein animation-duration-2000">
+  <h2 class="font-semibold mt-0 mb-2 pl-2">Calendário</h2>
+  <p-card styleClass="border-round-3xl border-transparent shadow-none md:p-3">
+    <ng-template pTemplate="content">
+      <div class="full-calendar-container">
+        <full-calendar
+          #fullCalendar
+          [options]="calendarOptions"
+        ></full-calendar>
+      </div>
+    </ng-template>
+  </p-card>
+</div>
+
+<app-modal-details-appointment
+  [appointment]="appointmentSelected"
+  [(visible)]="visibleModal"
+></app-modal-details-appointment>

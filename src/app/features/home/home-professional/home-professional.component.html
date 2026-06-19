@@ -1,0 +1,33 @@
+<div
+  id="home-professional"
+  class="grid nested-grid fadein animation-duration-2000"
+  *ngIf="allData$ | async as allData"
+>
+  <div class="col-12 md:col-6 lg:col-5">
+    <app-list-next-appointments
+      [listNextAppointments]="allData.appointments.appointments"
+    />
+  </div>
+  <div class="col-12 md:col-6 lg:col-3">
+    <div class="grid">
+      <div class="col-12">
+        <app-average-rating-chart
+          [avarage_rating]="+allData.statistics.averageServiceRating || 0"
+        />
+      </div>
+      <div class="col-12 pb-0">
+        <app-card-info [statisticsData]="allData.statistics" />
+      </div>
+    </div>
+  </div>
+  <div class="col-12 md:col-6 lg:col-4 pb-0">
+    <div class="flex flex-column h-full">
+      <div class="mb-3">
+        <app-appointment-type-availability />
+      </div>
+      <div class="h-full">
+        <app-chat-notification />
+      </div>
+    </div>
+  </div>
+</div>

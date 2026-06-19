@@ -1,0 +1,114 @@
+<div
+  id="list-customers"
+  [ngClass]="{ 'fadein animation-duration-2000': !loading }"
+>
+  <p-card styleClass="border-round-3xl border-transparent shadow-none md:p-3">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">
+        Lista de Clientes Cadastrados
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <p-table
+        [value]="(customers$ | async) || []"
+        [paginator]="true"
+        [loading]="loading"
+        [rows]="10"
+        [lazy]="true"
+        [totalRecords]="totalRecords"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        (onPage)="onPageChange($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 3%" class="text-xs font-light">ID</th>
+            <th style="width: 25%" class="text-xs font-light">Name</th>
+            <th style="width: 15%" class="text-xs font-light">
+              Data de criação
+            </th>
+            <th style="width: 15%" class="text-xs font-light">Ações</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-customer>
+          <tr class="card-shadow">
+            <td>
+              <p-tag styleClass="border-round-md bg-theme--primary">
+                <span class="tag-id__text--xsmall">
+                  #{{ customer.id }}
+                </span>
+              </p-tag>
+            </td>
+            <td>
+              <div class="flex">
+                <div
+                  class="flex-initial flex align-items-center justify-content-center h-3rem w-3rem border-round-xl surface-100"
+                >
+                  <!-- Spinner enquanto a imagem carrega -->
+                  <i
+                    *ngIf="customer.photoLoading"
+                    class="pi pi-spin pi-spinner"
+                  ></i>
+
+                  <!-- Imagem carregada -->
+                  <img
+                    *ngIf="!customer.photoLoading"
+                    [src]="customer.photo"
+                    (error)="customer.photo = imagePath.USER_PHOTO_DEFAULT"
+                    class="h-3rem w-3rem border-round-xl photo-image--fit vertical-align-middle"
+                  />
+                </div>
+                <div
+                  class="flex-initial flex align-items-center justify-content-center"
+                >
+                  <span class="ml-2 font-medium text-900">{{
+                      customer.name
+                  }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="font-light text-600 text-sm">{{
+                  customer.createDate | date: 'dd/MM/yyyy'
+              }}</span>
+            </td>
+            <td>
+              <p-button
+                (click)="toggleMenuDropdown(customer, $event)"
+                size="small"
+                styleClass="vertical-align-middle w-7rem h-2rem font-normal text-xs"
+                label="Opções"
+                icon="pi pi-angle-down"
+                iconPos="right"
+              />
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td class="text-sm text-gray-400" colspan="5">
+              Nenhum cliente encontrado.
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <p-menu #menuDropdown [model]="menu_dropdown_items" [popup]="true">
+        <ng-template pTemplate="item" let-item>
+          <a
+            *ngIf="item.visible"
+            pRipple
+            class="flex align-items-center p-menuitem-link"
+          >
+            <span [class]="item.icon"></span>
+            <span class="text-xs font-normal text-600">{{ item.label }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+    </ng-template>
+  </p-card>
+</div>
+
+<app-modal-details-customer
+  [customer]="selectedCustomer"
+  [(visible)]="isModalOpen"
+></app-modal-details-customer>

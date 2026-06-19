@@ -1,0 +1,24 @@
+<div id="profile_specialty">
+    <p-card styleClass="border-round-3xl border-transparent shadow-none p-4 md:p-6">
+        <ng-template pTemplate="header">
+                <i class='icon-svg icon-chart'></i>
+                <h3 class="font-medium text-900 mt-0 mb-2">Especialidades e Áreas de Atuação</h3>
+        </ng-template>
+        <ng-template pTemplate="content">
+            <div class="flex justify-content-start flex-wrap">
+              @if (isProfessional()) {
+                @for(specialty of professionalUser?.specialties; track specialty) {
+                    <p-tag styleClass="flex align-items-center justify-content-center flipright animation-duration-2000 w-8rem h-8rem border-round-2xl bg-primary m-1 md:m-2">
+                        <div class="flex flex-column">
+                            <div class="flex align-items-center justify-content-center mb-2"><i class='icon-svg icon-chart icon--white icon--size__small'></i></div>
+                            <div class="flex align-items-center justify-content-center text-center font-light text-xs">{{specialty.name}}</div>
+                        </div>
+                    </p-tag>
+                }
+              } @else if(isAdmin()) {
+                <p class="text-sm text-gray-400">Não há especialidades disponíveis para este usuário.</p>
+              }
+            </div>
+        </ng-template>
+    </p-card>
+</div>

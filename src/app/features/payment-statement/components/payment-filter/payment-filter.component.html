@@ -1,0 +1,20 @@
+<div id="payment-filter" class="fadein animation-duration-2000">
+  <div class="field mb-2">
+    <label class="font-semibold text-lg md:mr-4" for="dateRange">Período</label>
+    <p-calendar
+      id="dateRange"
+      [(ngModel)]="selectedDates"
+      selectionMode="range"
+      (onSelect)="onDateRangeChange()"
+      dateFormat="dd/mm/yy"
+      [numberOfMonths]="2"
+      [showIcon]="true"
+      [iconDisplay]="'input'"
+      [showButtonBar]="true"
+      variant="filled"
+      inputStyleClass="p-inputtext-sm w-full"
+      placeholder="Selecione o intervalo"
+    >
+    </p-calendar>
+  </div>
+</div>

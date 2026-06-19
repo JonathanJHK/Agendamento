@@ -1,0 +1,286 @@
+<div id="new-professionals" class="fadein animation-duration-2000">
+  <div class="grid nested-grid">
+    <div class="col-12 md:col-6">
+      <p-card styleClass="border-round-3xl border-none shadow-none md:p-3">
+        <ng-template pTemplate="header">
+          <div class="px-3 pt-3 text-xl font-semibold text-900">
+            Novo Profissional
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <p-divider align="center" type="solid" styleClass="mt-0">
+            <b class="text-sm font-medium text-blue-400">Dados de Acesso</b>
+          </p-divider>
+          <div>
+            <div class="flex flex-column gap-1 mb-3">
+              <label for="register_fullname" class="font-medium text-900"
+                >Nome Completo</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-info-ballon icon-input--custom"
+                />
+                <input
+                  type="text"
+                  id="register_fullname"
+                  pInputText
+                  placeholder="Digite o nome completo"
+                  class="w-full border-0 shadow-none md:py-3 p-inputtext__border--custom"
+                  variant="filled"
+                />
+              </p-iconField>
+            </div>
+            <div
+              class="flex flex-column gap-1 mb-3 p-icon-field p-icon-field-left"
+            >
+              <label for="register_password" class="font-medium text-900"
+                >Senha de acesso</label
+              >
+              <p-inputIcon
+                styleClass="icon-svg icon-lock icon-input--custom z-1 top-58"
+              />
+              <p-password
+                id="register_password"
+                type="password"
+                class="w-full"
+                placeholder="Digite a senha de acesso"
+                styleClass="p-password p-component p-inputwrapper p-input-icon-right"
+                promptLabel="Escolha uma senha"
+                weakLabel="Senha Fraca"
+                mediumLabel="Senha Semi-forte"
+                strongLabel="Senha Forte"
+                [style]="{ width: '100%' }"
+                variant="filled"
+                [toggleMask]="true"
+              >
+                <ng-template pTemplate="footer">
+                  <p-divider />
+                  <p class="mt-2">Sugestão</p>
+                  <ul class="pl-2 ml-2 mt-0" style="line-height: 1.5">
+                    <li>Pelo menos uma letra minúscula</li>
+                    <li>Pelo menos uma letra maiúscula</li>
+                    <li>Pelo menos uma numérico</li>
+                    <li>Mínimo 8 caracteres</li>
+                  </ul>
+                </ng-template>
+              </p-password>
+            </div>
+
+            <div
+              class="flex flex-column gap-1 mb-3 p-icon-field p-icon-field-left"
+            >
+              <label
+                for="register_password_confirm"
+                class="font-medium text-900"
+                >Confirmar a senha de acesso</label
+              >
+              <p-inputIcon
+                styleClass="icon-svg icon-lock icon-input--custom z-1 top-58"
+              />
+              <p-password
+                id="register_password_confirm"
+                type="password"
+                class="w-full"
+                placeholder="Confirme a senha de acesso"
+                promptLabel="Escolha uma senha"
+                weakLabel="Senha Fraca"
+                mediumLabel="Senha Semi-forte"
+                strongLabel="Senha Forte"
+                styleClass="p-password p-component p-inputwrapper p-input-icon-right"
+                [style]="{ width: '100%' }"
+                variant="filled"
+                [toggleMask]="true"
+              ></p-password>
+            </div>
+
+            <div class="flex flex-column gap-1 mb-3">
+              <label for="register_category_activity" class="font-medium text-900"
+                >Categoria de atuação</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-filter icon-input--custom z-1"
+                />
+                <p-dropdown
+                  [options]="category"
+                  optionLabel="name"
+                  styleClass="w-full border-0 shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom"
+                  placeholder="Selecione a categoria"
+                  variant="filled"
+                  id="register_category_activity"
+                />
+              </p-iconField>
+            </div>
+
+            <p-divider align="center" type="solid" styleClass="mt-0">
+              <b class="text-sm font-medium text-blue-400"
+                >Informações de Contato</b
+              >
+            </p-divider>
+
+            <div>
+              <div class="flex flex-column gap-1 mb-3">
+                <label for="register_email" class="font-medium text-900"
+                  >Email</label
+                >
+                <p-iconField iconPosition="left">
+                  <p-inputIcon
+                    styleClass="icon-svg icon-email-2 icon-input--custom"
+                  />
+                  <input
+                    type="text"
+                    id="register_email"
+                    pInputText
+                    placeholder="Digite e-mail de contato"
+                    class="w-full border-0 shadow-none md:py-3 p-inputtext__border--custom"
+                    variant="filled"
+                  />
+                </p-iconField>
+              </div>
+
+              <div class="flex flex-column gap-1 mb-3">
+                <label for="register_phone" class="font-medium text-900"
+                  >Telefone</label
+                >
+                <p-iconField iconPosition="left">
+                  <p-inputIcon
+                    styleClass="icon-svg icon-phone icon-input--custom"
+                  />
+                  <p-inputMask
+                    id="register_phone"
+                    mask="(99) 99999-9999"
+                    placeholder="Digite um telefone de contato"
+                    styleClass="w-full border-0 shadow-none icon--padding-left md:py-3 p-inputtext__border--custom"
+                    variant="filled"
+                  ></p-inputMask>
+                </p-iconField>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+    <div class="col-12 md:col-6">
+      <p-card styleClass="border-round-3xl border-none shadow-none md:p-3">
+        <ng-template pTemplate="content">
+          <p-divider align="center" type="solid" styleClass="mt-0">
+            <b class="text-sm font-medium text-blue-400"
+              >Informações de Localização</b
+            >
+          </p-divider>
+          <div>
+            <div class="flex flex-column gap-1 mb-3">
+              <label for="register_address" class="font-medium text-900"
+                >Endereço</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-house-outline icon-input--custom"
+                />
+                <input
+                  type="text"
+                  id="register_address"
+                  pInputText
+                  placeholder="Digite o seu Endereço"
+                  class="w-full border-0 shadow-none md:py-3 p-inputtext__border--custom"
+                  variant="filled"
+                />
+              </p-iconField>
+            </div>
+
+            <div class="formgrid grid">
+              <div class="flex flex-column field col-12 md:col-8">
+                <label for="register_city" class="font-medium text-900"
+                  >Cidade</label
+                >
+                <p-iconField iconPosition="left">
+                  <p-inputIcon
+                    styleClass="icon-svg icon-marker icon-input--custom"
+                  />
+                  <input
+                    type="text"
+                    id="register_city"
+                    pInputText
+                    placeholder="Digite sua cidade"
+                    class="w-full border-0 shadow-none md:py-3 p-inputtext__border--custom"
+                    variant="filled"
+                  />
+                </p-iconField>
+              </div>
+              <div class="flex flex-column field col-12 md:col-4">
+                <label for="register_state" class="font-medium text-900"
+                  >Estado</label
+                >
+                <p-iconField iconPosition="left">
+                  <p-inputIcon
+                    styleClass="icon-svg icon-map-marker icon-input--custom"
+                  />
+                  <input
+                    type="text"
+                    id="register_state"
+                    pInputText
+                    placeholder="MS"
+                    class="w-full border-0 shadow-none md:py-3 p-inputtext__border--custom"
+                    variant="filled"
+                  />
+                </p-iconField>
+              </div>
+            </div>
+
+            <div class="flex flex-column gap-1 mb-3">
+              <label for="register_cep" class="font-medium text-900">CEP</label>
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-bookmark icon-input--custom"
+                />
+                <p-inputMask
+                  id="register_cep"
+                  mask="99.999-999"
+                  placeholder="Digite o CEP da sua localização"
+                  styleClass="w-full border-0 shadow-none icon--padding-left md:py-3 p-inputtext__border--custom"
+                  variant="filled"
+                ></p-inputMask>
+              </p-iconField>
+            </div>
+
+            <div class="flex flex-column gap-1 mb-3">
+              <label for="register_complement" class="font-medium text-900"
+                >Complemento</label
+              >
+              <p-iconField iconPosition="left">
+                <p-inputIcon
+                  styleClass="icon-svg icon-map icon-input--custom"
+                />
+                <input
+                  type="text"
+                  id="register_complement"
+                  pInputText
+                  placeholder="Complemento do endereço"
+                  class="w-full border-0 shadow-none md:py-3 p-inputtext__border--custom"
+                  variant="filled"
+                />
+              </p-iconField>
+            </div>
+          </div>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <div class="flex gap-3 mt-1">
+            <p-button
+              label="Cancelar Cadastro"
+              severity="secondary"
+              class="w-full"
+              styleClass="w-full p-button-lg border-round-xl text-base border-0 md:py-3"
+              severity="secondary"
+            />
+            <button
+              pButton
+              pRipple
+              label="Concluir Cadastro"
+              class="w-full p-button-lg colorTheme-primary border-round-xl text-base border-0 font-bold md:py-3"
+            ></button>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+  </div>
+</div>

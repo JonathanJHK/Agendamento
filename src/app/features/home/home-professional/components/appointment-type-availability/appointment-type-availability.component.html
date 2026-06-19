@@ -1,0 +1,66 @@
+<div id="appointment-type-availability-professional">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900 text-center">
+        Você está disponível para consultas nos modelos:
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="content">
+      <div class="grid xl:mx-5">
+        <div class="col-4">
+          <div
+            class="flex flex-column align-items-center justify-content-center"
+          >
+            <button
+              pButton
+              pRipple
+              class="p-2 border-round-xl mb-2"
+              [ngClass]="atHome ? 'p-button-primary' : 'p-button-secondary'"
+            >
+              <i class="icon-svg icon-house-outline icon-svg--size-default" [ngClass]="atHome ? 'icon-active--color' : 'icon-desativated--color'"></i>
+            </button>
+            <span class="font-normal text-sm mb-2">Domicílio</span>
+          </div>
+        </div>
+        <div class="col-4">
+          <div
+            class="flex flex-column align-items-center justify-content-center"
+          >
+            <button
+              pButton
+              pRipple
+              class="p-2 border-round-xl mb-2"
+              [ngClass]="onSite ? 'p-button-primary' : 'p-button-secondary'"
+            >
+              <i class="icon-svg icon-hospital icon-svg--size-default" [ngClass]="onSite ? 'icon-active--color' : 'icon-desativated--color'"></i>
+            </button>
+            <span class="font-normal text-sm mb-2">Local</span>
+          </div>
+        </div>
+        <div class="col-4">
+          <div
+            class="flex flex-column align-items-center justify-content-center"
+          >
+            <button
+              pButton
+              pRipple
+              class="p-2 border-round-xl mb-2"
+              [ngClass]="online ? 'p-button-primary' : 'p-button-secondary'"
+            >
+              <i class="icon-svg icon-cam icon-svg--size-default" [ngClass]="online ? 'icon-active--color' : 'icon-desativated--color'"></i>
+            </button>
+            <span class="font-normal text-sm mb-2">Online</span>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="flex flex-column align-items-center justify-content-center">
+            <button pButton pRipple  label="" class="border-round-xl py-1" severity="secondary" (click)="navigateToServiceConfig()">
+              <span class="text-primary font-medium text-xs">Editar disponibilidade</span> <i class="icon-svg icon-unlock icon-option-config icon-svg--size-sm ml-2"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-card>
+</div>

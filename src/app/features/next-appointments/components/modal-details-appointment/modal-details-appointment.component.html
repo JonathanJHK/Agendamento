@@ -1,0 +1,198 @@
+<div class="card flex justify-content-center">
+  <p-dialog
+    header="Informações do agendamento"
+    [(visible)]="visible"
+    (onHide)="onClose()"
+    [modal]="true"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '65vw' }"
+    [draggable]="true"
+    [resizable]="false"
+  >
+    <ng-template pTemplate="content">
+      <div class="grid p-0">
+        <div class="col-12 px-0 mb-2">
+          <p-card
+            styleClass="border-round-xl card-shadow border-none border-gray-200"
+            class="w-full"
+          >
+            <div class="flex flex-column md:flex-row gap-3">
+              <div class="flex align-items-center">
+                <p-tag styleClass="border-round-md bg-theme--primary">
+                  <span class="tag-id__text--xsmall">
+                    #{{ appointment.id }}
+                  </span>
+                </p-tag>
+              </div>
+              <div class="flex cursor-pointer" routerLink="/customer-profile/view/{{ appointment.customer.id }}">
+                <div
+                  class="flex-initial flex align-items-center justify-content-center h-3rem w-3rem border-round-xl"
+                  [ngClass]="{
+                    'surface-100': appointment.customer.photoLoading
+                  }"
+                >
+                  <i
+                    *ngIf="appointment.customer.photoLoading"
+                    class="pi pi-spin pi-spinner"
+                  ></i>
+
+                  <img
+                    *ngIf="!appointment.customer.photoLoading"
+                    [src]="appointment.customer.photo"
+                    (error)="
+                      appointment.customer.photo = imagePath.USER_PHOTO_DEFAULT
+                    "
+                    class="h-3rem w-3rem border-round-xl photo-image--fit vertical-align-middle"
+                  />
+                </div>
+                <div
+                  class="flex-initial flex align-items-center justify-content-center"
+                >
+                  <span class="ml-2 font-medium text-900">{{
+                    appointment.customer.name | titlecase
+                  }}</span>
+                </div>
+              </div>
+              <div
+                class="flex flex-auto align-items-center md:justify-content-end justify-content-between gap-3"
+              >
+                <div class="flex align-items-center">
+                  <span class="text-800 text-sm"> Agendado para: </span>
+                  <span class="text-400 font-light ml-2 text-sm">
+                    {{
+                      appointment.startDateAppointment +
+                        ", " +
+                        appointment.startTimeAppointment +
+                        "h"
+                    }}
+                  </span>
+                </div>
+                <div class="flex align-items-center">
+                  <button
+                    pButton
+                    pRipple
+                    class="p-1 md:p-2 border-round-xl"
+                    severity="primary"
+                  >
+                    <i
+                      class="icon-svg icon-message-text icon-svg--size-sm md:icon-svg--size-default icon icon-active--color"
+                    ></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </p-card>
+        </div>
+        <div class="col-12 md:col-6 px-0 md:pr-2">
+          <div id="appointment-selected-services">
+            <p-card
+              styleClass="border-round-xl card-shadow border-1 border-gray-200"
+              class="w-full"
+            >
+              <h4 class="md:text-lg font-medium text-600 mt-0 mb-2">
+                Serviços selecionados:
+              </h4>
+              <div class="flex w-full">
+                <p-card
+                  styleClass="border-round-xl card-shadow surface-200"
+                  class="w-full"
+                >
+                  <div
+                    class="flex flex-row align-items-center justify-content-between"
+                  >
+                    <div
+                      class="font-medium vertical-align-middle overflow-hidden text-overflow-ellipsis text-sm md:text-base"
+                    >
+                      {{
+                        appointment.cartDetail?.entityShoppingName ||
+                          "Informação indisponível"
+                      }}
+                    </div>
+                    <div class="flex flex-column">
+                      <p class="md:text-2xl font-semibold my-0 text-right">
+                        {{
+                          appointment.cartDetail?.amount || 0 | currency : "BRL"
+                        }}
+                      </p>
+                      <span
+                        class="font-medium text-600 white-space-nowrap text-xs md:text-sm"
+                        ><i
+                          class="icon-svg icon-time-half icon-svg--size-sm icon-svg--color-secondary vertical-align-middle"
+                        ></i
+                        >Duração:
+                        {{
+                          appointment.cartDetail?.time || "00:00:00"
+                            | timeFormat
+                        }}</span
+                      >
+                    </div>
+                  </div>
+                </p-card>
+              </div>
+            </p-card>
+          </div>
+        </div>
+        <div class="col-12 md:col-6 px-0 md:pl-2">
+          <div id="appointment-selected-address">
+            <div class="flex w-full mb-3">
+              <p-card
+                styleClass="border-round-xl card-shadow border-1 border-gray-200"
+                class="w-full"
+              >
+                <div class="flex flex-column align-items-start gap-2 mb-3">
+                  <p class="md:text-lg font-medium text-600 my-0">
+                    Endereço de Atendimento:
+                  </p>
+                  <p class="text-sm md:text-base my-0">
+                    {{ appointment.appointmentAddress.street }},
+                    {{ appointment.appointmentAddress.number }}
+                    {{ appointment.appointmentAddress.neighborhood ? ' - ' + appointment.appointmentAddress.neighborhood : '' }},
+                    {{ appointment.appointmentAddress.city }} -
+                    {{ appointment.appointmentAddress.state }},
+                    {{ appointment.appointmentAddress.country }},
+                    {{
+                      appointment.appointmentAddress!.zipCode
+                        | mask : "00000-000"
+                    }}
+                  </p>
+                </div>
+                <div class="flex flex-column align-items-center">
+                  <a
+                    pButton
+                    pRipple
+                    class="w-full h-4rem p-button-lg border-round-xl border-1 border-teal-500 text-sm text-teal-600 bg-teal-100 hover:bg-teal-200 no-underline"
+                    [href]="getGoogleMapsLink(appointment.appointmentAddress)"
+                    target="_blank" rel="noopener noreferrer"
+                  >
+                    <span class="w-full text-sm"
+                      >Localização de Atendimento
+                      <i
+                        class="pi pi-map-marker ml-1 vertical-align-middle text-lg md:text-2xl"
+                      ></i
+                    ></span>
+                </a>
+                </div>
+              </p-card>
+            </div>
+
+            <div class="flex w-full">
+              <p-card
+                styleClass="border-round-xl card-shadow border-1 border-gray-200"
+                class="w-full"
+              >
+                <div class="flex flex-column align-items-start gap-2">
+                  <p class="md:text-lg font-medium text-600 my-0">
+                    Observações do Cliente:
+                  </p>
+                  <p class="text-sm md:text-base my-0">
+                    {{ appointment.note || "Sem observações" }}
+                  </p>
+                </div>
+              </p-card>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-dialog>
+</div>

@@ -1,0 +1,16 @@
+<div class="card flex justify-content-center">
+  <p-dialog
+    header="Detalhes do Cliente"
+    [(visible)]="visible"
+    (onHide)="onClose()"
+    [modal]="true"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '65vw' }"
+    [draggable]="true"
+    [resizable]="false"
+  >
+    <ng-template pTemplate="content">
+      <app-info-card [customer]="customer"></app-info-card>
+    </ng-template>
+  </p-dialog>
+</div>

@@ -1,0 +1,23 @@
+::ng-deep #view-professionals-list {
+    .p-button-label {
+        font-weight: 400;
+    }
+    .p-menu {
+        border-radius: 16px;
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.10);
+        border: 0;
+    }
+
+}
+
+#view-professionals-list {
+  .icon__menu-dropdown {
+    background-size: 16px 16px;
+    filter: brightness(0) saturate(100%) invert(57%) sepia(6%) saturate(828%) hue-rotate(167deg) brightness(98%) contrast(82%);
+  }
+
+  .icon__menu-dropdown-sm {
+    background-size: 14px 14px;
+    filter: brightness(0) saturate(100%) invert(57%) sepia(6%) saturate(828%) hue-rotate(167deg) brightness(98%) contrast(82%);
+  }
+}

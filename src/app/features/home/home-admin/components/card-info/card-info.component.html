@@ -1,0 +1,106 @@
+<div id="card-info-staff">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">Informações</div>
+    </ng-template>
+
+    <p-card styleClass="border-round-3xl border-transparent mb-4 card-shadow">
+      <ng-template pTemplate="header">
+        <div class="relative">
+          <p-tag
+            severity="success"
+            styleClass="border-round-md"
+            value="+0,00%"
+            class="absolute"
+            [style.right.px]="10"
+            [style.top.px]="10"
+          />
+        </div>
+      </ng-template>
+      <div class="text-center">
+        <p class="text-7xl font-bold text-900 m-0">
+          {{ statisticsData.totalActiveStaffs || 0 }}
+        </p>
+        <span class="text-lg font-medium text-sm">Profissionais Ativos</span>
+      </div>
+    </p-card>
+
+    <p-card styleClass="border-round-3xl border-transparent card-shadow mb-4">
+      <ng-template pTemplate="header">
+        <div class="relative">
+          <p-tag
+            [severity]="
+              statisticsData.percentageGrowthComparedLastMonthDependents
+                ? statisticsData.percentageGrowthComparedLastMonthDependents.startsWith(
+                    '-'
+                  )
+                  ? 'danger'
+                  : 'success'
+                : 'success'
+            "
+            value="
+            {{
+              statisticsData.percentageGrowthComparedLastMonthDependents
+                ? (statisticsData.percentageGrowthComparedLastMonthDependents.startsWith(
+                    '-'
+                  )
+                    ? ''
+                    : '+') +
+                  statisticsData.percentageGrowthComparedLastMonthDependents
+                : '+0%'
+            }}
+          "
+            class="absolute border-round-md"
+            [style.right.px]="10"
+            [style.top.px]="10"
+          />
+        </div>
+      </ng-template>
+      <div class="text-center">
+        <p class="text-7xl font-bold text-900 m-0">
+          {{ statisticsData.totalActiveDependent || 0 }}
+        </p>
+        <span class="text-lg font-medium text-sm">Clientes Ativos</span>
+      </div>
+    </p-card>
+
+    <p-card styleClass="border-round-3xl border-transparent card-shadow mb-4">
+      <ng-template pTemplate="header">
+        <div class="relative">
+          <p-tag
+            [severity]="
+              statisticsData.percentageGrowthComparedLastMonthSchedulesFuture
+                ? statisticsData.percentageGrowthComparedLastMonthSchedulesFuture.startsWith(
+                    '-'
+                  )
+                  ? 'danger'
+                  : 'success'
+                : 'success'
+            "
+            styleClass="border-round-md"
+            value="{{
+              statisticsData.percentageGrowthComparedLastMonthSchedulesFuture
+                ? (statisticsData.percentageGrowthComparedLastMonthSchedulesFuture.startsWith(
+                    '-'
+                  )
+                    ? ''
+                    : '+') +
+                  statisticsData.percentageGrowthComparedLastMonthSchedulesFuture
+                : '+0%'
+            }}"
+            styleClass="border-round-md"
+            class="absolute"
+            [style.right.px]="10"
+            [style.top.px]="10"
+          />
+        </div>
+      </ng-template>
+      <div class="text-center">
+        <p class="text-7xl font-bold text-900 m-0">
+          {{ statisticsData.schedulesFuture || 0 }}
+        </p>
+        <span class="text-lg font-medium text-sm">Agendamentos Futuros</span>
+      </div>
+    </p-card>
+  </p-card>
+</div>

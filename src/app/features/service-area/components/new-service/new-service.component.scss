@@ -1,0 +1,48 @@
+::ng-deep #new-service {
+  .icon--padding-left.p-inputtext {
+    padding-left: 2.5rem;
+  }
+
+  .p-dropdown-label {
+    padding: 0 !important;
+  }
+
+  @media screen and (max-width: 767px) {
+    .p-card-body {
+      padding: 0.5rem !important;
+    }
+  }
+
+}
+
+#new-service input::placeholder {
+  font-weight: 400;
+  font-size: 1rem;
+  word-wrap: break-word;
+}
+
+#new-service .form-input-textarea {
+  position: relative;
+}
+
+#new-service .icon-input-textarea--custom {
+  background-size: 20px 20px !important;
+  position: absolute;
+  filter: var(--filter-color-gray);
+}
+
+#new-service .icon-input-textarea--position {
+  top: 6px;
+  left: 2%;
+}
+
+@media screen and (min-width: 768px) {
+  #new-service .icon-input-textarea--position {
+    top: 12px;
+    left: 8px;
+  }
+}
+
+#new-service p-inputnumber {
+  width: 100% !important;
+}

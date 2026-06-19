@@ -1,0 +1,61 @@
+::ng-deep #faq {
+  .select-button-container {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .select-button-container .p-button {
+    flex-shrink: 0;
+    margin-right: 10px; /* Ajuste o valor conforme necessário */
+  }
+
+  /* Estilo da própria barra */
+  .select-button-container::-webkit-scrollbar {
+    width: 2px; /* Largura da barra de rolagem */
+    height: 9px; /* Altura da barra de rolagem para rolagem horizontal */
+  }
+
+  /* Estilo do trilho (track) */
+  .select-button-container::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Cor do trilho */
+    border-radius: 10px; /* Bordas arredondadas no trilho */
+  }
+
+  /* Estilo da "thumb" (parte que você arrasta) */
+  .select-button-container::-webkit-scrollbar-thumb {
+    background: var(--primary-color); /* Cor da "thumb" */
+    border-radius: 10px; /* Bordas arredondadas */
+    border: 3px solid #f1f1f1; /* Adiciona um borda para a "thumb" */
+  }
+
+  /* Hover sobre a "thumb" */
+  .select-button-container::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color); /* Cor da "thumb" ao passar o mouse */
+  }
+}
+
+::ng-deep .custom-select-button {
+  .p-button {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.75rem !important;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  .p-highlight {
+    background: var(--linear-gradient-primary) !important;
+    color: var(--primary-color-text) !important;
+  }
+
+  .p-highlight::before {
+    border-radius: 0.75rem !important;
+    background: var(--linear-gradient-primary) !important;
+    box-shadow: none !important;
+  }
+
+  .p-button:hover {
+    background-color: #f0f0f0; /* Fundo ao passar o mouse */
+    color: var(--primary-color); /* Cor do texto ao passar o mouse */
+  }
+}

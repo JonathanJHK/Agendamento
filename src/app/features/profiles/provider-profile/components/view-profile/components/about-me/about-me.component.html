@@ -1,0 +1,88 @@
+<div id="profile_about-me">
+  <p-card
+    styleClass="border-round-3xl border-transparent shadow-none p-4 md:p-6"
+  >
+    <ng-template pTemplate="header">
+      <div class="flex flex-row flex-nowrap justify-content-between">
+        <div class="flex flex-column gap-1">
+          <i class="icon-svg icon-about-me"></i>
+          <h3 class="font-medium text-900 m-0">Sobre mim</h3>
+        </div>
+        @if(this.permissionEditProfile && !inputEditProfile['description'].edit){
+          <div
+            class="flex align-items-center justify-content-center fadein animation-duration-1000"
+          >
+            <button
+              pButton
+              pRipple
+              label="Alterar"
+              class="bg-primary-100 text-primary-700 border-primary-100 text-xs px-2 py-1"
+              (click)="editProfile('description')"
+            ></button>
+          </div>
+          } @else if (this.permissionEditProfile &&
+          inputEditProfile['description'].edit) {
+          <div
+            class="flex align-items-center justify-content-center gap-1 fadein animation-duration-1000"
+          >
+            <button
+              pButton
+              pRipple
+              class="p-2 bg-button--success border-none"
+              pTooltip="Salvar"
+              tooltipPosition="top"
+              (click)="saveEditProfile('description')"
+              [disabled]="!form['description'].valid || this.loading"
+            >
+              <i class="pi pi-check text-xs"></i>
+            </button>
+            <button
+              pButton
+              pRipple
+              class="p-2 bg-button--danger border-none"
+              pTooltip="Cancelar"
+              tooltipPosition="top"
+              (click)="cancelEditProfile('description')"
+            >
+              <i class="pi pi-times text-xs"></i>
+            </button>
+          </div>
+          }
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <form [formGroup]="formProfessionalEditProfile">
+        <div
+          class="flex flex-row flex-nowrap gap-4 justify-content-between my-3 overflow-auto"
+        >
+          @if(!inputEditProfile['description'].edit) {
+          <div class="flex flex-column gap-2 fadein animation-duration-1000">
+            @if(isProfessional()) {
+            <p class="font-normal text-sm m-0 text-500 text-left md:text-justify">
+              {{ professionalUser?.description || "Sem descrição" }}
+            </p>
+            } @else if(isAdmin()) {
+            <p class="text-sm text-gray-400">
+              Não há descrição disponíveis para este usuário.
+            </p>
+            }
+          </div>
+          } @else {
+          <div class="flex flex-column gap-2 w-full fadein animation-duration-1000">
+            <textarea
+              variant="filled"
+              rows="4"
+              inputId="editProfile_description"
+              pInputTextarea
+              placeholder="Fale um pouco sobre você"
+              class="w-full border-0 shadow-none md:py-3 p-inputtext"
+              formControlName="description"
+              maxLength="500"
+            ></textarea>
+          </div>
+          }
+        </div>
+      </form>
+    </ng-template>
+  </p-card>
+</div>

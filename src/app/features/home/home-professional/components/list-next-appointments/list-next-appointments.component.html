@@ -1,0 +1,169 @@
+<div id="list-next-apoointments" class="h-full">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none h-full">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">
+        Próximos agendamentos
+      </div>
+    </ng-template>
+    <p-dataView [value]="listNextAppointments()" styleClass="md:px-3">
+      <ng-template pTemplate="list" let-listNextAppointment>
+        <div class="grid">
+          <div
+            class="col-12"
+            *ngFor="let item of listNextAppointment"
+            class="col-12"
+          >
+            <div
+              class="grid card-shadow border-round-xl mb-3 md:px-2 lg:px-4 cursor-pointer hover:surface-hover flipright animation-duration-1000"
+              (click)="goToAppointments()"
+            >
+              <div class="col-7 md:col-7 flex-1 gap-4">
+                <div class="grid">
+                  <div class="col-12">
+                    <p-tag
+                      [styleClass]="'border-round-md bg-theme--primary'"
+                      pTooltip="#{{ item.id }}"
+                      tooltipPosition="right"
+                    >
+                      <span class="tag-id__text--small">
+                        #{{ item.id | slice : 0 : 7 }}...
+                      </span>
+                    </p-tag>
+                    <div class="md:text-lg font-medium text-900 mt-2">
+                      {{ item.cartDetail.recipientName | titlecase }}
+                    </div>
+                    <span class="font-light text-secondary text-sm">{{
+                      item.cartDetail.entityShoppingName
+                    }}</span>
+                  </div>
+                  <div class="col-12 hidden md:block">
+                    <div class="grid">
+                      <div class="col-8 align-self-center">
+                        <button
+                          pButton
+                          pRipple
+                          [label]="
+                            item.startDateAppointment +
+                            ', ' +
+                            item.startTimeAppointment
+                          "
+                          [outlined]="true"
+                          class="w-full p-button-lg border-round-xl border-2 text-500 font-normal white-space-nowrap text-sm px-2"
+                        ></button>
+                      </div>
+                      <div class="col-4 align-self-center">
+                        <div class="flex-1">
+                          <button
+                            pButton
+                            pRipple
+                            class="p-2 border-round-xl"
+                            severity="secondary"
+                          >
+                            <i
+                              class="icon-svg icon-svg--size-default"
+                              [ngClass]="{
+                                'icon-house-outline':
+                                  item.type.name === 'Domiciliar',
+                                'icon-hospital': item.type.name === 'Local',
+                                'icon-cam': item.type.name === 'Online'
+                              }"
+                            ></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-5 md:col-5 flex justify-content-center flex-wrap">
+                <div
+                  class="md:h-7rem md:w-7rem h-5rem w-5rem border-round-xl flex align-items-center justify-content-center my-auto surface-100"
+                >
+                  <i
+                    *ngIf="item.customer.photoLoading"
+                    class="pi pi-spin pi-spinner text-500 text-lg"
+                  ></i>
+                  <img
+                    *ngIf="!item.customer.photoLoading"
+                    [src]="
+                      item.customer.photo ||
+                      'assets/images/photo_profile_default.png'
+                    "
+                    class="md:h-7rem md:w-7rem h-5rem w-5rem border-round-xl photo-image--fit"
+                    (error)="
+                      item.customer.photo =
+                        'assets/images/photo_profile_default.png'
+                    "
+                  />
+                </div>
+              </div>
+              <div class="col-12 block md:hidden">
+                <div class="grid">
+                  <div class="col-8 align-self-center">
+                    <button
+                      pButton
+                      pRipple
+                      [label]="
+                        item.startDateAppointment +
+                        ', ' +
+                        item.startTimeAppointment
+                      "
+                      [outlined]="true"
+                      class="w-full p-button-lg border-round-xl border-2 text-500 white-space-nowrap font-normal text-xs px-1"
+                    ></button>
+                  </div>
+                  <div class="col-4 align-self-center">
+                    <div class="flex-1">
+                      <button
+                        pButton
+                        pRipple
+                        class="p-1 border-round-xl"
+                        severity="secondary"
+                      >
+                        <i
+                          class="icon-svg icon-svg--size-sm"
+                          [ngClass]="{
+                            'icon-house-outline':
+                              item.type.name === 'Domiciliar',
+                            'icon-hospital': item.type.name === 'Local',
+                            'icon-cam': item.type.name === 'Online'
+                          }"
+                        ></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+      <ng-template pTemplate="empty" let-listNextAppointment>
+        <tr>
+          <td
+            class="text-center text-sm text-gray-400 md:pt-5"
+            [attr.colspan]="listNextAppointment?.length ? 5 : 3"
+          >
+            Ops! Parece que você ainda não tem nenhum agendamento marcado.
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="footer" let-listNextAppointment>
+        <div
+          class="flex align-items-center justify-content-center flex-wrap"
+          *ngIf="listNextAppointments()?.length == 5"
+        >
+          <button
+            pButton
+            pRipple
+            label="Ver todos"
+            [text]="true"
+            severity="info"
+            class="w-full p-button-lg text-base border-0"
+            (click)="goToAppointments()"
+          ></button>
+        </div>
+      </ng-template>
+    </p-dataView>
+  </p-card>
+</div>

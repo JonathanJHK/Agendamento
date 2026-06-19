@@ -1,0 +1,61 @@
+<div id="service-config" class="grid nested-grid fadein animation-duration-2000">
+  <div class="col-12 md:col-3 lg:col-2">
+    <div id="select-service" class="h-full">
+      <p-card styleClass="border-round-3xl border-transparent shadow-none h-full">
+
+        <ng-template pTemplate="content">
+          <div class="grid flex align-content-center my-auto">
+            <div class="col-12">
+              <div
+                class="flex flex-column align-items-center justify-content-center"
+              >
+                <button
+                  pButton
+                  pRipple
+                  class="p-2 border-round-xl mb-2"
+                  severity="primary"
+                >
+                  <i class="icon-svg icon-house-outline icon-svg--size-default icon-active--color"></i>
+                </button>
+                <span class="font-normal text-sm mb-2">Domicílio</span>
+              </div>
+            </div>
+            <div class="col-12">
+              <div
+                class="flex flex-column align-items-center justify-content-center"
+              >
+                <button
+                  pButton
+                  pRipple
+                  class="p-2 border-round-xl mb-2"
+                  severity="secondary"
+                >
+                  <i class="icon-svg icon-hospital icon-svg--size-default icon-desativated--color"></i>
+                </button>
+                <span class="font-normal text-sm mb-2">Local</span>
+              </div>
+            </div>
+            <div class="col-12">
+              <div
+                class="flex flex-column align-items-center justify-content-center"
+              >
+                <button
+                  pButton
+                  pRipple
+                  class="p-2 border-round-xl mb-2"
+                  severity="secondary"
+                >
+                  <i class="icon-svg icon-cam icon-svg--size-default icon-desativated--color"></i>
+                </button>
+                <span class="font-normal text-sm mb-2">Online</span>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+  </div>
+  <div class="col-12 md:col-9 lg:col-10">
+    <router-outlet />
+  </div>
+</div>

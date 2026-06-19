@@ -1,0 +1,12 @@
+// .avarage-rating__graph--filter {
+//     filter: brightness(0) saturate(100%) invert(9%) sepia(99%) saturate(6691%) hue-rotate(248deg) brightness(92%) contrast(144%);
+// }
+
+::ng-deep #avarege-rating-chart {
+    .p-card-content {
+        padding: 0 !important;
+    }
+    .p-card-footer {
+        padding: 0 !important;
+    }
+}

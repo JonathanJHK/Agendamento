@@ -1,0 +1,483 @@
+<div id="bank-professional--register" class="fadein animation-duration-2000">
+  <div class="grid">
+    <div class="col-12">
+      <p-card styleClass="border-round-3xl border-none shadow-none md:p-3">
+        <ng-template pTemplate="header">
+          <div class="px-3 pt-3 text-xl font-semibold text-900">
+            Cadastrar Informações Bancárias
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <p-stepper [(activeStep)]="activeStepPanel" [linear]="true">
+            <p-stepperPanel header="Cadastro">
+              <ng-template
+                class="p-0"
+                pTemplate="content"
+                let-nextCallback="nextCallback"
+                let-index="index"
+              >
+                <div class="flex flex-column pt-4">
+                  <form
+                    class="form-input-style--default"
+                    [formGroup]="formBankProfessional"
+                  >
+                    <div class="flex flex-column gap-1 mb-4">
+                      <label class="font-medium text-900">
+                        Tipo de conta
+                      </label>
+                      <div class="flex flex-wrap gap-3 mt-2">
+                        <div class="flex align-items-center">
+                          <p-radioButton
+                            value="Corrente"
+                            inputId="type_account_current"
+                            formControlName="accountType"
+                          />
+                          <label
+                            for="type_account_current"
+                            class="ml-2 text-sm"
+                          >
+                            Conta Corrente
+                          </label>
+                        </div>
+
+                        <div class="flex align-items-center">
+                          <p-radioButton
+                            value="Poupança"
+                            inputId="type_account_saving"
+                            formControlName="accountType"
+                          />
+                          <label for="type_account_saving" class="ml-2 text-sm">
+                            Conta Poupança
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-column gap-1 mb-3">
+                      <label
+                        for="bank-professional-input__bankName"
+                        class="font-medium text-900"
+                        >Banco</label
+                      >
+                      <p-iconField iconPosition="left">
+                        <p-inputIcon
+                          styleClass="icon-svg icon-bank icon-input--custom z-1"
+                        />
+                        <p-dropdown
+                          [options]="bank_list"
+                          optionLabel="bank"
+                          optionValue="bank"
+                          [filter]="true"
+                          filterBy="bank"
+                          [styleClass]="
+                            !form['bankName'].errors ||
+                            !form['bankName'].touched
+                              ? 'w-full shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom border-0'
+                              : 'w-full shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom ng-dirty ng-invalid'
+                          "
+                          placeholder="Selecione o banco"
+                          variant="filled"
+                          inputId="bank-professional-input__bankName"
+                          formControlName="bankName"
+                          (onChange)="onBankChange($event)"
+                        />
+                      </p-iconField>
+                      @if (form['bankName'].errors && form['bankName'].touched)
+                      {
+                      <div class="text-red-400 text-sm">
+                        @if (form['bankName'].errors['bankName']) {
+                        <small>Necessário selecionar o banco</small>
+                        }
+                      </div>
+                      }
+                    </div>
+
+                    <div class="grid">
+                      <div class="col-12 md:col-8 py-0">
+                        <div class="flex flex-column gap-1 mb-3">
+                          <label
+                            for="bank-professional-input__branchCode"
+                            class="font-medium text-900"
+                            >Agência</label
+                          >
+                          <p-iconField iconPosition="left">
+                            <p-inputIcon
+                              styleClass="icon-svg icon-building icon-input--custom"
+                            />
+                            <input
+                              type="text"
+                              id="bank-professional-input__branchCode"
+                              pInputText
+                              class="w-full shadow-none md:py-3 p-inputtext__border--custom"
+                              variant="filled"
+                              formControlName="branchCode"
+                              mask="99999"
+                              placeholder="Nº Agência"
+                              [ngClass]="{
+                                'border-0':
+                                  !form['branchCode'].errors ||
+                                  !form['branchCode'].touched
+                              }"
+                            />
+                          </p-iconField>
+                          @if (form['branchCode'].errors &&
+                          form['branchCode'].touched) {
+                          <div class="text-red-400 text-sm">
+                            @if (form['branchCode'].errors['required']) {
+                            <small>Necessário preencher o nº da agência</small>
+                            } @if (form['branchCode'].errors['minlength'] ||
+                            form['branchCode'].errors['maxlength']) {
+                            <small>Agência inválida</small>
+                            }
+                          </div>
+                          }
+                        </div>
+                      </div>
+
+                      <div
+                        class="col-12 md:col-4 py-0"
+                        *ngIf="bankHasAgencyDigit"
+                      >
+                        <div class="flex flex-column gap-1 mb-3">
+                          <label
+                            for="bank-professional-input__swiftCode"
+                            class="font-medium text-900"
+                            >Dígito</label
+                          >
+                          <p-iconField iconPosition="left">
+                            <p-inputIcon
+                              styleClass="icon-svg icon-bookmark icon-input--custom"
+                            />
+                            <input
+                              type="text"
+                              id="bank-professional-input__swiftCode"
+                              pInputText
+                              class="w-full shadow-none md:py-3 p-inputtext__border--custom"
+                              variant="filled"
+                              formControlName="swiftCode"
+                              mask="999"
+                              placeholder="Dígito"
+                              [ngClass]="{
+                                'border-0':
+                                  !form['swiftCode'].errors ||
+                                  !form['swiftCode'].touched
+                              }"
+                            />
+                          </p-iconField>
+                          @if (form['swiftCode'].errors &&
+                          form['swiftCode'].touched) {
+                          <div class="text-red-400 text-sm">
+                            @if (form['swiftCode'].errors['required']) {
+                            <small>Necessário preencher o dígito</small>
+                            }
+                          </div>
+                          }
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-column gap-1 mb-3">
+                      <label
+                        for="bank-professional-input__accountNumber"
+                        class="font-medium text-900"
+                        >Conta</label
+                      >
+                      <p-iconField iconPosition="left">
+                        <p-inputIcon
+                          styleClass="icon-svg icon-credit icon-input--custom"
+                        />
+                        <input
+                          type="text"
+                          id="bank-professional-input__accountNumber"
+                          pInputText
+                          class="w-full shadow-none md:py-3 p-inputtext__border--custom"
+                          variant="filled"
+                          formControlName="accountNumber"
+                          [mask]="accountNumberMask"
+                          [specialCharacters]="['-']"
+                          [inputTransformFn]="inputMaskTransformFn"
+                          [outputTransformFn]="inputMaskTransformFn"
+                          placeholder="Nº da Conta"
+                          [ngClass]="{
+                            'border-0':
+                              !form['accountNumber'].errors ||
+                              !form['accountNumber'].touched
+                          }"
+                        />
+                      </p-iconField>
+                      @if (form['accountNumber'].errors &&
+                      form['accountNumber'].touched) {
+                      <div class="text-red-400 text-sm">
+                        @if (form['accountNumber'].errors['required']) {
+                        <small>Necessário preencher o nº da conta</small>
+                        } @if (form['accountNumber'].errors['minlength'] ||
+                        form['accountNumber'].errors['maxlength']) {
+                        <small>Conta inválida</small>
+                        }
+                      </div>
+                      }
+                    </div>
+
+                    <div class="flex flex-column gap-1 mb-3">
+                      <label
+                        for="bank-professional-input__accountHolderName"
+                        class="font-medium text-900"
+                        >Titular</label
+                      >
+                      <p-iconField iconPosition="left">
+                        <p-inputIcon
+                          styleClass="icon-svg icon-person icon-input--custom"
+                        />
+                        <input
+                          type="text"
+                          id="bank-professional-input__accountHolderName"
+                          pInputText
+                          class="w-full shadow-none md:py-3 p-inputtext__border--custom"
+                          variant="filled"
+                          formControlName="accountHolderName"
+                          mask="S* S* S* S* S* S* S* S*"
+                          [dropSpecialCharacters]="false"
+                          [validation]="false"
+                          placeholder="Nome do Titular"
+                          [ngClass]="{
+                            'border-0':
+                              !form['accountHolderName'].errors ||
+                              !form['accountHolderName'].touched
+                          }"
+                        />
+                      </p-iconField>
+                      @if (form['accountHolderName'].errors &&
+                      form['accountHolderName'].touched) {
+                      <div class="text-red-400 text-sm">
+                        @if (form['accountHolderName'].errors['required']) {
+                        <small
+                          >Necessário preencher o nome do titular da
+                          conta</small
+                        >
+                        }
+                      </div>
+                      }
+                    </div>
+                  </form>
+                </div>
+                <div class="flex pt-4 justify-content-end">
+                  <p-button
+                    styleClass="colorTheme-primary text-base border-0 font-bold border-round-xl flex align-items-center"
+                    size="large"
+                    [disabled]="formBankProfessional.invalid || loading"
+                    (onClick)="registerAndProceed(nextCallback)"
+                  >
+                    <span class="flex align-items-center">
+                      Salvar
+                      <i
+                        class="ml-2 text-xl"
+                        [ngClass]="
+                          loading
+                            ? 'pi pi-spin pi-spinner'
+                            : 'pi pi-arrow-right'
+                        "
+                      ></i>
+                    </span>
+                  </p-button>
+                </div>
+              </ng-template>
+            </p-stepperPanel>
+            <p-stepperPanel header="Verificação">
+              <ng-template
+                pTemplate="content"
+                let-prevCallback="prevCallback"
+                let-nextCallback="nextCallback"
+                let-index="index"
+              >
+                <div class="flex flex-column">
+                  <p-divider align="center" type="solid">
+                    <b class="text-sm font-medium text-blue-400"
+                      >Informações bancárias</b
+                    >
+                  </p-divider>
+
+                  <div class="flex flex-column gap-0 mb-4">
+                    <label class="mb-0 font-light text-sm text-400">
+                      Tipo de Conta
+                    </label>
+                    <p class="font-medium text-900 m-0">
+                      {{
+                        (this.formBankProfessional.value.accountType
+                          | uppercase) || "Não informado"
+                      }}
+                    </p>
+                  </div>
+
+                  <div class="flex align-items-center gap-2 mb-4">
+                    <i
+                      class="icon-svg icon-bank icon-svg--color-secondary icon-svg--size-default"
+                    ></i>
+                    <div class="flex flex-column gap-0">
+                      <label class="mb-0 font-light text-sm text-400"
+                        >Banco</label
+                      >
+                      <p class="font-medium text-900 m-0">
+                        {{
+                          this.formBankProfessional.value.bankName ||
+                            "Não informado"
+                        }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="grid">
+                    <div class="col-12 md:col-8 py-0">
+                      <div class="flex align-items-center gap-2 mb-4">
+                        <i
+                          class="icon-svg icon-building icon-svg--color-secondary icon-svg--size-default"
+                        ></i>
+                        <div class="flex flex-column gap-0">
+                          <label class="mb-0 font-light text-sm text-400"
+                            >Agência</label
+                          >
+                          <p class="font-medium text-900 m-0">
+                            {{
+                              this.formBankProfessional.value.branchCode ||
+                                "Não informado"
+                            }}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="col-12 md:col-4 py-0"
+                      *ngIf="this.formBankProfessional.value.swiftCode"
+                    >
+                      <div class="flex align-items-center gap-2 mb-4">
+                        <i
+                          class="icon-svg icon-bookmark icon-svg--color-secondary icon-svg--size-default"
+                        ></i>
+                        <div class="flex flex-column gap-0">
+                          <label class="mb-0 font-light text-sm text-400"
+                            >Dígito</label
+                          >
+                          <p class="font-medium text-900 m-0">
+                            {{
+                              this.formBankProfessional.value.swiftCode ||
+                                "Não informado"
+                            }}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex align-items-center gap-2 mb-4">
+                    <i
+                      class="icon-svg icon-credit icon-svg--color-secondary icon-svg--size-default"
+                    ></i>
+                    <div class="flex flex-column gap-0">
+                      <label class="mb-0 font-light text-sm text-400"
+                        >Número da Conta</label
+                      >
+                      <p class="font-medium text-900 m-0">
+                        {{
+                          this.formBankProfessional.value.accountNumber ||
+                            "Não informado"
+                        }}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="grid">
+                    <div class="col-12 md:col-8 py-0">
+                      <div class="flex align-items-center gap-2 mb-4">
+                        <i
+                          class="icon-svg icon-person icon-svg--color-secondary icon-svg--size-default"
+                        ></i>
+                        <div class="flex flex-column gap-0">
+                          <label class="mb-0 font-light text-sm text-400"
+                            >Nome do Titular</label
+                          >
+                          <p class="font-medium text-900 m-0">
+                            {{
+                              this.formBankProfessional.value
+                                .accountHolderName || "Não informado"
+                            }}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="col-12 md:col-4 py-0">
+                      <div class="flex flex-column gap-0 mb-4">
+                        <label class="mb-0 font-light text-sm text-400"
+                          >Status</label
+                        >
+                        <p-tag
+                          styleClass="w-7rem h-2rem"
+                          [severity]="
+                            this.formBankProfessional.value.active
+                              ? 'success'
+                              : 'danger'
+                          "
+                        >
+                          <span class="font-normal text-xs text-center">{{
+                            this.formBankProfessional.value.active
+                              ? "Ativo"
+                              : "Inativo"
+                          }}</span>
+                        </p-tag>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex pt-4 justify-content-between">
+                  <p-button
+                    styleClass="text-base border-0 font-bold border-round-xl flex align-items-center"
+                    size="large"
+                    severity="secondary"
+                    [disabled]="true"
+                    (onClick)="prevCallback.emit()"
+                  >
+                    <span class="flex align-items-center">
+                      <i class="pi pi-arrow-left mr-2 text-xl"></i>
+                      Voltar
+                    </span>
+                  </p-button>
+                  <p-button
+                    styleClass="colorTheme-primary text-base border-0 font-bold border-round-xl flex align-items-center"
+                    size="large"
+                    [disabled]="formBankProfessional.invalid || loading"
+                    (onClick)="onSubmitVerifyBankProfessional(nextCallback)"
+                  >
+                    <span class="flex align-items-center">
+                      Validar
+                      <i
+                        class="ml-2 text-xl"
+                        [ngClass]="
+                          loading
+                            ? 'pi pi-spin pi-spinner'
+                            : 'pi pi-arrow-right'
+                        "
+                      ></i>
+                    </span>
+                  </p-button>
+                </div>
+              </ng-template>
+            </p-stepperPanel>
+            <p-stepperPanel header="Conclusão">
+              <ng-template
+                pTemplate="content"
+                let-index="index"
+              >
+                <div class="flex flex-column">
+                  <div class="text-center mt-4 mb-3 md:text-xl font-semibold text-primary">Finalizado!</div>
+                  <div class="text-center">
+                    <i class="pi pi-verified text-6xl md:text-8xl text-primary"></i>
+                  </div>
+                  <div class="text-center mt-4 mb-3 text-sm md:text-lg font-semibold">Parabéns! Seus dados bancários foram cadastrados e verificados com sucesso.</div>
+                </div>
+              </ng-template>
+            </p-stepperPanel>
+          </p-stepper>
+        </ng-template>
+      </p-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,125 @@
+<div
+  id="payment-summary"
+  class="grid-nogutter px-2 fadein animation-duration-2000"
+>
+  <p class="text-500 my-0 text-xs md:text-base">
+    Aqui você encontra todas as <b>Vendas Concluídas</b>,
+    <b>Repasses Realizados</b> e <b>A Receber</b> feitos no período selecionado.
+  </p>
+  <p-divider styleClass="border-top-1 text-300 mt-1 mb-4" />
+  <div class="grid card-shadow border-round-2xl mb-4">
+    <div
+      class="col-12 md:col-4 lg:col-3 bg-primary-100 border-round-top-2xl md:border-round-left-xl md:border-noround-right"
+    >
+      <div
+        class="flex flex-column align-items-center md:align-items-start md:pl-5 py-2 md:py-3"
+      >
+        <span class="text-primary font-medium text-xl line-height-2"
+          >R$<span class="text-4xl font-semibold">0,00</span></span
+        >
+        <span class="text-500 font-medium line-height-1 text-base"
+          >Total de Serviços</span
+        >
+      </div>
+    </div>
+    <div
+      class="col-12 md:col-8 lg:col-9 bg-white border-round-bottom-2xl md:border-round-right-xl md:border-noround-left"
+    >
+      <div
+        class="flex align-items-center justify-content-center md:justify-content-start flex-wrap h-full gap-3 md:gap-4 md:pl-4 py-2"
+      >
+        <div class="flex flex-column align-items-center md:align-items-start">
+          <span class="text-xl font-semibold">R$0,00</span>
+          <span class="text-500 font-medium line-height-1 text-sm"
+            >Via Plataforma</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid card-shadow border-round-2xl">
+    <div
+      class="col-12 md:col-4 lg:col-3 bg-green-100 border-round-top-2xl md:border-round-left-xl md:border-noround-right"
+    >
+      <div
+        class="flex flex-column align-items-center md:align-items-start md:pl-5 py-2 md:py-3"
+      >
+        <span class="text-green-600 font-medium text-xl line-height-2"
+          >R$<span class="text-4xl font-semibold">0,00</span></span
+        >
+        <span class="text-500 font-medium line-height-1 text-base"
+          >Repasses Realizados</span
+        >
+      </div>
+    </div>
+    <div
+      class="col-12 md:col-8 lg:col-9 bg-white border-round-bottom-2xl md:border-round-right-xl md:border-noround-left"
+    >
+      <div
+        class="flex align-items-center justify-content-center md:justify-content-between flex-wrap h-full md:pl-4 py-2 gap-3 md:gap-4"
+      >
+        <div
+          class="flex flex-wrap align-items-center justify-content-center gap-4"
+        >
+          <div class="flex flex-column align-items-center md:align-items-start">
+            <span class="text-xl font-semibold">
+              {{ balanceValue || 0 | currency : "BRL" }}
+            </span>
+            <span class="text-500 font-medium line-height-1 text-sm"
+              >Disponível para retirada</span
+            >
+          </div>
+          <div class="flex flex-wrap gap-3 md:gap-4">
+            <div
+              class="flex flex-column align-items-center md:align-items-start"
+            >
+              <span class="font-semibold text-xl">{{
+                balanceData.balanceToBeReleased || 0 | currency : "BRL"
+              }}</span>
+              <span class="text-500 font-medium line-height-1 text-sm"
+                >A liberar</span
+              >
+            </div>
+            <div
+              class="flex flex-column align-items-center md:align-items-start"
+            >
+              <span class="font-semibold text-xl">{{
+                balanceData.balancePendent || 0 | currency : "BRL"
+              }}</span>
+              <span class="text-500 font-medium line-height-1 text-sm"
+                >Pendente</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="flex md:px-3">
+          <p-button
+            pRipple
+            styleClass="colorTheme-primary border-round-xl border-0 text-base w-15rem md:w-11rem"
+            label="Retirar Agora"
+            size="large"
+            (click)="openWithdrawalConfirmation()"
+          >
+          </p-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-confirmDialog>
+  <ng-template pTemplate="message" let-message>
+    <div
+      class="flex flex-column align-items-center w-full gap-2 border-bottom-1 surface-border"
+    >
+      <i class="pi pi-exclamation-circle text-6xl text-primary-500"></i>
+      <p class="text-sm mt-0">
+        Tem certeza de que deseja realizar o saque no valor de
+        <span class="font-semibold text-lg"
+          >R$ {{ this.balanceValue.toFixed(2) || 0 }} ?</span
+        >
+      </p>
+    </div>
+  </ng-template>
+</p-confirmDialog>

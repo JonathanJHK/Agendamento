@@ -1,0 +1,177 @@
+<div id="contact-us" class="fadein animation-duration-2000 mt-2">
+  <form class="form-input-style--default" [formGroup]="formContact">
+    <div class="flex flex-column gap-1 mb-3">
+      <label
+        for="contact_name"
+        class="font-medium text-900 text-sm md:text-base"
+        >Nome Completo</label
+      >
+      <p-iconField iconPosition="left">
+        <p-inputIcon styleClass="icon-svg icon-person icon-input--custom" />
+        <input
+          type="text"
+          id="contact_name"
+          pInputText
+          placeholder="Digite o nome completo"
+          class="w-full shadow-none md:py-3 p-inputtext__border--custom text-sm md:text-base"
+          formControlName="name"
+          [ngClass]="{
+            'border-none': !form['name'].errors || !form['name'].touched
+          }"
+        />
+      </p-iconField>
+      @if (form['name'].errors && form['name'].touched) {
+      <div class="text-red-400 text-sm">
+        @if (form['name'].errors['required']) {
+        <small>Necessário preencher o nome completo</small>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="flex flex-column gap-1 mb-3">
+      <label
+        for="contact_email"
+        class="font-medium text-900 text-sm md:text-base"
+        >Email</label
+      >
+      <p-iconField iconPosition="left">
+        <p-inputIcon styleClass="icon-svg icon-email icon-input--custom" />
+        <input
+          type="text"
+          id="contact_email"
+          pInputText
+          placeholder="exemplo@email.com"
+          class="w-full shadow-none md:py-3 p-inputtext__border--custom text-sm md:text-base"
+          formControlName="email"
+          [ngClass]="{
+            'border-none': !form['email'].errors || !form['email'].touched
+          }"
+        />
+      </p-iconField>
+      @if (form['email'].errors && form['email'].touched) {
+      <div class="text-red-400 text-sm">
+        @if (form['email'].errors['required']) {
+        <small>Necessário preencher o email</small>
+        } @if (form['email'].errors['email']) {
+        <small>Email é inválido</small>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="flex flex-column gap-1 mb-3">
+      <label
+        for="contact_cellphone"
+        class="font-medium text-900 text-sm md:text-base"
+        >Número de Telefone</label
+      >
+      <p-iconField iconPosition="left">
+        <p-inputIcon styleClass="icon-svg icon-phone icon-input--custom" />
+        <input
+          type="text"
+          id="contact_cellphone"
+          pInputText
+          placeholder="(00) 00000-0000"
+          class="w-full shadow-none md:py-3 p-inputtext__border--custom text-sm md:text-base"
+          formControlName="cellphone"
+          mask="(00) 00000-0000||(00) 0000-0000"
+          [ngClass]="{
+            'border-none':
+              !form['cellphone'].errors || !form['cellphone'].touched
+          }"
+        />
+      </p-iconField>
+      @if (form['cellphone'].errors && form['cellphone'].touched) {
+      <div class="text-red-400 text-sm">
+        @if (form['cellphone'].errors['required']) {
+        <small>Necessário preencher o telefone</small>
+        } @if (form['cellphone'].errors['minlength'] ||
+        form['cellphone'].errors['maxlength']) {
+        <small>Telefone é inválido</small>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="flex flex-column gap-1 mb-3">
+      <label
+        for="contact_subject"
+        class="font-medium text-900 text-sm md:text-base"
+        >Assunto</label
+      >
+      <p-iconField iconPosition="left">
+        <p-inputIcon styleClass="icon-svg icon-about-me icon-input--custom" />
+        <input
+          type="text"
+          id="contact_subject"
+          pInputText
+          placeholder="Digite o assunto"
+          class="w-full shadow-none md:py-3 p-inputtext__border--custom text-sm md:text-base"
+          formControlName="subject"
+          maxlength="100"
+          [ngClass]="{
+            'border-none': !form['subject'].errors || !form['subject'].touched
+          }"
+        />
+      </p-iconField>
+      @if (form['subject'].errors && form['subject'].touched) {
+      <div class="text-red-400 text-sm">
+        @if (form['subject'].errors['required']) {
+        <small>Necessário preencher o assunto</small>
+        }
+      </div>
+      }
+    </div>
+
+    <div class="flex flex-column gap-1 mb-3">
+      <label
+        for="contact_message"
+        class="font-medium text-900 text-sm md:text-base"
+        >Mensagem</label
+      >
+      <div class="form-input-textarea">
+        <i
+          class="icon-svg icon-tag icon-input-textarea--custom icon-input-textarea--position z-1"
+        ></i>
+        <textarea
+          rows="5"
+          id="contact_message"
+          pInputTextarea
+          placeholder="Digite sua mensagem"
+          class="w-full shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom text-sm md:text-base"
+          [autoResize]="true"
+          maxlength="1000"
+          formControlName="message"
+          [ngClass]="{
+            'border-none': !form['message'].errors || !form['message'].touched
+          }"
+        ></textarea>
+        @if (form['message'].errors && form['message'].touched) {
+        <div class="text-red-400 text-sm">
+          @if (form['message'].errors['required']) {
+          <small>Necessário preencher a mensagem</small>
+          }
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-column gap-1 mt-2 mb-3">
+      <button
+        type="submit"
+        pButton
+        pRipple
+        class="w-full p-button-lg colorTheme-primary border-round-xl text-base border-none"
+        [disabled]="loading || formContact.invalid"
+        (click)="sendContact()"
+      >
+        @if (loading) {
+        <i class="pi pi-spin pi-spinner p-button-label text-xl"></i>
+        } @else {
+        <span class="p-button-label">Enviar</span>
+        }
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,57 @@
+::ng-deep #login-register {
+  .icon--padding-left.p-inputtext {
+    padding-left: 2.5rem;
+  }
+
+  .p-dropdown-label {
+    padding: 0 !important;
+  }
+
+  .p-treeselect-label {
+    padding: 0 !important
+  }
+
+  .p-chips-multiple-container {
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    width: 100% !important;
+  }
+
+  .p-chips-token-label {
+    font-size: 12px;
+  }
+
+  .p-calendar {
+    display: inline;
+  }
+
+  .padding-left-2 {
+    padding-left: 2.5rem !important;
+  }
+}
+
+#login-register {
+
+  .form-input-textarea {
+    position: relative;
+  }
+
+  .icon-input-textarea--custom {
+    background-size: 20px 20px !important;
+    position: absolute;
+    filter: var(--filter-color-gray);
+  }
+
+  .icon-input-textarea--position {
+    top: 6px;
+    left: 2%;
+  }
+
+  @media screen and (min-width: 768px) {
+    .icon-input-textarea--position {
+      top: 12px;
+      left: 8px;
+    }
+  }
+}

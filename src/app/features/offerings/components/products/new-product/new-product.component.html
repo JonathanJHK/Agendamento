@@ -1,0 +1,260 @@
+<div id="new-product-profissional" class="fadein animation-duration-2000">
+  <div class="grid">
+    <div class="col-12">
+      <p-card styleClass="border-round-3xl border-none shadow-none md:p-3">
+        <ng-template pTemplate="header">
+          <div class="px-3 pt-3 text-xl font-semibold text-900">
+            Novo Produto
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <p-divider align="center" type="solid" styleClass="mt-0">
+            <b class="text-sm font-medium text-blue-400"
+              >Informações do produto</b
+            >
+          </p-divider>
+          <div class="flex flex-column gap-1 mb-4">
+            <label for="type_register" class="font-medium text-900">
+              Tipo
+            </label>
+            <div class="flex flex-wrap gap-3 mt-2">
+              <div class="flex align-items-center">
+                <p-radioButton
+                  name="type_register"
+                  value="service"
+                  [(ngModel)]="type_register"
+                  (onClick)="changeTypeRegister()"
+                  inputId="type_register1"
+                />
+                <label for="type_register1" class="ml-2 text-sm">
+                  Serviço
+                </label>
+              </div>
+
+              <div class="flex align-items-center">
+                <p-radioButton
+                  name="type_register"
+                  value="product"
+                  [(ngModel)]="type_register"
+                  (onClick)="changeTypeRegister()"
+                  inputId="type_register2"
+                />
+                <label for="type_register2" class="ml-2 text-sm">
+                  Produto
+                </label>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="typeProducts$ | async as typeProducts; else loadingState">
+            <form class="form-input-style--default" [formGroup]="formProduct">
+              <div class="flex flex-column gap-1 mb-3">
+                <label for="register_product_type" class="font-medium text-900"
+                  >Categoria de produto</label
+                >
+                <p-iconField iconPosition="left">
+                  <p-inputIcon
+                    styleClass="icon-svg icon-package icon-input--custom z-1"
+                  />
+                  <p-dropdown
+                    [options]="typeProducts"
+                    optionLabel="name"
+                    optionValue="id"
+                    [filter]="true"
+                    filterBy="name"
+                    [styleClass]="
+                      !form['productTypeId'].errors ||
+                      !form['productTypeId'].touched
+                        ? 'w-full shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom border-0'
+                        : 'w-full shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom ng-dirty ng-invalid'
+                    "
+                    placeholder="Selecione o tipo de produto"
+                    variant="filled"
+                    id="register_product_type"
+                    formControlName="productTypeId"
+                  />
+                </p-iconField>
+                @if (form['productTypeId'].errors &&
+                form['productTypeId'].touched) {
+                <div class="text-red-400 text-sm">
+                  @if (form['productTypeId'].errors['productTypeId']) {
+                  <small>Necessário selecionar o tipo de produto</small>
+                  }
+                </div>
+                }
+              </div>
+
+              <div class="flex flex-column gap-1 mb-3">
+                <label for="register_product_image" class="font-medium text-900"
+                  >Selecione uma foto do produto</label
+                >
+                <p-inputGroup>
+                  <p-iconField
+                    iconPosition="left"
+                    class="w-full p-variant-filled border-round-left-2xl"
+                  >
+                    <p-inputIcon
+                      styleClass="icon-svg icon-photo icon-input--custom"
+                    />
+                    <input
+                      type="text"
+                      id="register_product_image"
+                      pInputText
+                      placeholder="Selecione uma foto do produto"
+                      class="w-full border-none shadow-none md:py-3 p-inputtext__border--custom border-noround-right"
+                      variant="filled"
+                      [(ngModel)]="fileImageName"
+                      [ngModelOptions]="{ standalone: true }"
+                      disabled="true"
+                    />
+                  </p-iconField>
+                  <p-inputGroupAddon
+                    class="border-none border-round-right-2xl p-variant-filled pr-5"
+                  >
+                    <p-fileUpload
+                      mode="basic"
+                      chooseLabel="Selecionar foto"
+                      chooseIcon="pi pi-upload"
+                      uploadLabel="Remover foto"
+                      uploadIcon="pi pi-trash"
+                      name="demo[]"
+                      accept="image/*"
+                      maxFileSize="1000000"
+                      (onSelect)="onSelectFile($event)"
+                      (uploadHandler)="onRemoveFile()"
+                      [showUploadButton]="false"
+                      customUpload="true"
+                      invalidFileSizeMessageSummary="{0}: Tamanho inválido"
+                      invalidFileSizeMessageDetail="Máximo do upload é {0}"
+                      styleClass="white-space-nowrap"
+                      #fileUpload
+                    >
+                    </p-fileUpload>
+                  </p-inputGroupAddon>
+                </p-inputGroup>
+              </div>
+
+              <div class="flex flex-column gap-1 mb-3">
+                <label for="register_product_name" class="font-medium text-900"
+                  >Nome do produto</label
+                >
+                <p-iconField iconPosition="left">
+                  <p-inputIcon
+                    styleClass="icon-svg icon-info-ballon icon-input--custom"
+                  />
+                  <input
+                    type="text"
+                    id="register_product_name"
+                    pInputText
+                    placeholder="Digite o nome do produto"
+                    class="w-full shadow-none md:py-3 p-inputtext__border--custom"
+                    variant="filled"
+                    formControlName="name"
+                    [ngClass]="{
+                      'border-0': !form['name'].errors || !form['name'].touched
+                    }"
+                  />
+                </p-iconField>
+                @if (form['name'].errors && form['name'].touched) {
+                <div class="text-red-400 text-sm">
+                  @if (form['name'].errors['required']) {
+                  <small>Necessário preencher o nome do produto</small>
+                  }
+                </div>
+                }
+              </div>
+
+              <div class="flex flex-column gap-1 mb-3">
+                <label
+                  for="register_product_describle"
+                  class="font-medium text-900"
+                  >Descrição do produto</label
+                >
+                <div class="form-input-textarea">
+                  <i
+                    class="icon-svg icon-tag icon-input-textarea--custom icon-input-textarea--position z-1"
+                  ></i>
+                  <textarea
+                    variant="filled"
+                    rows="4"
+                    id="register_product_describle"
+                    pInputTextarea
+                    placeholder="Descreva o produto"
+                    class="w-full border-0 shadow-none icon--padding-left md:py-3 p-inputtext p-inputtext__border--custom"
+                    [autoResize]="true"
+                    formControlName="description"
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="flex flex-column gap-1 mb-3">
+                <label for="register_product_price" class="font-medium text-900"
+                  >Preço do produto</label
+                >
+                <p-inputGroup>
+                  <p-inputGroupAddon
+                    class="bg-bluegray-200 border-none border-round-left-2xl"
+                    >R$</p-inputGroupAddon
+                  >
+                  <p-inputNumber
+                    [min]="0.01"
+                    inputId="register_product_price"
+                    [minFractionDigits]="2"
+                    [maxFractionDigits]="2"
+                    [style]="{ width: '100% ' }"
+                    placeholder="Digite o preço do produto"
+                    variant="filled"
+                    [inputStyleClass]="
+                      !form['price'].errors || !form['price'].touched
+                        ? 'border-none shadow-none md:py-3 border-noround-left border-round-right-2xl border'
+                        : 'shadow-none md:py-3 border-noround-left border-round-right-2xl border ng-dirty ng-invalid'
+                    "
+                    formControlName="price"
+                  ></p-inputNumber>
+                </p-inputGroup>
+                @if (form['price'].errors && form['price'].touched) {
+                <div class="text-red-400 text-sm">
+                  @if (form['price'].errors['price']) {
+                  <small>Necessário digitar o preço do produto</small>
+                  }
+                </div>
+                }
+              </div>
+            </form>
+          </div>
+          <ng-template #loadingState>
+            <p-skeleton width="10rem" styleClass="mb-2" borderRadius="16px" />
+            <p-skeleton styleClass="mb-4" borderRadius="16px" />
+            <p-skeleton width="10rem" styleClass="mb-2" borderRadius="16px" />
+            <p-skeleton styleClass="mb-4" borderRadius="16px" />
+            <p-skeleton width="10rem" styleClass="mb-2" borderRadius="16px" />
+            <p-skeleton styleClass="mb-4" borderRadius="16px" />
+            <p-skeleton width="10rem" styleClass="mb-2" borderRadius="16px" />
+            <p-skeleton height="6rem" styleClass="mb-4" borderRadius="16px" />
+            <p-skeleton width="10rem" styleClass="mb-2" borderRadius="16px" />
+            <p-skeleton height="2rem" styleClass="mb-4" borderRadius="16px" />
+          </ng-template>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <div class="flex justify-content-center flex-wrap mt-1 pb-3">
+            <button
+              pButton
+              pRipple
+              class="p-button-lg colorTheme-primary border-round-xl text-base border-0 font-bold md:py-3 md:px-6"
+              [disabled]="!formProduct.valid || loading"
+              (click)="saveProduct()"
+            >
+              @if (loading) {
+              <span class="p-button-label"
+                >Concluir Cadastro
+                <i class="pi pi-spin pi-spinner ml-2 text-xl"></i
+              ></span>
+              } @else {
+              <span class="p-button-label">Concluir Cadastro</span>
+              }
+            </button>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+  </div>
+</div>

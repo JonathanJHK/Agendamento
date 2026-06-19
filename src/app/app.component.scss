@@ -1,0 +1,12 @@
+@media screen and (max-width: 767px) {
+  .max-screen__main-content {
+    max-width: calc(100% - 50px) !important;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .max-screen__main-content {
+    max-width: calc(100% - 78px) !important;
+  }
+
+}

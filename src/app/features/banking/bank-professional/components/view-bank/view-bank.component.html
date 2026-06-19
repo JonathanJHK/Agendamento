@@ -1,0 +1,123 @@
+<div id="bank-professional--view" class="fadein animation-duration-2000">
+  <div class="grid">
+    <div class="col-12">
+      <p-card styleClass="border-round-3xl border-none shadow-none md:p-3">
+        <ng-template pTemplate="header">
+          <div class="px-3 pt-3 text-xl font-semibold text-900">
+            Informações Bancárias
+          </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+          <p-divider align="center" type="solid" styleClass="mt-0">
+            <b class="text-sm font-medium text-blue-400"
+              >Informações bancárias</b
+            >
+          </p-divider>
+
+          <div class="flex flex-column gap-0 mb-4">
+            <label class="mb-0 font-light text-sm text-400">
+              Tipo de Conta
+            </label>
+            <p class="font-medium text-900 m-0">
+              {{
+                (bankProfessional.accountType | uppercase) || "Não informado"
+              }}
+            </p>
+          </div>
+
+          <div class="flex align-items-center gap-2 mb-4">
+            <i
+              class="icon-svg icon-bank icon-svg--color-secondary icon-svg--size-default"
+            ></i>
+            <div class="flex flex-column gap-0">
+              <label class="mb-0 font-light text-sm text-400">Banco</label>
+              <p class="font-medium text-900 m-0">
+                {{ bankProfessional.bankName || "Não informado" }}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="col-12 md:col-8 py-0">
+              <div class="flex align-items-center gap-2 mb-4">
+                <i
+                  class="icon-svg icon-building icon-svg--color-secondary icon-svg--size-default"
+                ></i>
+                <div class="flex flex-column gap-0">
+                  <label class="mb-0 font-light text-sm text-400"
+                    >Agência</label
+                  >
+                  <p class="font-medium text-900 m-0">
+                    {{ bankProfessional.branchCode || "Não informado" }}
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div
+              class="col-12 md:col-4 py-0"
+              *ngIf="bankProfessional.swiftCode"
+            >
+              <div class="flex align-items-center gap-2 mb-4">
+                <i
+                  class="icon-svg icon-bookmark icon-svg--color-secondary icon-svg--size-default"
+                ></i>
+                <div class="flex flex-column gap-0">
+                  <label class="mb-0 font-light text-sm text-400">Dígito</label>
+                  <p class="font-medium text-900 m-0">
+                    {{ bankProfessional.swiftCode || "Não informado" }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex align-items-center gap-2 mb-4">
+            <i
+              class="icon-svg icon-credit icon-svg--color-secondary icon-svg--size-default"
+            ></i>
+            <div class="flex flex-column gap-0">
+              <label class="mb-0 font-light text-sm text-400"
+                >Número da Conta</label
+              >
+              <p class="font-medium text-900 m-0">
+                {{ bankProfessional.accountNumber || "Não informado" }}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="col-12 md:col-8 py-0">
+              <div class="flex align-items-center gap-2 mb-4">
+                <i
+                  class="icon-svg icon-person icon-svg--color-secondary icon-svg--size-default"
+                ></i>
+                <div class="flex flex-column gap-0">
+                  <label class="mb-0 font-light text-sm text-400"
+                    >Nome do Titular</label
+                  >
+                  <p class="font-medium text-900 m-0">
+                    {{ bankProfessional.accountHolderName || "Não informado" }}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 md:col-4 py-0">
+              <div class="flex flex-column gap-0 mb-4">
+                <label class="mb-0 font-light text-sm text-400">Status</label>
+                <p-tag
+                  styleClass="w-7rem h-2rem"
+                  [severity]="bankProfessional.active ? 'success' : 'danger'"
+                >
+                  <span class="font-normal text-xs text-center">{{
+                    bankProfessional.active ? "Ativo" : "Inativo"
+                  }}</span>
+                </p-tag>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </p-card>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,160 @@
+<div id="list-products" class="fadein animation-duration-2000">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none md:p-3">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">
+        Lista de Produtos Cadastrados
+      </div>
+    </ng-template>
+    <ng-template pTemplate="content">
+      <p-table
+        [value]="(products$ | async)?.products || []"
+        [paginator]="true"
+        [loading]="loading"
+        [rows]="10"
+        [lazy]="true"
+        [showLoader]="false"
+        [totalRecords]="totalRecords || 0"
+        [tableStyle]="{ 'min-width': '50rem' }"
+        [rowsPerPageOptions]="[5, 10, 20]"
+        (onPage)="onPageChange($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th style="width: 3%" class="text-xs font-light">ID</th>
+            <th style="width: 25%" class="text-xs font-light">Name</th>
+            <th style="width: 20%" class="text-xs font-light">Tipo</th>
+            <th style="width: 15%" class="text-xs font-light">Preço</th>
+            <th style="width: 15%" class="text-xs font-light">Status</th>
+            <th style="width: 15%" class="text-xs font-light">Ações</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product>
+          <tr class="card-shadow">
+            <td>
+              <p-tag styleClass="border-round-md bg-theme--primary">
+                <span class="tag-id__text--xsmall"> #{{ product.id }} </span>
+              </p-tag>
+            </td>
+            <td>
+              <span class="font-medium text-900 text-sm">{{
+                product.name
+              }}</span>
+            </td>
+            <td>
+              <span class="font-light text-600 text-sm">{{
+                product.productTypeName
+              }}</span>
+            </td>
+            <td>
+              <span class="font-light text-600 text-sm">{{
+                product.price | currency : "BRL"
+              }}</span>
+            </td>
+            <td>
+              <p-tag
+                styleClass="w-7rem h-2rem"
+                [severity]="product.active ? 'success' : 'danger'"
+              >
+                <span class="font-normal text-xs text-center">{{
+                  product.active ? "Ativo" : "Inativo"
+                }}</span>
+              </p-tag>
+            </td>
+            <td>
+              <p-button
+                (click)="toggleMenuDropdown(product, $event)"
+                size="small"
+                styleClass="vertical-align-middle w-7rem h-2rem font-normal text-xs"
+                label="Opções"
+                icon="pi pi-angle-down"
+                iconPos="right"
+              />
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="loadingbody">
+          <tr>
+            <td colspan="6">
+              <div class="flex gap-2">
+                <div class="w-full">
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                </div>
+                <div class="w-full">
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                </div>
+                <div class="w-full">
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                </div>
+                <div class="w-full">
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                </div>
+                <div class="w-full">
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                </div>
+                <div class="w-full">
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                  <p-skeleton styleClass="mb-2" borderRadius="16px" />
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td class="text-sm text-gray-400" colspan="7">
+              Nenhum produto encontrado.
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+      <p-menu #menuDropdown [model]="menu_dropdown_items" [popup]="true">
+        <ng-template pTemplate="item" let-item>
+          <a
+            *ngIf="item.visible"
+            pRipple
+            class="flex align-items-center p-menuitem-link"
+          >
+            <span [class]="item.icon"></span>
+            <span class="text-xs font-normal text-600">{{ item.label }}</span>
+          </a>
+        </ng-template>
+      </p-menu>
+    </ng-template>
+  </p-card>
+</div>
+
+<app-modal-details-product
+  [product]="selectedProduct"
+  [(visible)]="visibleModal"
+></app-modal-details-product>
+
+<app-modal-edit-product
+  [product]="selectedProduct"
+  [(visible)]="visibleModalEdit"
+  [typeProducts]="typeProducts$ | async"
+  (productUpdated)="updateProductInList($event)"
+></app-modal-edit-product>
+
+<p-confirmDialog styleClass="md:w-20rem">
+  <ng-template pTemplate="message" let-message>
+    <div
+      class="flex align-items-center w-full gap-2 md:gap-3 border-bottom-1 surface-border"
+    >
+      <i class="pi pi-exclamation-triangle text-2xl"></i>
+      <p class="text-sm">
+        {{ message.message }}
+      </p>
+    </div>
+  </ng-template>
+</p-confirmDialog>

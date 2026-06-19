@@ -1,0 +1,13 @@
+::ng-deep #profile_specialty {
+    .p-card-body {
+        padding: 0;
+    }
+}
+
+#profile_specialty .icon--white {
+    filter: var(--filter-color-icon-active) !important;
+}
+
+#profile_specialty .icon--size__small {
+    background-size: 24px 24px;
+}

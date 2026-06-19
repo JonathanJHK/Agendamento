@@ -1,0 +1,94 @@
+<div id="list-new-professionals" class="h-full">
+  <p-card styleClass="border-round-3xl border-transparent shadow-none h-full">
+    <ng-template pTemplate="header">
+      <div class="px-3 pt-3 text-lg font-medium text-900">
+        Novos Cadastros de Profissionais
+      </div>
+    </ng-template>
+
+    @for (item of professionals.professionals; track item) {
+    <div
+      class="p-card card-shadow border-round-xl hover:surface-hover flipup animation-duration-1000 max-w-screen mb-3"
+    >
+      <div class="p-card-body">
+        <div class="grid">
+          <div class="col-7 md:col-7">
+            <p-tag
+              styleClass="border-round-md bg-theme--primary"
+              pTooltip="#{{ item?.id }}"
+              tooltipPosition="right"
+            >
+              <span class="tag-id__text--xsmall"
+                >#{{ item?.id | slice : 0 : 5 }}...</span
+              >
+            </p-tag>
+            <div
+              class="md:text-lg font-medium text-900 mt-2 white-space-nowrap overflow-hidden text-overflow-ellipsis w-12"
+            >
+              {{ item.name | titlecase }}
+            </div>
+            <span class="text-400 text-sm">{{ item.staffType.name }}</span>
+
+            <div class="mt-2 hidden md:block">
+              <button
+                (click)="viewProfile(item.id)"
+                pButton
+                pRipple
+                class="w-full bg-theme--primary p-button-lg border-round-xl text-base border-0 white-space-nowrap flex-auto"
+              >
+                <span class="p-button-label font-light">Analisar Perfil</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="col-5 md:col-5 flex align-content-center flex-wrap justify-content-center"
+          >
+            <div
+              class="surface-100 flex align-items-center justify-content-center border-round-xl h-5rem w-5rem md:h-7rem md:w-7rem"
+            >
+              <ng-container *ngIf="item.photoLoading; else loadedPhoto">
+                <i class="pi pi-spin pi-spinner text-500"></i>
+              </ng-container>
+              <ng-template #loadedPhoto>
+                <img
+                  [src]="item.photo"
+                  (error)="item.photo = imagePath.USER_PHOTO_DEFAULT"
+                  class="h-5rem w-5rem md:h-7rem md:w-7rem border-round-xl photo-image--fit"
+                />
+              </ng-template>
+            </div>
+          </div>
+
+          <div class="col-12 md:hidden">
+            <button
+              (click)="viewProfile(item.id)"
+              pButton
+              pRipple
+              class="w-full bg-theme--primary p-button-sm border-round-xl text-base border-0 white-space-nowrap flex-auto"
+            >
+              <span class="p-button-label font-light text-sm"
+                >Analisar Perfil</span
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    } @empty {
+    <div class="text-center text-sm text-gray-400 my-4 md:my-5 md:px-7">
+      Ops! Parece que ainda não há nenhum novo profissional cadastrado.
+    </div>
+    }
+    <div *ngIf="(professionals.totalElements || 0) > 4">
+      <button
+        pButton
+        pRipple
+        label="Ver todos"
+        [text]="true"
+        severity="primary"
+        class="w-full p-button-lg text-base border-0"
+        (click)="navigateToAll()"
+      ></button>
+    </div>
+  </p-card>
+</div>

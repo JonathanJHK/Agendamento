@@ -1,0 +1,123 @@
+<div class="card flex justify-content-center">
+  <p-dialog
+    header="Detalhes do Serviço"
+    [(visible)]="visible"
+    (onHide)="onClose()"
+    [modal]="true"
+    [breakpoints]="{ '1199px': '75vw', '575px': '90vw' }"
+    [style]="{ width: '65vw' }"
+    [draggable]="true"
+    [resizable]="false"
+  >
+    <ng-template pTemplate="content">
+      <div class="grid">
+        <div class="field col-12 md:col-3">
+          <label class="font-light text-600 text-sm mb-0">ID</label>
+          <p class="m-0">
+            <p-tag styleClass="border-round-md bg-theme--primary">
+              <span
+                class="font-medium overflow-hidden md:text-overflow-ellipsis max-w-full md:max-w-8rem xl:max-w-full"
+              >
+                #{{ service.id }}
+              </span>
+            </p-tag>
+          </p>
+        </div>
+        <div class="field col-12 md:col-6">
+          <label class="font-light text-600 text-sm mb-0">Nome</label>
+          <p class="m-0">
+            <span class="font-medium text-900"> {{ service.name }} </span>
+          </p>
+        </div>
+        <div class="field col-12 md:col-3">
+          <label class="font-light text-600 text-sm mb-0">Status</label>
+          <p class="m-0">
+            <p-tag
+              styleClass="w-7rem h-2rem"
+              [severity]="service.active ? 'success' : 'danger'"
+            >
+              <span class="font-normal text-xs text-center">{{
+                service.active ? "Ativo" : "Inativo"
+              }}</span>
+            </p-tag>
+          </p>
+        </div>
+
+        <div class="field col-12 md:col-12">
+          <label class="font-light text-600 text-sm mb-0">Descrição</label>
+          <p class="m-0">
+            <span class="font-medium text-900">
+              {{ service.description || "Sem descrição sobre o serviço" }}</span
+            >
+          </p>
+        </div>
+        <div class="field col-12 md:col-8">
+          <label class="font-light text-600 text-sm mb-0">Especialidade</label>
+          <p class="m-0">
+            <span class="font-medium text-900">
+              {{ service.specialtyName }}
+            </span>
+          </p>
+        </div>
+        <div class="field col-12 md:col-4">
+          <label class="font-light text-600 text-sm mb-0">Preço</label>
+          <p class="m-0">
+            <span class="font-medium text-900">
+              {{ service.unitPrice | currency : "BRL" }}
+            </span>
+          </p>
+        </div>
+
+        <div class="field col-12 md:col-4">
+          <label class="font-light text-600 text-sm mb-0">Duração</label>
+          <p class="m-0">
+            <span class="font-medium text-900">
+              {{ service.time | timeFormat }}
+            </span>
+          </p>
+        </div>
+
+        <div class="field col-12 md:col-8">
+          <label class="font-light text-600 text-sm mb-0"
+            >Modo de atendimento</label
+          >
+          <div class="flex flex-wrap gap-3 md:gap-5">
+            <div class="flex align-items-center">
+              <p-inputSwitch
+                inputId="service_mode_home"
+                styleClass="mt-2"
+                [(ngModel)]="service.atHome"
+                [disabled]="true"
+              />
+              <label for="type_register2" class="ml-2 text-sm">
+                A Domicílio
+              </label>
+            </div>
+
+            <div class="flex align-items-center">
+              <p-inputSwitch
+                inputId="service_mode_local"
+                styleClass="mt-2"
+                [(ngModel)]="service.onSite"
+                [disabled]="true"
+              />
+              <label for="type_register2" class="ml-2 text-sm">
+                No Local
+              </label>
+            </div>
+
+            <div class="flex align-items-center">
+              <p-inputSwitch
+                inputId="service_mode_online"
+                styleClass="mt-2"
+                [(ngModel)]="service.online"
+                [disabled]="true"
+              />
+              <label for="type_register2" class="ml-2 text-sm"> Online </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </p-dialog>
+</div>
